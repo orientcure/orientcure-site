@@ -762,12 +762,12 @@
    ],
    "dosage_en": "0.5 ml per 1 liter of drinking water for 3-5 days, repeat as needed or during stress or fungal infections.",
    "dosage_ar": "0.5 مل لكل 1 لتر من ماء الشرب لمدة 3-5 أيام، وتكرر عند الحاجة أو خلال الإجهاد أو التسممات الفطرية",
-   "pack_brochure": "1 Liter",
+   "pack_brochure": "1 L",
    "prices": [
     {
      "pack_ar": "لتر",
      "pack_en": "1 L",
-     "egp": 900
+     "egp": 950
     }
    ],
    "image": "livoro.jpg",
