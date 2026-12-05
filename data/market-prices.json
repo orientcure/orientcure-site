@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-05T19:25:00+02:00",
+  "updated_at": "2026-12-05T19:30:00+02:00",
   "currency": "EGP",
-  "note_ar": "الأسعار استرشادية، وهي أسعار السوق كما نشرتها المصادر المذكورة، وتُحدَّث مرتين يوميًا. وقت التحديث المعروض هو آخر وقت جرت فيه قراءة هذه الأسعار. تظهر عبارة «لم يتم التحديث» عند عدم وجود سعر منشور موثوق.",
-  "note_en": "Prices are indicative market prices as published by the named sources, updated twice a day. The update time shown is when they were last read. “Not updated” appears where no credible published price exists.",
+  "note_ar": "الأسعار استرشادية. وكل رقم إما متوسط أسعار منشورة من أكثر من مصدر سوق، وإما نطاق سعري كما نشره المصدر. تُقرأ المصادر وتُحدَّث الأسعار مرتين يوميًا، والوقت أعلى الجدول هو وقت آخر قراءة. وتظهر عبارة «لم يتم التحديث» إذا لم يتوفر سعر من المصادر.",
+  "note_en": "Prices are indicative. Each figure is either a market average of published prices from more than one source, or a price range as the source published it. The sources are read and the board is updated twice a day, and the time above the table is when they were last read. \"Not updated\" appears where no price is available from the sources.",
   "tabs": [
     {
       "id": "eggs",
@@ -15,23 +15,35 @@
           "id": "eggs-white",
           "ar": "بيض أبيض",
           "en": "White eggs",
-          "price": "108 - 110",
+          "price": "110",
           "basis": "farm-gate",
-          "source": "الوطن",
-          "source_url": "https://www.elwatannews.com/news/details/8410344",
+          "source": "الوطن + المصري اليوم",
+          "source_url": "https://www.elwatannews.com/news/details/8410344 ; https://www.almasryalyoum.com/news/details/4428959",
           "published_at": "2026-12-05T09:40:00+02:00",
-          "corroboration": "corroborated: Al-Masry Al-Youm 4428959 wholesale 110"
+          "avg": true,
+          "figures_averaged": [
+            "الوطن: 108-110 (mid 109)",
+            "المصري اليوم: 110"
+          ],
+          "calc": "109.5 -> 110",
+          "spread": "108-110"
         },
         {
           "id": "eggs-red",
           "ar": "بيض أحمر",
           "en": "Red eggs",
-          "price": "118 - 120",
+          "price": "120",
           "basis": "farm-gate",
-          "source": "الوطن",
-          "source_url": "https://www.elwatannews.com/news/details/8410344",
+          "source": "الوطن + المصري اليوم",
+          "source_url": "https://www.elwatannews.com/news/details/8410344 ; https://www.almasryalyoum.com/news/details/4428959",
           "published_at": "2026-12-05T09:40:00+02:00",
-          "corroboration": "corroborated: Al-Masry Al-Youm 4428959 wholesale 120"
+          "avg": true,
+          "figures_averaged": [
+            "الوطن: 118-120 (mid 119)",
+            "المصري اليوم: 120"
+          ],
+          "calc": "119.5 -> 120",
+          "spread": "118-120"
         }
       ]
     },
@@ -46,12 +58,36 @@
           "id": "meat-white",
           "ar": "لحم أبيض",
           "en": "White broiler meat",
-          "price": "65 - 66",
+          "price": "65",
           "basis": "farm-gate",
-          "source": "جريدة المال",
-          "source_url": "https://almalnews.com/2151621/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D9%81%D8%B1%D8%A7%D8%AE-%D9%81%D9%8A-%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%AC%D9%86-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%B3%D8%A8%D8%AA/",
+          "source": "جريدة المال + المصري اليوم",
+          "source_url": "https://almalnews.com/2151621/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D9%81%D8%B1%D8%A7%D8%AE-%D9%81%D9%8A-%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%AC%D9%86-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%B3%D8%A8%D8%AA/ ; https://www.almasryalyoum.com/news/details/4428959 ; https://www.almasryalyoum.com/news/details/4428999",
           "published_at": "2026-12-05T09:28:00+02:00",
-          "corroboration": "corroborated: Al-Masry Al-Youm 4428959 farm 65-66"
+          "avg": true,
+          "figures_averaged": [
+            "جريدة المال: 65-66 (mid 65.5)",
+            "المصري اليوم: 65-66 (mid 65.5)",
+            "المصري اليوم (مقال آخر): 64"
+          ],
+          "calc": "65.0 -> 65",
+          "spread": "64-66"
+        },
+        {
+          "id": "meat-baladi",
+          "ar": "لحم بلدي",
+          "en": "Baladi chicken meat",
+          "price": "90 - 111",
+          "avg": false,
+          "figures_averaged": [
+            "المصري اليوم: 90 (مزرعة)",
+            "هنا القاهرة: 110-111 (مزرعة، mid 110.5)"
+          ],
+          "calc": "100.25 -> 100",
+          "spread": "90-111 (wide, rough)",
+          "basis": "farm-gate, per kg",
+          "source": "المصري اليوم + هنا القاهرة",
+          "source_url": "https://www.almasryalyoum.com/news/details/4428999 ; https://honaalkaheera.com/%d8%a7%d9%84%d9%81%d8%b1%d8%a7%d8%ae-%d8%a7%d9%84%d8%b3%d8%a7%d8%b3%d9%88-%d9%88%d8%a7%d9%84%d8%a8%d9%84%d8%af%d9%8a-%d8%a7%d9%84%d9%8a%d9%88%d9%85-%d8%a7%d9%84%d8%b3%d8%a8%d8%aa-%d9%81%d9%8a-%d8%a8/",
+          "published_at": "2026-12-05"
         }
       ]
     },
@@ -71,18 +107,58 @@
           "source": "صوت + أجري نيوز",
           "source_url": "https://sawt.news/news/33859 ; https://www.agrinewz.com/1469668",
           "published_at": "2026-12-05T11:13:00+02:00 ; 2026-12-05T12:20:00+02:00",
-          "corroboration": "Sawt: 17-22, up to 24 in Dakahlia; Agrinewz: 24 (companies). Flock/ahali chicks 10.5-17 are a different basis, not shown"
+          "corroboration": "Sawt: 17-22, up to 24 in Dakahlia; Agrinewz: 24 (companies). Flock/ahali chicks 10.5-17 are a different basis, not shown",
+          "avg": false
+        },
+        {
+          "id": "chicks-baladi-hor",
+          "ar": "كتاكيت بلدي حر",
+          "en": "Free-range baladi chicks",
+          "price": "6.5 - 7.5",
+          "avg": false,
+          "figures_averaged": [
+            "أجري نيوز: 6.5-7.5"
+          ],
+          "calc": "single source, not averaged",
+          "spread": "6.5-7.5",
+          "basis": "per chick",
+          "source": "أجري نيوز",
+          "source_url": "https://www.agrinewz.com/1469668",
+          "published_at": "2026-12-05T12:20:00+02:00"
+        },
+        {
+          "id": "chicks-baladi-moshaar",
+          "ar": "كتاكيت بلدي مشعر",
+          "en": "Feathered baladi chicks",
+          "price": "9",
+          "avg": true,
+          "figures_averaged": [
+            "أجري نيوز: 6.75-7.5 (mid 7.125)",
+            "صوت: 10"
+          ],
+          "calc": "8.56 -> 9",
+          "spread": "6.75-10 (wide, rough)",
+          "basis": "per chick",
+          "source": "أجري نيوز + صوت",
+          "source_url": "https://www.agrinewz.com/1469668 ; https://sawt.news/news/33859",
+          "published_at": "2026-12-05T11:13:00+02:00 ; 2026-12-05T12:20:00+02:00"
         },
         {
           "id": "chicks-sasso",
           "ar": "كتاكيت ساسو",
           "en": "Sasso chicks",
-          "price": "17 - 18",
+          "price": "18",
           "basis": "hatchery chicks, per chick",
           "source": "صوت + أجري نيوز",
           "source_url": "https://sawt.news/news/33859 ; https://www.agrinewz.com/1469668",
           "published_at": "2026-12-05T11:13:00+02:00 ; 2026-12-05T12:20:00+02:00",
-          "corroboration": "Sawt 17-18; Agrinewz 18. Al-Mal reported 14-15 (outlier)"
+          "avg": true,
+          "figures_averaged": [
+            "صوت: 17-18 (mid 17.5)",
+            "أجري نيوز: 18"
+          ],
+          "calc": "17.75 -> 18",
+          "spread": "17-18"
         }
       ]
     },
@@ -102,7 +178,8 @@
           "source": "جريدة المال",
           "source_url": "https://almalnews.com/2151661/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%A3%D8%B9%D9%84%D8%A7%D9%81-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%B3%D8%A8%D8%AA-5-12-2026/",
           "published_at": "2026-12-05T13:12:00+02:00",
-          "corroboration": "Al-Mal 5 Dec 22500-26000 (chamber head); Tafsela 3 Dec 22750-25900; Cairo Mubasher/Hona 5 Dec 19750-25950"
+          "corroboration": "Al-Mal 5 Dec 22500-26000 (chamber head); Tafsela 3 Dec 22750-25900; Cairo Mubasher/Hona 5 Dec 19750-25950",
+          "avg": false
         },
         {
           "id": "feed-grower",
@@ -113,7 +190,8 @@
           "source": "تفاصيلة",
           "source_url": "https://www.tafsela.net/117789",
           "published_at": "2026-12-03T09:30:00+02:00",
-          "corroboration": "single source, dated 3 Dec; no 5 Dec grower figure found"
+          "corroboration": "single source, dated 3 Dec; no 5 Dec grower figure found",
+          "avg": false
         },
         {
           "id": "feed-finisher",
@@ -124,7 +202,8 @@
           "source": "تفاصيلة",
           "source_url": "https://www.tafsela.net/117789",
           "published_at": "2026-12-03T09:30:00+02:00",
-          "corroboration": "single source, dated 3 Dec; no 5 Dec finisher figure found"
+          "corroboration": "single source, dated 3 Dec; no 5 Dec finisher figure found",
+          "avg": false
         }
       ]
     }

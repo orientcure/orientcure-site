@@ -110,6 +110,19 @@
     }
   }
 
+  function stampText(v) {
+    if (!v) return AR ? "لم يتم التحديث" : "Not updated";
+    var raw = String(v).trim();
+    var withTime = raw.indexOf("T") > -1 || /\d:\d/.test(raw);
+    var d = new Date(withTime ? raw : raw + "T00:00:00");
+    if (isNaN(d.getTime())) return raw;
+    try {
+      return d.toLocaleString(AR ? "ar-EG" : "en-GB", withTime
+        ? { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }
+        : { year: "numeric", month: "short", day: "numeric" });
+    } catch (e) { return raw; }
+  }
+
   function paintBoard(board, data) {
     var tabsWrap = $(".oc-tabs", board);
     if (!tabsWrap) return;
@@ -130,10 +143,14 @@
       var rows = tab.rows.map(function (row) {
         var name = AR ? row.ar : row.en;
         var price = row.price
-          ? '<span class="oc-board__price">' + esc(row.price) + "</span>"
+          ? '<span class="oc-board__price"><bdi dir="ltr">' + esc(row.price) + "</bdi></span>"
           : '<span class="oc-board__price oc-board__price--none">' + (AR ? "لم يتم التحديث" : "Not updated") + "</span>";
+        var avg = row.avg === true
+          ? '<span class="oc-board__avg">' + (AR ? "متوسط أسعار السوق" : "market average") + "</span>"
+          : "";
         return '<div class="oc-board__row"><div><div class="oc-board__name">' + esc(name) +
-          '</div><div class="oc-board__unit">' + esc(unit) + "</div></div>" + price + "</div>";
+          '</div><div class="oc-board__unit">' + esc(unit) + "</div></div>" +
+          '<div class="oc-board__val">' + price + avg + "</div></div>";
       }).join("");
       var panel = document.createElement("div");
       panel.className = "oc-board__panel" + (i === 0 ? " is-active" : "");
@@ -148,8 +165,8 @@
     if (stamp) {
       var updated = data.updated_at;
       stamp.innerHTML = '<span class="oc-board__dot' + (updated ? "" : " oc-board__dot--stale") +
-        '" aria-hidden="true"></span>' + (AR ? "آخر تحديث" : "Last update") + ": " +
-        esc(updated || (AR ? "لم يتم التحديث" : "Not updated"));
+        '" aria-hidden="true"></span>' + (AR ? "آخر تحديث" : "Last update") + ': ' +
+        '<span dir="auto">' + esc(stampText(updated)) + "</span>";
     }
     bindTabs(board);
   }
