@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://orientcure.github.io/orientcure-site/sitemap.xml

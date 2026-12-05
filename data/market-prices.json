@@ -1,0 +1,55 @@
+{
+  "updated_at": null,
+  "currency": "EGP",
+  "note_ar": "الأسعار استرشادية وتحتاج تأكيدًا من الشركة قبل الاعتماد عليها. تُنشر فقط بعد اعتمادها من الشركة، وتظهر عبارة «لم يتم التحديث» عند عدم وجود سعر معتمد.",
+  "note_en": "Prices are indicative and need confirmation from the company before you rely on them. They are published only after company approval, and “Not updated” appears where no approved price exists.",
+  "tabs": [
+    {
+      "id": "eggs",
+      "label_ar": "بيض",
+      "label_en": "Eggs",
+      "unit_ar": "جنيه / طبق",
+      "unit_en": "EGP / tray",
+      "rows": [
+        { "id": "eggs-white", "ar": "بيض أبيض", "en": "White eggs", "price": null },
+        { "id": "eggs-red", "ar": "بيض أحمر", "en": "Red eggs", "price": null }
+      ]
+    },
+    {
+      "id": "meat",
+      "label_ar": "لحوم",
+      "label_en": "Meat",
+      "unit_ar": "جنيه / كجم",
+      "unit_en": "EGP / kg",
+      "rows": [
+        { "id": "meat-white", "ar": "لحم أبيض", "en": "White broiler meat", "price": null },
+        { "id": "meat-baladi", "ar": "لحم بلدي", "en": "Baladi chicken meat", "price": null },
+        { "id": "meat-duck", "ar": "بط", "en": "Duck", "price": null }
+      ]
+    },
+    {
+      "id": "chicks",
+      "label_ar": "كتاكيت",
+      "label_en": "Chicks",
+      "unit_ar": "جنيه / كتكوت",
+      "unit_en": "EGP / chick",
+      "rows": [
+        { "id": "chicks-white", "ar": "كتاكيت بيضاء", "en": "White broiler chicks", "price": null },
+        { "id": "chicks-baladi", "ar": "كتاكيت بلدي", "en": "Baladi chicks", "price": null },
+        { "id": "chicks-sasso", "ar": "كتاكيت ساسو", "en": "Sasso chicks", "price": null }
+      ]
+    },
+    {
+      "id": "feed",
+      "label_ar": "أعلاف",
+      "label_en": "Feed",
+      "unit_ar": "جنيه / شيكارة",
+      "unit_en": "EGP / bag",
+      "rows": [
+        { "id": "feed-starter", "ar": "علف بادي", "en": "Starter feed", "price": null },
+        { "id": "feed-grower", "ar": "علف نامي", "en": "Grower feed", "price": null },
+        { "id": "feed-finisher", "ar": "علف ناهي", "en": "Finisher feed", "price": null }
+      ]
+    }
+  ]
+}
