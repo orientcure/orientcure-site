@@ -162,7 +162,7 @@
     });
   }
   function jemptyForm() {
-    return { id: "", title_ar: "", title_en: "", dept_ar: "", dept_en: "", loc_ar: "", loc_en: "", type_ar: "دوام كامل", type_en: "Full-time", summary_ar: "", summary_en: "", _reqAr: "", _reqEn: "", _hidden: false, _isNew: true };
+    return { id: "", title_ar: "", title_en: "", dept_ar: "", dept_en: "", loc_ar: "", loc_en: "", type_ar: "دوام كامل", type_en: "Full-time", summary_ar: "", summary_en: "", benefits_ar: "", benefits_en: "", _reqAr: "", _reqEn: "", _hidden: false, _isNew: true };
   }
   function jtoForm(j) {
     var f = clone(j);
@@ -178,6 +178,9 @@
       type_ar: (f.type_ar || "").trim(), type_en: (f.type_en || "").trim(),
       summary_ar: (f.summary_ar || "").trim(), summary_en: (f.summary_en || "").trim(),
       requirements_ar: lines(f._reqAr), requirements_en: lines(f._reqEn) };
+    var ba = (f.benefits_ar || "").trim(), be = (f.benefits_en || "").trim();
+    if (ba) j.benefits_ar = ba;
+    if (be) j.benefits_en = be;
     if (f._hidden) j.hidden = true;
     return j;
   }
@@ -243,6 +246,7 @@
     h += '<label for="summary_en">Summary (EN)</label><textarea id="summary_en" data-jf="summary_en" dir="ltr">' + esc(f.summary_en) + '</textarea>';
     h += '</div><div class="ed-card"><h2>المتطلبات</h2><label for="reqar">المتطلبات بالعربي (سطر لكل متطلب)</label><textarea id="reqar" data-jf="_reqAr">' + esc(f._reqAr) + '</textarea>';
     h += '<label for="reqen">Requirements (EN), one per line</label><textarea id="reqen" data-jf="_reqEn" dir="ltr">' + esc(f._reqEn) + '</textarea></div>';
+    h += '<div class="ed-card"><h2>المزايا</h2>' + jfield("benefits_ar", "المزايا (عربي، سطر واحد)", f.benefits_ar || "", "مثال: رواتب مجزية وحوافز") + jfield("benefits_en", "Benefits (EN)", f.benefits_en || "", "e.g. Competitive salaries and incentives") + '<p class="ed-muted">اتركها فاضية لو الوظيفة بدون مزايا معلنة، وسطر المزايا مش هيظهر في الكارت.</p></div>';
     h += '<div class="ed-card"><div class="ed-chk"><input type="checkbox" id="jhid" data-jchk="_hidden"' + (f._hidden ? " checked" : "") + '><label for="jhid">إخفاء الوظيفة من الموقع (تقدر ترجّعها في أي وقت)</label></div></div>';
     h += '<div class="ed-bar">' + (S.jisNew ? '' : '<button class="ed-btn ed-btn--d" id="jdelete"' + (S.busy ? " disabled" : "") + '>حذف</button>') + '<button class="ed-btn ed-btn--o" id="jcancel">إلغاء</button><button class="ed-btn" id="jsave"' + (S.busy ? " disabled" : "") + '>' + (S.busy ? "جاري الحفظ…" : "حفظ ونشر") + '</button></div>';
     app.innerHTML = h;

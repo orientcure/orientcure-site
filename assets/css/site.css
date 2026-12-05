@@ -1685,5 +1685,7 @@ html[lang="en"] .oc-foot h2 { letter-spacing: 0.1em; text-transform: uppercase; 
 .oc-job__meta span + span::before { content: "·"; color: var(--oc-bronze-400); }
 .oc-job__summary { font-size: 14.5px; line-height: 1.9; color: var(--oc-ink); }
 .oc-job__reqs { font-size: 13.5px; line-height: 1.9; color: var(--oc-muted); padding-inline-start: 20px; display: grid; gap: 4px; }
+.oc-job__benefits { font-size: 13.5px; line-height: 1.9; color: var(--oc-ink-2); }
+.oc-job__benefits strong { color: var(--oc-ink); font-weight: 600; }
 .oc-jobs__cvnote { background: #fbf7ee; border-color: var(--oc-bronze-200); color: var(--oc-ink); }
 .oc-jobs .oc-empty .oc-btn { justify-self: center; }

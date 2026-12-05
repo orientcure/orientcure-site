@@ -697,7 +697,7 @@
     head: "بيانات المتقدم:",
     pos: "الوظيفة: ", nm: "الاسم: ", ph: "الهاتف: ",
     exp: "سنوات الخبرة: ", qual: "المؤهل / التخصص: ",
-    car: "نوع السيارة: ", nt: "ملاحظات: ",
+    car: "نوع السيارة: ", nt: "ملاحظات: ", benefits: "المزايا: ",
     cv: "السيرة الذاتية: سأرفقها في هذه المحادثة."
   } : {
     title: "Job application — Orient Cure",
@@ -708,7 +708,7 @@
     head: "Applicant details:",
     pos: "Position: ", nm: "Name: ", ph: "Phone: ",
     exp: "Years of experience: ", qual: "Qualification: ",
-    car: "Car type: ", nt: "Notes: ",
+    car: "Car type: ", nt: "Notes: ", benefits: "Benefits: ",
     cv: "CV: I will attach it in this chat."
   };
 
@@ -782,6 +782,7 @@
         (meta.length ? '<p class="oc-job__meta">' + meta.map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("") + "</p>" : "") +
         (jobText(j, "summary") ? '<p class="oc-job__summary">' + esc(jobText(j, "summary")) + "</p>" : "") +
         (reqs.length ? '<ul class="oc-job__reqs">' + reqs.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul>" : "") +
+        (jobText(j, "benefits") ? '<p class="oc-job__benefits"><strong>' + JT.benefits + "</strong>" + esc(jobText(j, "benefits")) + "</p>" : "") +
         '<button class="oc-btn oc-btn--primary oc-btn--sm" type="button" data-job-apply="' + esc(j.id || "") + '">' + JT.apply + "</button></article>";
     }).join("");
     var empty = $("[data-jobs-empty]", wrap);

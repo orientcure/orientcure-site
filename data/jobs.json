@@ -24,7 +24,9 @@
     "Good experience working with breeding companies in the area",
     "A veterinarian or agricultural engineer is preferred",
     "Owning a car is preferred"
-   ]
+   ],
+   "benefits_ar": "رواتب مجزية وحوافز",
+   "benefits_en": "Competitive salaries and incentives"
   },
   {
    "id": "sales-rep-beni-suef-minya",
@@ -49,7 +51,9 @@
     "Good experience working with breeding companies in the area",
     "A veterinarian or agricultural engineer is preferred",
     "Owning a car is preferred"
-   ]
+   ],
+   "benefits_ar": "رواتب مجزية وحوافز",
+   "benefits_en": "Competitive salaries and incentives"
   }
  ]
 }
