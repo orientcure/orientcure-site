@@ -167,6 +167,80 @@
       .catch(function () { /* keep the built-in snapshot */ });
   }
 
+  /* ---------------------------------------------------------- news list
+     Items come from data/news.json at runtime, so publishing news is a data
+     edit only. Missing or malformed data leaves the built-in empty state. */
+  function newsText(obj, base) {
+    var v = AR ? obj[base + "_ar"] : obj[base + "_en"];
+    if (!v && !AR) v = obj[base + "_ar"];
+    if (!v && AR) v = obj[base + "_en"];
+    return typeof v === "string" ? v.trim() : "";
+  }
+  function safeUrl(u) {
+    if (typeof u !== "string") return "";
+    var t = u.trim();
+    if (/^(javascript|data|vbscript|file):/i.test(t)) return "";
+    return t;
+  }
+  function fmtDate(v) {
+    if (typeof v !== "string" || !v.trim()) return "";
+    var d = new Date(v.trim().length <= 10 ? v.trim() + "T00:00:00" : v.trim());
+    if (isNaN(d.getTime())) return v.trim();
+    try {
+      return d.toLocaleDateString(AR ? "ar-EG" : "en-GB",
+        { year: "numeric", month: "long", day: "numeric" });
+    } catch (e) { return v.trim(); }
+  }
+  function paintNews(wrap, items, root) {
+    var list = items.filter(function (it) {
+      return it && typeof it === "object" && newsText(it, "title") && newsText(it, "body");
+    }).slice(0, 60);
+    if (!list.length) return;
+    var html = list.map(function (it) {
+      var title = newsText(it, "title");
+      var body = newsText(it, "body");
+      var source = newsText(it, "source");
+      var href = safeUrl(it.source_url);
+      var img = safeUrl(it.image);
+      var date = fmtDate(it.date);
+      var meta = [];
+      if (date) meta.push('<time datetime="' + esc(it.date || "") + '">' + esc(date) + "</time>");
+      if (source) {
+        meta.push(esc(source) + (href
+          ? ': <a href="' + esc(href) + '" rel="noopener nofollow" target="_blank">' + esc(href.replace(/^https?:\/\//, "").replace(/\/$/, "")) + "</a>"
+          : ""));
+      }
+      var pic = img ? '<a class="oc-news__thumb" href="' + esc(img) + '"><img src="' +
+        esc(img.charAt(0) === "/" || /^[a-z]+:/i.test(img) ? img : root + img) +
+        '" alt="" loading="lazy"></a>' : "";
+      return '<article class="oc-news__item' + (img ? " oc-news__item--pic" : "") + '">' + pic +
+        '<div class="oc-news__body">' +
+        (meta.length ? '<p class="oc-news__meta">' + meta.join(' <span aria-hidden="true">·</span> ') + "</p>" : "") +
+        "<h2>" + esc(title) + "</h2>" +
+        "<p class=\"oc-news__text\">" + esc(body) + "</p>" +
+        (href ? '<a class="oc-link-arrow" href="' + esc(href) + '" rel="noopener nofollow" target="_blank">' +
+          (AR ? "قراءة الخبر من المصدر" : "Read at the source") + "</a>" : "") +
+        "</div></article>";
+    }).join("");
+    var empty = $("[data-news-empty]", wrap);
+    var ul = document.createElement("div");
+    ul.className = "oc-news__list";
+    ul.innerHTML = html;
+    if (empty) empty.remove();
+    wrap.appendChild(ul);
+  }
+  $$("[data-news]").forEach(function (wrap) {
+    var src = wrap.getAttribute("data-news-source") || (ROOT + "data/news.json");
+    if (!window.fetch) return;
+    fetch(src, { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data || !Array.isArray(data.items)) return;
+        paintNews(wrap, data.items, src.replace(/data\/news\.json.*$/, ""));
+      })
+      .catch(function () { /* keep the built-in empty state */ });
+  });
+
   /* ---------------------------------------------------------- order request */
   var mem = null;
   function read() {
