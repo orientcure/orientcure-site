@@ -1156,15 +1156,21 @@ html[lang="en"] .oc-foot h2 { letter-spacing: 0.1em; text-transform: uppercase; 
 .oc-cart {
   position: fixed;
   inset: 0;
+  block-size: 100vh;
+  block-size: 100dvh;
   z-index: 80;
   display: grid;
   grid-template-columns: 1fr;
+  grid-template-rows: minmax(0, 1fr);
   background: rgba(4, 32, 28, 0.42);
 }
 .oc-cart__panel {
   margin-inline-start: auto;
   inline-size: min(430px, 100%);
   block-size: 100%;
+  max-block-size: 100vh;
+  max-block-size: 100dvh;
+  min-block-size: 0;
   background: var(--oc-paper);
   display: flex;
   flex-direction: column;
@@ -1194,7 +1200,7 @@ html[lang="en"] .oc-foot h2 { letter-spacing: 0.1em; text-transform: uppercase; 
   cursor: pointer;
   flex: none;
 }
-.oc-cart__body { padding: 16px 18px; overflow-y: auto; flex: 1; display: grid; gap: 12px; align-content: start; }
+.oc-cart__body { padding: 16px 18px; overflow-y: auto; min-block-size: 0; overscroll-behavior: contain; flex: 1; display: grid; gap: 12px; align-content: start; }
 .oc-cart__item {
   background: #fff;
   border: 1px solid var(--oc-line);
@@ -1218,7 +1224,7 @@ html[lang="en"] .oc-foot h2 { letter-spacing: 0.1em; text-transform: uppercase; 
 }
 .oc-qty button:hover { background: var(--oc-sand); }
 .oc-qty span { min-inline-size: 34px; text-align: center; font-size: 14px; font-weight: 600; }
-.oc-cart__foot { border-block-start: 1px solid var(--oc-line); padding: 14px 18px 18px; background: #fff; display: grid; gap: 10px; }
+.oc-cart__foot { flex: none; border-block-start: 1px solid var(--oc-line); padding: 14px 18px 18px; background: #fff; display: grid; gap: 10px; }
 .oc-cart__hint { font-size: 12px; color: var(--oc-muted); line-height: 1.7; }
 .oc-cart__items { display: grid; gap: 12px; }
 .oc-cart__total {
