@@ -1,4 +1,23 @@
 {
-  "updated_at": null,
-  "items": []
+  "updated_at": "2026-12-05T19:10:00+02:00",
+  "items": [
+    {
+      "title_ar": "وزير الزراعة: استثمارات قطاع الدواجن نحو 200 مليار جنيه وقروض ميسرة بفائدة 5%",
+      "title_en": "Agriculture Minister: poultry sector investments near EGP 200 billion, with 5% soft loans",
+      "body_ar": "قال وزير الزراعة علاء فاروق إن حجم الاستثمارات في قطاع الثروة الداجنة وصل إلى نحو 200 مليار جنيه موزعة على قرابة 35 ألف مزرعة. وتشمل حزم الدعم قروضًا ميسرة بفائدة 5% وتأمين الأعلاف واللقاحات. وأضاف أن المنظمة العالمية لصحة الحيوان اعتمدت 59 منشأة معزولة من إنفلونزا الطيور، ما يتيح التصدير للخارج.",
+      "body_en": "Agriculture Minister Alaa Farouk said investments in the poultry sector have reached about EGP 200 billion across roughly 35,000 farms. Support packages include soft loans at 5% interest and securing feed and vaccine supplies. He added that the World Organisation for Animal Health has approved 59 avian-influenza-free isolated establishments, opening direct export access.",
+      "source": "موقع أجري نيوز",
+      "source_url": "https://www.agrinewz.com/1469376",
+      "date": "2026-12-03"
+    },
+    {
+      "title_ar": "عمومية القاهرة للدواجن تقر تحديد رأس المال المرخص به عند 2 مليار جنيه",
+      "title_en": "Cairo Poultry extraordinary assembly sets authorised capital at EGP 2 billion",
+      "body_ar": "وافقت الجمعية العامة غير العادية لشركة القاهرة للدواجن على تعديل المواد 3 و6 و7 من النظام الأساسي، وتحديد رأس المال المرخص به بمبلغ 2 مليار جنيه. وتراجع صافي الأرباح المجمع 39.12% في التسعة أشهر الأولى من 2026 إلى 1.43 مليار جنيه، بينما ارتفعت الإيرادات إلى 12.6 مليار جنيه.",
+      "body_en": "The extraordinary general assembly of Cairo Poultry approved amending articles 3, 6 and 7 of its articles of association and setting authorised capital at EGP 2 billion. Consolidated net profit fell 39.12% in the first nine months of 2026 to EGP 1.43 billion, while revenue rose to EGP 12.6 billion.",
+      "source": "جريدة المال",
+      "source_url": "https://almalnews.com/2150779/%D8%B9%D9%85%D9%88%D9%85%D9%8A%D8%A9-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D9%84%D8%AF%D9%88%D8%A7%D8%AC%D9%86-%D8%AA%D9%82%D8%B1-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AF-%D8%B1%D8%A3%D8%B3-%D8%A7%D9%84%D9%85%D8%A7%D9%84/",
+      "date": "2026-12-01"
+    }
+  ]
 }
