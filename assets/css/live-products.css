@@ -1,0 +1,5 @@
+/* Offer styling, loaded only when data/products.json is read. */
+.oc-lp-old{color:var(--oc-muted);font-weight:400;opacity:.8}
+.oc-lp-badge{position:absolute;inset-block-start:12px;inset-inline-end:12px;background:var(--oc-bronze);color:#fff;font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px;z-index:2}
+.oc-prod__photo,.oc-pd__photo{position:relative}
+.oc-lp-offer{display:inline-block;margin:0 0 12px;background:var(--oc-bronze-200);color:var(--oc-ink);font-weight:600;padding:6px 14px;border-radius:999px;font-size:.9rem}
