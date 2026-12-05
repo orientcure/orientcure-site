@@ -12,25 +12,39 @@
   var LANG = (document.documentElement.getAttribute("lang") || "ar").slice(0, 2);
   var AR = LANG === "ar";
   var T = AR ? {
-    orderTitle: "طلب عرض سعر", qty: "الكمية", empty: "لم تُضف أي منتج بعد.",
-    emptyHint: "أضف المنتجات التي تحتاج عرض سعر لها من صفحة المنتجات.",
-    add: "تمت الإضافة إلى طلب عرض السعر", remove: "تم الحذف من الطلب",
-    nameLabel: "اسم المزرعة أو الشركة (اختياري)", namePh: "اسم المزرعة أو الشركة",
-    header: "طلب عرض سعر — Orient Cure", products: "المنتجات:", name: "الاسم:",
-    needName: "أضف اسمك أو رسالتك أولًا.", clear: "تم تفريغ الطلب",
-    send: "إرسال الطلب عبر واتساب"
+    empty: "لم تُضف أي منتج بعد.",
+    emptyHint: "أضف المنتجات التي تحتاج طلبها من صفحة المنتجات.",
+    add: "تمت الإضافة إلى الطلب", remove: "تم الحذف من الطلب",
+    clear: "تم تفريغ الطلب", packLabel: "العبوة", copied: "تم نسخ الطلب",
+    need: "أكمل الاسم ورقم الموبايل والعنوان لإرسال الطلب.",
+    badPhone: "رقم الموبايل غير صحيح. اكتب 11 رقمًا يبدأ بـ 01، أو +20 والرقم.",
+    locWait: "جارٍ تحديد موقعك…", locOk: "تمت إضافة موقعك إلى الطلب.",
+    locNo: "لم نتمكن من قراءة موقعك. يمكنك إرسال الطلب بدونه.",
+    needName: "أضف اسمك أو رسالتك أولًا."
   } : {
-    orderTitle: "Quote request", qty: "Quantity", empty: "No products added yet.",
-    emptyHint: "Add the products you need a quote for from the products page.",
-    add: "Added to your quote request", remove: "Removed from the request",
-    nameLabel: "Farm or company name (optional)", namePh: "Farm or company name",
-    header: "Quote request — Orient Cure", products: "Products:", name: "Name:",
-    needName: "Add your name or your message first.", clear: "Request cleared",
-    send: "Send the request on WhatsApp"
+    empty: "No products added yet.",
+    emptyHint: "Add the products you want to order from the products page.",
+    add: "Added to your order", remove: "Removed from the order",
+    clear: "Order cleared", packLabel: "Pack", copied: "Order copied",
+    need: "Add your name, mobile number and address to send the order.",
+    badPhone: "That mobile number does not look right. Use 11 digits starting 01, or +20 and the number.",
+    locWait: "Getting your location…", locOk: "Your location was added to the order.",
+    locNo: "We could not read your location. You can still send the order without it.",
+    needName: "Add your name or your message first."
   };
 
-  var WA = "201080606089";
+  /* Order handoff numbers, read from the drawer markup (content.ORDER_WA).
+     One number today: everything goes to the first entry. Add a second there
+     when volume is split; nothing rotates yet. */
+  var WA_ORDERS = (function () {
+    var el = $("[data-cart]");
+    var v = el && el.getAttribute("data-order-wa");
+    var list = v ? v.split(",") : [];
+    return list.length ? list : ["201101178180"];
+  })();
+  function waNumber() { return WA_ORDERS[0]; }
   var STORE = "oc_order_v1";
+  var CSTORE = "oc_order_cust_v1";
   var META = window.OC_PRODUCTS || {};
 
   function scriptRoot() {
@@ -258,7 +272,7 @@
       .catch(function () { /* keep the built-in empty state */ });
   });
 
-  /* ---------------------------------------------------------- order request */
+  /* ---------------------------------------------------------- order */
   var mem = null;
   function read() {
     if (mem) return mem.slice();
@@ -278,7 +292,7 @@
   function nameOf(id) {
     var m = META[id];
     if (!m) return id;
-    return (AR ? m.ar : m.en) + " (" + m.latin + ")";
+    return (AR ? m.ar || m.en || id : m.en || m.ar || id) + (m.latin ? " (" + m.latin + ")" : "");
   }
   function refreshCount() {
     var n = count();
@@ -290,58 +304,220 @@
   function addItem(id) {
     var list = read();
     var found = list.filter(function (i) { return i.id === id; })[0];
-    if (found) { found.qty = Math.min(999, found.qty + 1); }
-    else { list.push({ id: id, qty: 1 }); }
+    if (found) { found.qty = Math.min(999, (found.qty || 1) + 1); }
+    else { list.push({ id: id, qty: 1, pack: 0 }); }
     write(list);
     refreshCount();
     render();
     toast(T.add);
   }
-  function waText(list) {
-    var lines = [T.header, ""];
-    if (AR) { lines.push("المنتجات:"); } else { lines.push("Products:"); }
-    list.forEach(function (i) {
-      lines.push("- " + nameOf(i.id) + " × " + i.qty);
-    });
-    var nameInput = $("[data-cart-name]");
-    if (nameInput && nameInput.value.trim()) {
-      lines.push("", (AR ? "الاسم / المزرعة: " : "Name / farm: ") + nameInput.value.trim());
+
+  /* ---- prices: read data/products.json once, applying the same offer rules
+     the product pages use, so the total in the order matches the price shown. */
+  function offerActive(o) {
+    if (!o || !o.type) return false;
+    if (o.ends) {
+      var end = new Date(o.ends + "T23:59:59");
+      if (!isNaN(end) && end < new Date()) return false;
     }
-    lines.push("", AR ? "أرجو إرسال عرض السعر والتوافر." : "Please send the price and availability.");
-    return "https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n"));
+    return true;
   }
+  var PRICES = null, priceAsked = false;
+  function loadPrices() {
+    if (PRICES || priceAsked || !window.fetch) return;
+    priceAsked = true;
+    fetch(ROOT + "data/products.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        var map = {};
+        if (d && Array.isArray(d.products)) {
+          d.products.forEach(function (p) {
+            var o = offerActive(p.offer) ? p.offer : null;
+            map[p.slug] = (p.prices || []).map(function (r, i) {
+              var base = Number(r.egp) || 0, now = base, off = false;
+              if (o && o.type === "percent" && o.value > 0 && o.value < 100) {
+                now = Math.round(base * (100 - o.value) / 100); off = true;
+              }
+              if (o && o.type === "price" && o.packs && Number(o.packs[i]) > 0 && Number(o.packs[i]) < base) {
+                now = Number(o.packs[i]); off = true;
+              }
+              return { ar: r.pack_ar || "", en: r.pack_en || "", egp: now, base: base, off: off };
+            });
+          });
+        }
+        PRICES = map;
+        render();
+      })
+      .catch(function () { PRICES = {}; });
+  }
+  function rowsOf(id) { return (PRICES && PRICES[id]) || []; }
+  function rowOf(item) {
+    var rows = rowsOf(item.id);
+    if (!rows.length) return null;
+    var i = Number(item.pack) || 0;
+    return rows[i] || rows[0] || null;
+  }
+  function packLabel(row) {
+    if (!row) return "";
+    var l = AR ? row.ar : row.en;
+    return l || (AR ? "عبوة" : "pack");
+  }
+  function fmtNum(n) { return Number(n || 0).toLocaleString("en-US"); }
+  function money(n) { var v = fmtNum(n); return AR ? v + " ج.م" : "EGP " + v; }
+
+  /* ---- customer details */
+  var CUST = { name: "", phone: "", addr: "", notes: "" };
+  var GEO = null, GEO_HINT = "";
+  function loadCust() {
+    try {
+      var raw = localStorage.getItem(CSTORE);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (o && typeof o === "object") {
+        CUST.name = o.name || ""; CUST.phone = o.phone || "";
+        CUST.addr = o.addr || ""; CUST.notes = o.notes || "";
+      }
+    } catch (e) {}
+  }
+  function saveCust() { try { localStorage.setItem(CSTORE, JSON.stringify(CUST)); } catch (e) {} }
+  function normPhone(v) {
+    var d = String(v || "").replace(/\D/g, "");
+    if (d.indexOf("00") === 0) d = d.slice(2);
+    if (d.length === 12 && d.indexOf("20") === 0) d = "0" + d.slice(2);
+    return d;
+  }
+  function phoneOK(v) { return /^01\d{9}$/.test(normPhone(v)); }
+  function mapsLink() {
+    return GEO ? "https://maps.google.com/?q=" + GEO.lat.toFixed(6) + "," + GEO.lng.toFixed(6) : "";
+  }
+
+  function waLines(list) {
+    var L = [AR ? "طلب جديد — Orient Cure" : "New order — Orient Cure", ""];
+    L.push(AR ? "المنتجات:" : "Items:");
+    var total = 0, unpriced = 0;
+    list.forEach(function (it, i) {
+      var row = rowOf(it), qty = it.qty || 1;
+      var head = (i + 1) + ") " + nameOf(it.id);
+      if (row) head += " — " + packLabel(row);
+      L.push(head);
+      if (row && row.egp) {
+        var line = qty * row.egp;
+        total += line;
+        L.push("   " + qty + " × " + fmtNum(row.egp) + " = " + money(line));
+      } else {
+        unpriced++;
+        L.push("   " + (AR ? "الكمية: " : "Qty: ") + qty + " · " +
+          (AR ? "السعر عند التواصل" : "price on request"));
+      }
+    });
+    if (total) {
+      L.push("");
+      L.push((AR ? "الإجمالي" : "Total") +
+        (unpriced ? (AR ? " (لبنود لها سعر منشور)" : " (priced items)") : "") + ": " + money(total));
+    }
+    var nm = CUST.name.trim(), ph = normPhone(CUST.phone), ad = CUST.addr.trim(), nt = CUST.notes.trim();
+    L.push("");
+    L.push(AR ? "بيانات العميل:" : "Customer details:");
+    if (nm) L.push((AR ? "الاسم: " : "Name: ") + nm);
+    if (ph) L.push((AR ? "الهاتف: " : "Phone: ") + ph);
+    if (ad) L.push((AR ? "العنوان: " : "Address: ") + ad.replace(/\s*\n+\s*/g, AR ? "، " : ", "));
+    if (GEO) L.push((AR ? "الموقع: " : "Location: ") + mapsLink());
+    if (nt) L.push((AR ? "ملاحظات: " : "Notes: ") + nt.replace(/\s*\n+\s*/g, " "));
+    L.push("");
+    L.push(AR ? "أرجو تأكيد الطلب والتوافر." : "Please confirm the order and availability.");
+    return L;
+  }
+  function waText(list) {
+    return "https://wa.me/" + waNumber() + "?text=" + encodeURIComponent(waLines(list).join("\n"));
+  }
+  /* Copy is the fallback when there is no WhatsApp to hand the order to:
+     the customer pastes the same text into anything. */
+  function copyOrder() {
+    var txt = waLines(read()).join("\n");
+    var done = function () { toast(T.copied); };
+    function legacy() {
+      var ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      done();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, legacy);
+    } else { legacy(); }
+  }
+
   var drawer = $("[data-cart]");
   var lastFocus = null;
+  function syncSend() {
+    var send = $("[data-cart-send]", drawer);
+    if (send) send.href = waText(read());
+  }
   function render() {
     if (!drawer) return;
-    var body = $("[data-cart-body]", drawer);
+    var itemsEl = $("[data-cart-items]", drawer);
+    var formEl = $("[data-cart-form]", drawer);
+    var totalEl = $("[data-cart-total]", drawer);
     var list = read();
-    if (!list.length) {
-      body.innerHTML = '<div class="oc-empty" style="padding:26px 18px"><h3>' + T.empty +
-        "</h3><p>" + T.emptyHint + "</p></div>";
-    } else {
-      body.innerHTML = list.map(function (item) {
-        var m = META[item.id] || {};
-        return '<div class="oc-cart__item"><div class="oc-cart__item-head"><div>' +
-          '<div class="oc-cart__item-name">' + esc(AR ? m.ar || item.id : m.en || item.id) +
-          '</div><div class="oc-cart__item-sub">' + esc(m.latin || "") + "</div></div>" +
-          '<button class="oc-cart__close" type="button" data-remove="' + esc(item.id) +
-          '" aria-label="' + T.remove + '">' + ICON_CLOSE + "</button></div>" +
-          '<div class="oc-qty"><button type="button" data-dec="' + esc(item.id) + '" aria-label="-">−</button>' +
-          "<span>" + item.qty + "</span>" +
-          '<button type="button" data-inc="' + esc(item.id) + '" aria-label="+">+</button></div></div>';
-      }).join("") +
-        '<div class="oc-field" style="margin-block-start:6px"><label for="oc-cart-name">' + T.nameLabel +
-        '</label><input class="oc-input" id="oc-cart-name" data-cart-name type="text" placeholder="' +
-        T.namePh + '"></div>';
+    if (itemsEl) {
+      if (!list.length) {
+        itemsEl.innerHTML = '<div class="oc-empty" style="padding:26px 18px"><h3>' + T.empty +
+          "</h3><p>" + T.emptyHint + "</p></div>";
+      } else {
+        itemsEl.innerHTML = list.map(function (item) {
+          var m = META[item.id] || {};
+          var rows = rowsOf(item.id);
+          var row = rowOf(item);
+          var qty = item.qty || 1;
+          var packHtml = "";
+          if (rows.length > 1) {
+            packHtml = '<label class="oc-cart__pack"><span>' + esc(T.packLabel) + "</span>" +
+              '<select class="oc-select" data-pack="' + esc(item.id) + '">' +
+              rows.map(function (r, i) {
+                return '<option value="' + i + '"' + (i === (Number(item.pack) || 0) ? " selected" : "") + ">" +
+                  esc(packLabel(r) + " — " + money(r.egp)) + "</option>";
+              }).join("") + "</select></label>";
+          } else if (row) {
+            packHtml = '<div class="oc-cart__packlabel">' + esc(packLabel(row) + " · " + money(row.egp)) + "</div>";
+          }
+          var sumHtml = row && row.egp
+            ? '<div class="oc-cart__linesum">' + esc(money(qty * row.egp)) + "</div>" : "";
+          return '<div class="oc-cart__item"><div class="oc-cart__item-head"><div>' +
+            '<div class="oc-cart__item-name">' + esc(AR ? m.ar || item.id : m.en || item.id) +
+            "</div>" + (m.latin && m.latin !== (AR ? m.ar : m.en)
+              ? '<div class="oc-cart__item-sub">' + esc(m.latin) + "</div>" : "") + "</div>" +
+            '<button class="oc-cart__close" type="button" data-remove="' + esc(item.id) +
+            '" aria-label="' + esc(T.remove) + '">' + ICON_CLOSE + "</button></div>" +
+            packHtml +
+            '<div class="oc-cart__row2"><div class="oc-qty">' +
+            '<button type="button" data-dec="' + esc(item.id) + '" aria-label="-">−</button>' +
+            "<span>" + qty + "</span>" +
+            '<button type="button" data-inc="' + esc(item.id) + '" aria-label="+">+</button></div>' +
+            sumHtml + "</div></div>";
+        }).join("");
+      }
+    }
+    if (formEl) formEl.hidden = !list.length;
+    if (totalEl) {
+      var sum = 0, any = false, missing = false;
+      list.forEach(function (it) {
+        var r = rowOf(it);
+        if (r && r.egp) { sum += (it.qty || 1) * r.egp; any = true; } else { missing = true; }
+      });
+      totalEl.hidden = !any;
+      var v = $("[data-cart-total-value]", drawer);
+      if (v) v.textContent = money(sum) + (missing ? (AR ? " + بنود بدون سعر" : " + items on request") : "");
     }
     var send = $("[data-cart-send]", drawer);
-    if (send) {
-      send.href = waText(list);
-      send.style.display = list.length ? "" : "none";
-    }
+    if (send) { send.href = waText(list); send.style.display = list.length ? "" : "none"; }
     var clearBtn = $("[data-cart-clear]", drawer);
     if (clearBtn) clearBtn.style.display = list.length ? "" : "none";
+    loadPrices();
   }
   var ICON_CLOSE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
@@ -364,6 +540,70 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
+  function showErr(msg, field) {
+    var errEl = $("[data-cart-error]", drawer);
+    if (errEl) { errEl.textContent = msg; errEl.hidden = false; }
+    if (field && field.focus) field.focus();
+  }
+
+  function bindForm() {
+    if (!drawer) return;
+    var map = { name: "[data-of-name]", phone: "[data-of-phone]", addr: "[data-of-addr]", notes: "[data-of-notes]" };
+    Object.keys(map).forEach(function (k) {
+      var el = $(map[k], drawer);
+      if (!el) return;
+      el.value = CUST[k] || "";
+      el.addEventListener("input", function () {
+        CUST[k] = el.value;
+        saveCust();
+        el.removeAttribute("aria-invalid");
+        var errEl = $("[data-cart-error]", drawer);
+        if (errEl) errEl.hidden = true;
+        syncSend();
+      });
+      if (k === "phone") {
+        el.addEventListener("blur", function () {
+          var v = el.value.trim();
+          if (v && !phoneOK(v)) el.setAttribute("aria-invalid", "true");
+          else el.removeAttribute("aria-invalid");
+        });
+      }
+    });
+    var st = $("[data-of-geo-status]", drawer);
+    if (st) GEO_HINT = st.textContent;
+    var geoBtn = $("[data-of-geo]", drawer);
+    var geoClr = $("[data-of-geo-clear]", drawer);
+    if (geoBtn) {
+      geoBtn.addEventListener("click", function () {
+        if (!navigator.geolocation) { if (st) st.textContent = T.locNo; return; }
+        if (st) st.textContent = T.locWait;
+        geoBtn.disabled = true;
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          geoBtn.disabled = false;
+          GEO = {
+            lat: pos.coords.latitude,
+            lng: pos.coords.longitude,
+            acc: Math.round(pos.coords.accuracy || 0)
+          };
+          if (st) st.textContent = T.locOk + (GEO.acc ? " (±" + GEO.acc + " " + (AR ? "م" : "m") + ")" : "");
+          if (geoClr) geoClr.hidden = false;
+          syncSend();
+        }, function () {
+          geoBtn.disabled = false;
+          if (st) st.textContent = T.locNo;
+        }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+      });
+    }
+    if (geoClr) {
+      geoClr.addEventListener("click", function () {
+        GEO = null;
+        if (st) st.textContent = GEO_HINT;
+        geoClr.hidden = true;
+        syncSend();
+      });
+    }
+  }
+
   $$("[data-cart-open]").forEach(function (b) {
     b.addEventListener("click", function () { render(); openDrawer(); });
   });
@@ -379,9 +619,14 @@
       if (dec) { change(dec.getAttribute("data-dec"), -1); }
       if (rem) { removeItem(rem.getAttribute("data-remove")); }
     });
-    drawer.addEventListener("input", function () {
-      var send = $("[data-cart-send]", drawer);
-      if (send) send.href = waText(read());
+    drawer.addEventListener("change", function (ev) {
+      var sel = ev.target.closest ? ev.target.closest("[data-pack]") : null;
+      if (!sel) return;
+      var id = sel.getAttribute("data-pack");
+      var list = read();
+      list.forEach(function (i) { if (i.id === id) i.pack = Number(sel.value) || 0; });
+      write(list);
+      render();
     });
     var clearBtn = $("[data-cart-clear]", drawer);
     if (clearBtn) {
@@ -389,9 +634,33 @@
         write([]); refreshCount(); render(); toast(T.clear);
       });
     }
+    var copyBtn = $("[data-cart-copy]", drawer);
+    if (copyBtn) copyBtn.addEventListener("click", copyOrder);
+    var sendBtn = $("[data-cart-send]", drawer);
+    if (sendBtn) {
+      sendBtn.addEventListener("click", function (ev) {
+        var list = read();
+        if (!list.length) { ev.preventDefault(); return; }
+        var nameEl = $("[data-of-name]", drawer);
+        var phoneEl = $("[data-of-phone]", drawer);
+        var addrEl = $("[data-of-addr]", drawer);
+        if (!CUST.name.trim()) { ev.preventDefault(); showErr(T.need, nameEl); return; }
+        if (!phoneOK(CUST.phone)) {
+          ev.preventDefault();
+          if (phoneEl) phoneEl.setAttribute("aria-invalid", "true");
+          showErr(T.badPhone, phoneEl);
+          return;
+        }
+        if (!CUST.addr.trim()) { ev.preventDefault(); showErr(T.need, addrEl); return; }
+        var errEl = $("[data-cart-error]", drawer);
+        if (errEl) errEl.hidden = true;
+        sendBtn.href = waText(list);
+      });
+    }
     document.addEventListener("keydown", function (ev) {
       if (ev.key === "Escape" && !drawer.hidden) closeDrawer();
     });
+    bindForm();
   }
   function change(id, delta) {
     var list = read();
@@ -408,6 +677,7 @@
   $$("[data-add]").forEach(function (b) {
     b.addEventListener("click", function () { addItem(b.getAttribute("data-add")); });
   });
+  loadCust();
   refreshCount();
   render();
 
@@ -420,6 +690,10 @@
     var msg = $("[data-wa-msg]", form);
     var sendBtn = $("[data-wa-send]", form);
     var errEl = $("[data-form-error]", form);
+    var contactWa = (function () {
+      var m = sendBtn && /wa\.me\/(\d+)/.exec(sendBtn.getAttribute("href") || "");
+      return m ? m[1] : "201080606089";
+    })();
 
     function build() {
       var lines = [];
@@ -428,7 +702,7 @@
       if (name && name.value.trim()) lines.push((AR ? "الاسم: " : "Name: ") + name.value.trim());
       if (phone && phone.value.trim()) lines.push((AR ? "الهاتف: " : "Phone: ") + phone.value.trim());
       if (msg && msg.value.trim()) lines.push("", msg.value.trim());
-      return "https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n"));
+      return "https://wa.me/" + contactWa + "?text=" + encodeURIComponent(lines.join("\n"));
     }
     function sync() { if (sendBtn) sendBtn.href = build(); }
     [name, phone, topic, msg].forEach(function (el) {

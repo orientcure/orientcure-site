@@ -1220,6 +1220,35 @@ html[lang="en"] .oc-foot h2 { letter-spacing: 0.1em; text-transform: uppercase; 
 .oc-qty span { min-inline-size: 34px; text-align: center; font-size: 14px; font-weight: 600; }
 .oc-cart__foot { border-block-start: 1px solid var(--oc-line); padding: 14px 18px 18px; background: #fff; display: grid; gap: 10px; }
 .oc-cart__hint { font-size: 12px; color: var(--oc-muted); line-height: 1.7; }
+.oc-cart__items { display: grid; gap: 12px; }
+.oc-cart__total {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  padding-block-start: 12px; border-block-start: 1px dashed var(--oc-line);
+  font-size: 14px;
+}
+.oc-cart__total[hidden] { display: none; }
+.oc-cart__total strong { font-size: 17px; }
+.oc-cart__form { display: grid; gap: 14px; }
+.oc-cart__form[hidden] { display: none; }
+.oc-cart__form .oc-input,
+.oc-cart__form .oc-select,
+.oc-cart__form .oc-textarea { font-size: 16px; }
+.oc-cart__form .oc-textarea { min-block-size: 76px; }
+.oc-cart__form .oc-input[aria-invalid="true"] { border-color: #b3261e; background: #fff; }
+.oc-req { font-size: 11px; font-weight: 400; color: var(--oc-muted); margin-inline-start: 6px; }
+.oc-cart__georow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.oc-cart__unloc {
+  border: 0; background: none; padding: 4px 2px; font: inherit; font-size: 12.5px;
+  color: var(--oc-muted); text-decoration: underline; cursor: pointer;
+}
+.oc-cart__pack { display: grid; gap: 6px; }
+.oc-cart__pack > span { font-size: 12px; color: var(--oc-muted); }
+.oc-cart__pack .oc-select { min-block-size: 44px; font-size: 15px; }
+.oc-cart__packlabel { font-size: 12.5px; color: var(--oc-muted); }
+.oc-cart__row2 { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.oc-cart__linesum { font-size: 14px; font-weight: 600; }
+.oc-cart__footrow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.oc-cart__footrow .oc-btn { justify-content: center; }
 
 .oc-toast {
   position: fixed;
