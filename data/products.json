@@ -1,0 +1,1411 @@
+{
+ "company": "Orient Cure",
+ "source": "client brochure (22-page scanned PDF) + 2026 price list",
+ "currency": "EGP",
+ "updated": "2026-12-05",
+ "products": [
+  {
+   "page": 1,
+   "slug": "vc-enzymax",
+   "name_en": "VC ENZYMAX",
+   "name_ar": "في سي انزيمكس",
+   "category_ar": "أنزيمات وخمائر",
+   "category_en": "Enzymes and yeasts",
+   "origin_ar": "محلي",
+   "origin_en": "Local",
+   "composition": [
+    {
+     "en": "Yeast Cell Wall Extract (Saccharomyces cerevisiae)",
+     "ar": "",
+     "amount": "100 g"
+    },
+    {
+     "en": "Beta-Glucan",
+     "ar": "بيتا جلوكان",
+     "amount": "50 g"
+    },
+    {
+     "en": "Mannan Oligosaccharide",
+     "ar": "مانان أوليجوسكاريد",
+     "amount": "30 g"
+    },
+    {
+     "en": "Lactobacillus Acidophilus",
+     "ar": "لاكتوباسيلس أسيدوفيلس",
+     "amount": "2 x 10^11 CFU"
+    },
+    {
+     "en": "Xylanase Enzyme",
+     "ar": "إنزيم زيلانيز",
+     "amount": "10,000 units/g"
+    },
+    {
+     "en": "Amylase Enzyme",
+     "ar": "إنزيم أميليز",
+     "amount": "15,000 units/g"
+    },
+    {
+     "en": "Phytase Enzyme",
+     "ar": "إنزيم فيتاز",
+     "amount": "20,000 units/g"
+    },
+    {
+     "en": "Cellulase Enzyme",
+     "ar": "إنزيم سيليوليز",
+     "amount": "5,000 units/g"
+    },
+    {
+     "en": "Protease Enzyme",
+     "ar": "إنزيم بروتياز",
+     "amount": "12,000 units/g"
+    },
+    {
+     "en": "Beta-Glucanase Enzyme",
+     "ar": "إنزيم بيتا جلوكاناز",
+     "amount": "3,000 units/g"
+    },
+    {
+     "en": "Methionine",
+     "ar": "ميثيونين",
+     "amount": "50 g"
+    },
+    {
+     "en": "Lysine",
+     "ar": "ليسين",
+     "amount": "40 g"
+    },
+    {
+     "en": "Threonine",
+     "ar": "ثريونين",
+     "amount": "30 g"
+    },
+    {
+     "en": "Tryptophan",
+     "ar": "تريبتوفان",
+     "amount": "25 g"
+    },
+    {
+     "en": "Arginine",
+     "ar": "أرجينين",
+     "amount": "10 g"
+    },
+    {
+     "en": "Glycine",
+     "ar": "جلايسين",
+     "amount": "10 g"
+    },
+    {
+     "en": "Glutamine",
+     "ar": "جلوتامين",
+     "amount": "10 g"
+    },
+    {
+     "en": "Leucine",
+     "ar": "ليوسين",
+     "amount": "10 g"
+    },
+    {
+     "en": "Turmeric Extract",
+     "ar": "مستخلص الكركم",
+     "amount": "50 g"
+    },
+    {
+     "en": "Black Seed Extract",
+     "ar": "مستخلص حبة البركة",
+     "amount": "50 g"
+    }
+   ],
+   "indications_en": [
+    "Improved growth rate and feed conversion ratio",
+    "Improved protein digestion and absorption",
+    "Enhanced carbohydrate metabolism and fiber breakdown",
+    "Reduced anti-nutritional factors in feed",
+    "Improved protein and energy utilization and support for muscle growth",
+    "Reduced intestinal viscosity and wet litter problems",
+    "Activated immunity, improved probiotic balance, and reduced gastrointestinal disorders"
+   ],
+   "indications_ar": [
+    "تحسين معدل النمو ومعامل التحويل الغذائي",
+    "تحسين هضم وامتصاص البروتين",
+    "تعزيز تمثيل الكربوهيدرات وتكسير الألياف",
+    "تقليل تأثير العوامل المضادة للتغذية في العلف",
+    "تحسين الاستفادة من البروتين والطاقة ودعم نمو العضلات",
+    "تقليل لزوجة الأمعاء ومشكلة الفرشة الرطبة",
+    "تنشيط المناعة وتحسين توازن البكتيريا النافعة وتقليل أمراض الجهاز الهضمي"
+   ],
+   "dosage_en": "0.5-1 ml per 1 liter of drinking water.",
+   "dosage_ar": "0.5-1 مل لكل 1 لتر من مياه الشرب",
+   "pack_brochure": "500 ml",
+   "prices": [
+    {
+     "pack_ar": "نصف لتر",
+     "pack_en": "0.5 L",
+     "egp": 700
+    },
+    {
+     "pack_ar": "لتر",
+     "pack_en": "1 L",
+     "egp": 1300
+    }
+   ],
+   "image": "vc-enzymax.jpg",
+   "image_thumb": "vc-enzymax-thumb.jpg",
+   "source_page": 1,
+   "brochure_subtitle_ar": "",
+   "note_ar": "",
+   "note_en": "",
+   "low_res": false
+  },
+  {
+   "page": 2,
+   "slug": "multi-vit",
+   "name_en": "MULTI VIT",
+   "name_ar": "مالتي فيت",
+   "category_ar": "مجموعة فيتامينات ومنشط نمو",
+   "category_en": "Vitamins and growth stimulant",
+   "origin_ar": "محلي",
+   "origin_en": "Local",
+   "composition": [
+    {
+     "en": "Vitamin A (oil)",
+     "ar": "فيتامين أ زيتي",
+     "amount": "0.6 g"
+    },
+    {
+     "en": "Vitamin D3 (oil)",
+     "ar": "فيتامين د3 زيتي",
+     "amount": "0.4 g"
+    },
+    {
+     "en": "Vitamin E (oil)",
+     "ar": "فيتامين هـ زيتي",
+     "amount": "10.3 g"
+    },
+    {
+     "en": "Vitamin K3",
+     "ar": "فيتامين ك3",
+     "amount": "0.796 g"
+    },
+    {
+     "en": "Vitamin B1",
+     "ar": "فيتامين ب1",
+     "amount": "1.25 g"
+    },
+    {
+     "en": "Vitamin B2",
+     "ar": "فيتامين ب2",
+     "amount": "0.65 g"
+    },
+    {
+     "en": "Vitamin B6",
+     "ar": "فيتامين ب6",
+     "amount": "0.7 g"
+    },
+    {
+     "en": "Vitamin B12 (1%)",
+     "ar": "فيتامين ب12 (1%)",
+     "amount": "0.53 g"
+    },
+    {
+     "en": "Biotin (2%)",
+     "ar": "بيوتين 2%",
+     "amount": "0.25 g"
+    },
+    {
+     "en": "Folic Acid",
+     "ar": "حمض الفوليك",
+     "amount": "0.66 g"
+    },
+    {
+     "en": "Calcium Pantothenate",
+     "ar": "كالسيوم بانتوثينات",
+     "amount": "1.1 g"
+    },
+    {
+     "en": "Ascorbic Acid (Vitamin C)",
+     "ar": "حمض الأسكوربيك (فيتامين ج)",
+     "amount": "1.5 g"
+    },
+    {
+     "en": "Propylene Glycol",
+     "ar": "بروبيلين جليكول",
+     "amount": "50 g"
+    },
+    {
+     "en": "L-Glycine 98.5%",
+     "ar": "ال-جلايسين 98.5%",
+     "amount": "0.011 g"
+    },
+    {
+     "en": "Methionine MHA (Liquid)",
+     "ar": "ميثيونين (سائل)",
+     "amount": "1.515 g"
+    },
+    {
+     "en": "L-Lysine Hydrochloride",
+     "ar": "ال-لايسين هيدروكلوريد",
+     "amount": "1.3 g"
+    },
+    {
+     "en": "Sodium Selenite",
+     "ar": "سيليتات الصوديوم",
+     "amount": "0.228 g"
+    },
+    {
+     "en": "Potassium Iodide",
+     "ar": "يوديد البوتاسيوم",
+     "amount": "0.736 g"
+    },
+    {
+     "en": "Cobalt Sulfate",
+     "ar": "كبريتات الكوبالت",
+     "amount": "2.5 g"
+    },
+    {
+     "en": "Copper Sulfate",
+     "ar": "كبريتات النحاس",
+     "amount": "8 g"
+    },
+    {
+     "en": "Zinc Sulfate",
+     "ar": "كبريتات الزنك",
+     "amount": "14 g"
+    },
+    {
+     "en": "Manganese Sulfate",
+     "ar": "كبريتات المنجنيز",
+     "amount": "19.4 g"
+    },
+    {
+     "en": "Magnesium sulfate",
+     "ar": "كبريتات المغنيسيوم",
+     "amount": "5.1 g"
+    },
+    {
+     "en": "Sodium chloride",
+     "ar": "كلوريد الصوديوم",
+     "amount": "23 g"
+    },
+    {
+     "en": "Potassium chloride",
+     "ar": "كلوريد البوتاسيوم",
+     "amount": "15.4 g"
+    },
+    {
+     "en": "Citric acid",
+     "ar": "حمض الستريك",
+     "amount": "10 g"
+    },
+    {
+     "en": "Nucleotide extract",
+     "ar": "مستخلص النيوكلوتيدات",
+     "amount": "7 g"
+    },
+    {
+     "en": "Sterols",
+     "ar": "ستيورل",
+     "amount": "35 g"
+    },
+    {
+     "en": "Sodium benzoate",
+     "ar": "بنزوات الصوديوم",
+     "amount": "3 g"
+    },
+    {
+     "en": "BHA (antioxidant)",
+     "ar": "مضاد أكسدة",
+     "amount": "0.5 g"
+    },
+    {
+     "en": "Purified water",
+     "ar": "",
+     "amount": "1 liter"
+    }
+   ],
+   "indications_en": [
+    "A powerful growth stimulant, especially in cases of delayed growth",
+    "Contains balanced proportions of vitamins, minerals, and amino acids",
+    "Increases egg production and improves shell quality",
+    "Improves fertility and raises overall productivity",
+    "Increases average weights within the flock",
+    "Supports the immune system and increases disease resistance",
+    "Used for the prevention and treatment of stress caused by transportation, diseases, vaccinations, high humidity, heat stress, and extreme temperature changes"
+   ],
+   "indications_ar": [
+    "منشط نمو قوي خاصة في حالات تأخر النمو",
+    "يحتوي على نسب متوازنة من الفيتامينات والمعادن والأحماض الأمينية",
+    "يزيد إنتاج البيض ويحسن جودة القشرة",
+    "يحسن الخصوبة ويرفع الإنتاجية العامة",
+    "يزيد متوسط الأوزان داخل القطيع",
+    "يدعم الجهاز المناعي ويرفع مقاومة الأمراض",
+    "يستخدم للمقاومة والعلاج من الإجهاد الناتج عن: التحصينات - الأمراض - النقل - الرطوبة العالية - الإجهاد الحراري - التغيرات الشديدة في درجات الحرارة"
+   ],
+   "dosage_en": "0.5-1 ml per 1 liter of drinking water for 3-5 consecutive days.",
+   "dosage_ar": "0.5-1 مل لكل 1 لتر ماء شرب لمدة 3-5 أيام متتالية",
+   "pack_brochure": "1 Liter",
+   "prices": [
+    {
+     "pack_ar": "كيلو",
+     "pack_en": "1 kg",
+     "egp": 800
+    }
+   ],
+   "image": "multi-vit.jpg",
+   "image_thumb": "multi-vit-thumb.jpg",
+   "source_page": 2,
+   "brochure_subtitle_ar": "",
+   "note_ar": "صورة العبوة في النشرة لعبوة 1 لتر، أما البيع في قائمة الأسعار فبالكيلو.",
+   "note_en": "The brochure pack shot is a 1-litre bottle; the price list sells this product by the kilo.",
+   "low_res": false
+  },
+  {
+   "page": 3,
+   "slug": "ocrint-plus",
+   "name_en": "OCRINT PLUS",
+   "name_ar": "او كرينت بلس",
+   "category_ar": "مضاد سموم بيولوجي",
+   "category_en": "Biological anti-toxin",
+   "origin_ar": "محلي",
+   "origin_en": "Local",
+   "composition": [
+    {
+     "en": "Yeast cell wall extract",
+     "ar": "مستخلص جدار خلايا الخميرة",
+     "amount": "100 g"
+    },
+    {
+     "en": "Beta-glucan",
+     "ar": "بيتا جلوكان",
+     "amount": "34 g"
+    },
+    {
+     "en": "Mannan oligosaccharide",
+     "ar": "مانان أوليجوسكاريد",
+     "amount": "29.75 g"
+    },
+    {
+     "en": "L-carnitine",
+     "ar": "ال كارنتين",
+     "amount": "20 g"
+    },
+    {
+     "en": "Sorbitol",
+     "ar": "سوربيتول",
+     "amount": "25 g"
+    }
+   ],
+   "indications_en": [
+    "Boosts the immune system",
+    "Supports liver function and aids in detoxification",
+    "Reduces the harmful effects of mycotoxins",
+    "Improves gut health and beneficial gut bacteria balance",
+    "Increases resistance to viral and bacterial diseases",
+    "Improves growth rates and feed utilization",
+    "Reduces mortality during periods of stress (heat, vaccination, transportation, feed changes)"
+   ],
+   "indications_ar": [
+    "رفع كفاءة الجهاز المناعي",
+    "دعم وظائف الكبد والمساعدة على إزالة السموم",
+    "تقليل التأثيرات الضارة للسموم الفطرية",
+    "تحسين صحة الأمعاء وتوازن البكتيريا النافعة",
+    "زيادة مقاومة الأمراض الفيروسية والبكتيرية",
+    "تحسين معدلات النمو والاستفادة من العلف",
+    "تقليل النفوق أثناء فترات الإجهاد (الحرارة – التحصين – النقل – تغيير العلف)"
+   ],
+   "dosage_en": "0.5-1 ml per liter of drinking water for 3-5 consecutive days. Preventive dose: 0.5 ml per liter of water.",
+   "dosage_ar": "0.5-1 مل لكل 1 لتر ماء شرب لمدة 3-5 أيام متتالية - جرعة وقائية: 0.5 مل لكل لتر ماء",
+   "pack_brochure": "",
+   "prices": [
+    {
+     "pack_ar": "لتر",
+     "pack_en": "1 L",
+     "egp": 1400
+    }
+   ],
+   "image": "oc-gint-plus.jpg",
+   "image_thumb": "oc-gint-plus-thumb.jpg",
+   "source_page": 3,
+   "brochure_subtitle_ar": "",
+   "note_ar": "",
+   "note_en": "",
+   "low_res": false
+  },
+  {
+   "page": 4,
+   "slug": "seramune",
+   "name_en": "SERAMUNE",
+   "name_ar": "سيراميون",
+   "category_ar": "رافع مناعة ومضاد فيروسي",
+   "category_en": "Immunity booster and antiviral",
+   "origin_ar": "إيطاليا",
+   "origin_en": "Italy",
+   "composition": [
+    {
+     "en": "Natural Cinnamon Extract (Cinnamaldehyde 100,000 mg)",
+     "ar": "مستخلص القرفة الطبيعي سينامالدهيد",
+     "amount": "100,000 mg"
+    },
+    {
+     "en": "Natural Oregano Oil (Carvacrol 49,000 mg + Thymol 1,000 mg)",
+     "ar": "زيت الأوريجانو الطبيعي كارفاكرول 49,000 مجم + ثيمول 1,000 مجم",
+     "amount": "70,000 mg"
+    },
+    {
+     "en": "Beta-Glucan 70% (Saccharomyces cerevisiae)",
+     "ar": "بيتا جلوكان 70%",
+     "amount": "50,000 mg"
+    },
+    {
+     "en": "Oligosaccharide",
+     "ar": "زيلو أوليجوسكرايد",
+     "amount": "10,000 mg"
+    },
+    {
+     "en": "Zinc Chelate Glycine (Zinc 2,500 mg)",
+     "ar": "زنك شيلات الجلايسين زنك 2,500",
+     "amount": "10,000 mg"
+    },
+    {
+     "en": "Vitamin E",
+     "ar": "فيتامين هـ",
+     "amount": "5,000 mg"
+    },
+    {
+     "en": "Glycerol Polyethylene Glycol Ricinoleate (E484)",
+     "ar": "جليسريل بولي إيثيلين جليكول ريسينوليات",
+     "amount": "50,000 mg"
+    },
+    {
+     "en": "BHT (E321)",
+     "ar": "",
+     "amount": "100 mg"
+    },
+    {
+     "en": "Propylene Glycol",
+     "ar": "بروبيلين جليكول",
+     "amount": "50,000 mg"
+    },
+    {
+     "en": "Demineralized Water",
+     "ar": "ماء منزوع الأملاح",
+     "amount": "up to 1 liter"
+    }
+   ],
+   "indications_en": [
+    "Natural growth promoter and productive performance enhancer",
+    "Enhanced natural immunity",
+    "Support for gut health and microbial balance",
+    "Reduction of intestinal diarrhea",
+    "Reduction of bacterial microbial load",
+    "Improved feed conversion ratio",
+    "It supplies lymphocytes",
+    "It supplies macrophages, which engulf the virus",
+    "Strengthens respiratory immunity, reducing the severity of coughing, sneezing and secretions",
+    "Boosting cellular and humoral immunity, which helps the bird's body produce stronger antibodies against the virus"
+   ],
+   "indications_ar": [
+    "منشط نمو طبيعي ومحسن أداء إنتاجي",
+    "رفع كفاءة المناعة الطبيعية",
+    "دعم صحة الأمعاء والتوازن الميكروبي",
+    "تقليل الإسهالات المعوية",
+    "تقليل الحمل الميكروبي البكتيري",
+    "تحسين معامل التحويل الغذائي",
+    "تحسين الاستفادة من العلف",
+    "دعم القطيع خلال الإجهاد والتحصين",
+    "تزود الغلايا اللمفاوية",
+    "تزود الميكروفاج التي تعمل على التهام الفيروس",
+    "تقوية المناعة في الجهاز التنفسي فيقلل شدة الكحة والعطس والإفرازات",
+    "رفع المناعة الخلوية والخلطية فيساعد جسم الطائر يكون أقوى أجسام مضادة ضد الفيروس"
+   ],
+   "dosage_en": "0.5-1 ml per 1 liter of drinking water for 3-5 consecutive days, repeat as needed.",
+   "dosage_ar": "0.5-1 مل لكل لتر من ماء الشرب لمدة 3-5 أيام متتالية وتكرر عند الحاجة",
+   "pack_brochure": "1 Liter",
+   "prices": [
+    {
+     "pack_ar": "نصف لتر",
+     "pack_en": "0.5 L",
+     "egp": 2400
+    },
+    {
+     "pack_ar": "لتر",
+     "pack_en": "1 L",
+     "egp": 4700
+    }
+   ],
+   "image": "seramune.jpg",
+   "image_thumb": "seramune-thumb.jpg",
+   "source_page": 4,
+   "brochure_subtitle_ar": "",
+   "note_ar": "",
+   "note_en": "",
+   "low_res": false
+  },
+  {
+   "page": 5,
+   "slug": "tuxano",
+   "name_en": "TUXANO",
+   "name_ar": "توكسانو",
+   "category_ar": "مضاد سموم بيولوجي",
+   "category_en": "Biological anti-toxin",
+   "origin_ar": "إيطاليا",
+   "origin_en": "Italy",
+   "composition": [
+    {
+     "en": "Yeast Extract (Dried Cell Wall of Saccharomyces cerevisiae)",
+     "ar": "مستخلص الخميرة",
+     "amount": "110,000 mg"
+    },
+    {
+     "en": "Mannan Oligosaccharide",
+     "ar": "مانان أوليجوسكاريد",
+     "amount": "22,500 mg"
+    },
+    {
+     "en": "Beta-Glucan 1,3/1,6",
+     "ar": "بيتا جلوكان 1,3 / 1,6",
+     "amount": "27,500 mg"
+    },
+    {
+     "en": "Fructooligosaccharide (FOS) 90%",
+     "ar": "فركتو أوليجوسكاريد 90%",
+     "amount": "5,000 mg"
+    },
+    {
+     "en": "Xylooligosaccharide (XOS) 35%",
+     "ar": "زيلو أوليجوسكاريد",
+     "amount": "5,000 mg"
+    },
+    {
+     "en": "Lactobacillus acidophilus Extract (Inactive)",
+     "ar": "مستخلص لاكتوباسيلس أسيدوفيلس غير نشط",
+     "amount": "50,000 mg"
+    },
+    {
+     "en": "Artichoke Extract (Cynarin 1,000 mg)",
+     "ar": "مستخلص الخرشوف سينارين",
+     "amount": "50,000 mg"
+    },
+    {
+     "en": "Sorbitol 70%",
+     "ar": "سوربيتول 70%",
+     "amount": "20,000 mg"
+    },
+    {
+     "en": "Propylene Glycol (1,2-Propanediol)",
+     "ar": "بروبيلين جليكول 1,2 بروبانديول",
+     "amount": "50,000 mg"
+    },
+    {
+     "en": "L-Carnitine",
+     "ar": "ال-كارنتين",
+     "amount": "50,000 mg"
+    },
+    {
+     "en": "Inositol",
+     "ar": "إينوزيتول",
+     "amount": "8,000 mg"
+    },
+    {
+     "en": "Propionic Acid 99%",
+     "ar": "حمض البروبيونيك 99%",
+     "amount": "10,000 mg"
+    },
+    {
+     "en": "Calcium Propionate 97%",
+     "ar": "بروبيونات الكالسيوم 97%",
+     "amount": "20,000 mg"
+    },
+    {
+     "en": "Lactic Acid 80%",
+     "ar": "حمض اللاكتيك 80%",
+     "amount": "10,000 mg"
+    },
+    {
+     "en": "Formic Acid 80%",
+     "ar": "حمض الفورميك 80%",
+     "amount": "3,000 mg"
+    },
+    {
+     "en": "Citric Acid 91.4%",
+     "ar": "حمض الستريك 91.4%",
+     "amount": "5,000 mg"
+    },
+    {
+     "en": "Demineralized water",
+     "ar": "ماء مقطر",
+     "amount": "up to 1 liter"
+    }
+   ],
+   "indications_en": [
+    "Boosts the immune system",
+    "Supports liver function and aids detoxification",
+    "Reduces the harmful effects of mycotoxins",
+    "Improves gut health and beneficial bacteria balance",
+    "Increases resistance to viral and bacterial diseases",
+    "Improves growth rates and feed utilization",
+    "Reduces mortality during periods of stress"
+   ],
+   "indications_ar": [
+    "رفع كفاءة الجهاز المناعي",
+    "دعم وظائف الكبد والمساعدة على إزالة السموم",
+    "تقليل التأثيرات الضارة للسموم الفطرية",
+    "تحسين صحة الأمعاء وتوازن البكتيريا النافعة",
+    "زيادة مقاومة الأمراض الفيروسية والبكتيرية",
+    "تحسين معدلات النمو والاستفادة من العلف",
+    "تقليل النفوق أثناء فترات الإجهاد"
+   ],
+   "dosage_en": "0.5-1 ml per 1 liter of drinking water for 3-5 consecutive days.",
+   "dosage_ar": "0.5-1 مل لكل 1 لتر ماء شرب لمدة 3-5 أيام متتالية",
+   "pack_brochure": "",
+   "prices": [
+    {
+     "pack_ar": "لتر",
+     "pack_en": "1 L",
+     "egp": 2100
+    }
+   ],
+   "image": "tuxano.jpg",
+   "image_thumb": "tuxano-thumb.jpg",
+   "source_page": 5,
+   "brochure_subtitle_ar": "",
+   "note_ar": "",
+   "note_en": "",
+   "low_res": false
+  },
+  {
+   "page": 6,
+   "slug": "livoro",
+   "name_en": "LIVORO",
+   "name_ar": "ليفورو",
+   "category_ar": "منشط كبدي",
+   "category_en": "Liver tonic",
+   "origin_ar": "محلي",
+   "origin_en": "Local",
+   "composition": [
+    {
+     "en": "L-Carnitine",
+     "ar": "إل-كارنيتين",
+     "amount": "25 mg"
+    },
+    {
+     "en": "Sorbitol",
+     "ar": "سوربيتول",
+     "amount": "200 mg"
+    },
+    {
+     "en": "Cynarin",
+     "ar": "سينارين",
+     "amount": "20 mg"
+    },
+    {
+     "en": "Silymarin",
+     "ar": "سيليمارين",
+     "amount": "50 mg"
+    },
+    {
+     "en": "Vitamin B1",
+     "ar": "فيتامين ب 1",
+     "amount": "5 mg"
+    },
+    {
+     "en": "Vitamin B2",
+     "ar": "فيتامين ب 2",
+     "amount": "8 mg"
+    },
+    {
+     "en": "Betaine",
+     "ar": "بيتايين",
+     "amount": "50 mg"
+    },
+    {
+     "en": "Choline chloride",
+     "ar": "كولين كلوريد",
+     "amount": "80 mg"
+    },
+    {
+     "en": "Methionine",
+     "ar": "ميثيونين",
+     "amount": "50 mg"
+    },
+    {
+     "en": "Lysine",
+     "ar": "ليسين",
+     "amount": "25 mg"
+    },
+    {
+     "en": "Molasses",
+     "ar": "مولاس",
+     "amount": "100 mg"
+    }
+   ],
+   "indications_en": [
+    "Supports and improves liver function",
+    "Detoxifies the liver",
+    "Protects liver cells from oxidation and free radicals",
+    "Treats and prevents fatty liver disease",
+    "Supports hepatitis and metabolic liver disorders",
+    "Stimulates bile secretion and liver enzymes",
+    "Improves digestion and metabolism",
+    "Accelerates liver cell regeneration and healing",
+    "Enhances productivity during metabolic stress"
+   ],
+   "indications_ar": [
+    "دعم وتحسين وظائف الكبد",
+    "إزالة السموم الكبدية",
+    "حماية خلايا الكبد من الأكسدة والشوارد الحرة",
+    "علاج والوقاية من الكبد الدهني",
+    "دعم حالات التهاب الكبد واضطرابات الكبد الأيضية",
+    "تنشيط إفراز العصارة الصفراوية وإنزيمات الكبد",
+    "تحسين الهضم والتمثيل الغذائي",
+    "تسريع تجدد خلايا الكبد وشفائها",
+    "تحسين الأداء الإنتاجي أثناء الإجهاد الأيضي"
+   ],
+   "dosage_en": "0.5 ml per 1 liter of drinking water for 3-5 days, repeat as needed or during stress or fungal infections.",
+   "dosage_ar": "0.5 مل لكل 1 لتر من ماء الشرب لمدة 3-5 أيام، وتكرر عند الحاجة أو خلال الإجهاد أو التسممات الفطرية",
+   "pack_brochure": "1 Liter",
+   "prices": [
+    {
+     "pack_ar": "لتر",
+     "pack_en": "1 L",
+     "egp": 900
+    }
+   ],
+   "image": "livoro.jpg",
+   "image_thumb": "livoro-thumb.jpg",
+   "source_page": 6,
+   "brochure_subtitle_ar": "",
+   "note_ar": "",
+   "note_en": "",
+   "low_res": false
+  },
+  {
+   "page": 7,
+   "slug": "kena-lectin",
+   "name_en": "KENA LECTIN",
+   "name_ar": "كينا ليكتين",
+   "category_ar": "رافع مناعة ومضاد فيروسي",
+   "category_en": "Immunity booster and antiviral",
+   "origin_ar": "محلي",
+   "origin_en": "Local",
+   "composition": [
+    {
+     "en": "Lectin",
+     "ar": "ليكتين",
+     "amount": "100,000 mg"
+    },
+    {
+     "en": "Fructooligosaccharides",
+     "ar": "فركتو أوليجوسكاريد",
+     "amount": "25,000 mg"
+    },
+    {
+     "en": "Inulin",
+     "ar": "إينولين",
+     "amount": "22,500 mg"
+    },
+    {
+     "en": "Carvacrol",
+     "ar": "كارفاكرول",
+     "amount": "25,000 mg"
+    },
+    {
+     "en": "Oregano Oil",
+     "ar": "زيت الأوريجانو",
+     "amount": "50,000 mg"
+    },
+    {
+     "en": "Carvacrol",
+     "ar": "كارفاكرول",
+     "amount": "38,200 mg"
+    },
+    {
+     "en": "Thymol",
+     "ar": "ثيمول",
+     "amount": "3,125 mg"
+    },
+    {
+     "en": "Beta-glucan 1,3-1,6",
+     "ar": "بيتا جلوكان 1,3-1,6",
+     "amount": "30,000 mg"
+    },
+    {
+     "en": "Cineole (Eucalyptus Oil)",
+     "ar": "(سينول (زيت الأوكالبتوس",
+     "amount": "15,000 mg"
+    },
+    {
+     "en": "Demineralized water",
+     "ar": "ماء مقطر",
+     "amount": "up to 1 liter"
+    }
+   ],
+   "indications_en": [
+    "Enhance natural immunity and disease resistance",
+    "Improve productive performance and growth rates",
+    "Improve digestive health and integrity",
+    "Reduce the adhesion of pathogenic microorganisms to the intestinal wall",
+    "Support beneficial bacteria and improve microbial balance",
+    "Reduce intestinal diarrhea and digestive disorders",
+    "Improve feed conversion ratio (FCR)",
+    "Reduce the effects of intestinal microbial toxins",
+    "Support birds during periods of stress and vaccination",
+    "It supplies lymphocytes",
+    "Bacterial enteritis",
+    "Intestinal malabsorption",
+    "Heat stress",
+    "It supplies macrophages, which engulf the virus",
+    "After antibiotic treatment to restore gut flora balance"
+   ],
+   "indications_ar": [
+    "تحسين كفاءة الأداء الإنتاجي ومعدلات النمو",
+    "رفع المناعة الطبيعية ومقاومة الأمراض",
+    "تحسين صحة وسلامة الجهاز الهضمي",
+    "تقليل التصاق الميكروبات المرضية بجدار الأمعاء",
+    "دعم البكتيريا النافعة وتحسين التوازن الميكروبي",
+    "تقليل الإسهالات المعوية واضطرابات الهضم",
+    "تحسين معامل التحويل الغذائي",
+    "تقليل تأثير السموم الميكروبية المعوية",
+    "دعم الطيور خلال فترات الإجهاد والتحصين",
+    "تزود الخلايا اللمفاوية",
+    "التهابات الأمعاء البكتيرية",
+    "سوء الامتصاص المعوي",
+    "الإجهاد الحراري",
+    "تزود الميكروفاج التي تعمل على التهام الفيروس",
+    "بعد العلاج بالمضادات الحيوية لإعادة توازن الفلورا المعوية"
+   ],
+   "dosage_en": "1 ml per 4 liters of drinking water, use for 3-5 consecutive days and repeat as needed or during periods of stress or disease challenges.",
+   "dosage_ar": "1 مل لكل 4 لتر من ماء الشرب، يستخدم لمدة 3-5 أيام متتالية ويكرر عند الحاجة أو خلال فترات الإجهاد أو التحديات المرضية",
+   "pack_brochure": "",
+   "prices": [
+    {
+     "pack_ar": "نصف لتر",
+     "pack_en": "0.5 L",
+     "egp": 1600
+    },
+    {
+     "pack_ar": "لتر",
+     "pack_en": "1 L",
+     "egp": 3000
+    }
+   ],
+   "image": "kena-lectin.jpg",
+   "image_thumb": "kena-lectin-thumb.jpg",
+   "source_page": 7,
+   "brochure_subtitle_ar": "",
+   "note_ar": "",
+   "note_en": "",
+   "low_res": true
+  },
+  {
+   "page": 8,
+   "slug": "orio-nil",
+   "name_en": "ORIO NIL",
+   "name_ar": "اورونيل",
+   "category_ar": "غسيل كلوي",
+   "category_en": "Kidney flush",
+   "origin_ar": "محلي",
+   "origin_en": "Local",
+   "composition": [
+    {
+     "en": "Boldo extract",
+     "ar": "مستخلص البولدو",
+     "amount": "10 g"
+    },
+    {
+     "en": "Echinacea extract",
+     "ar": "مستخلص الإكيناسيا",
+     "amount": "15 g"
+    },
+    {
+     "en": "Betaine",
+     "ar": "بيتايين",
+     "amount": "50 g"
+    },
+    {
+     "en": "Potassium chloride",
+     "ar": "كلوريد البوتاسيوم",
+     "amount": "250 g"
+    },
+    {
+     "en": "Sodium bicarbonate",
+     "ar": "بيكربونات الصوديوم",
+     "amount": "120 g"
+    },
+    {
+     "en": "Magnesium sulfate",
+     "ar": "كبريتات المغنيسيوم",
+     "amount": "30 g"
+    },
+    {
+     "en": "Sodium chloride",
+     "ar": "كلوريد الصوديوم",
+     "amount": "95 g"
+    },
+    {
+     "en": "Selenium",
+     "ar": "سيلينيوم",
+     "amount": "0.3 g"
+    },
+    {
+     "en": "Cobalt",
+     "ar": "كوبالت",
+     "amount": "1.1 g"
+    },
+    {
+     "en": "Zinc sulfate",
+     "ar": "كبريتات الزنك",
+     "amount": "5 g"
+    },
+    {
+     "en": "Manganese sulfate",
+     "ar": "كبريتات المنغنيز",
+     "amount": "6 g"
+    },
+    {
+     "en": "Sorbitol",
+     "ar": "سوربيتول",
+     "amount": "110 g"
+    },
+    {
+     "en": "Lysine",
+     "ar": "لايسين",
+     "amount": "10 g"
+    },
+    {
+     "en": "Methionine",
+     "ar": "ميثيونين",
+     "amount": "8 g"
+    },
+    {
+     "en": "Citric acid",
+     "ar": "حمض الستريك",
+     "amount": "10 g"
+    },
+    {
+     "en": "Silicon acid",
+     "ar": "حمض الساليسيليك",
+     "amount": "20 g"
+    },
+    {
+     "en": "Carrier",
+     "ar": "مادة حاملة",
+     "amount": "up to 1 kg"
+    }
+   ],
+   "indications_en": [
+    "Supports liver and kidney function and helps in detoxification",
+    "Prolongs the productive lifespan of birds and increases productivity",
+    "Increases bile secretion and prevents fatty liver syndrome",
+    "A powerful diuretic that helps in the rapid elimination of metabolic waste",
+    "Purifies the blood of mycotoxins and prevents the formation of kidney stones",
+    "Protects against visceral and articular gout and reduces premature mortality",
+    "Aids in the excretion of uric acid and reduces the effects of free radicals"
+   ],
+   "indications_ar": [
+    "يدعم وظائف الكبد والكلى ويساعد على إزالة السموم",
+    "يطيل العمر الإنتاجي للطيور ويزيد الإنتاجية",
+    "يزيد إفراز العصارة الصفراوية ويمنع متلازمة الكبد الدهني",
+    "مدر بولي قوي يساعد على التخلص السريع من الفضلات الأيضية",
+    "ينقي الدم من السموم الفطرية ويمنع تكون حصوات الكلى",
+    "يقي من النقرس الحشوي والمفصلي ويقلل النفوق المبكر",
+    "يساعد على إخراج حمض اليوريك ويقلل تأثير الشوارد الحرة"
+   ],
+   "dosage_en": "0.5-1 g per 1 liter of drinking water for 3-5 consecutive days",
+   "dosage_ar": "0.5-1 جم لكل 1 لتر ماء شرب لمدة 3-5 أيام متتالية",
+   "pack_brochure": "",
+   "prices": [
+    {
+     "pack_ar": "كيلو",
+     "pack_en": "1 kg",
+     "egp": 900
+    }
+   ],
+   "image": "oro-nil.jpg",
+   "image_thumb": "oro-nil-thumb.jpg",
+   "source_page": 8,
+   "brochure_subtitle_ar": "",
+   "note_ar": "",
+   "note_en": "",
+   "low_res": false
+  },
+  {
+   "page": 9,
+   "slug": "oro-diare",
+   "name_en": "ORO DIARE",
+   "name_ar": "أوروديار",
+   "category_ar": "رافع مناعة ومضاد فيروسي",
+   "category_en": "Immunity booster and antiviral",
+   "origin_ar": "محلي",
+   "origin_en": "Local",
+   "composition": [
+    {
+     "en": "Oregano Oil",
+     "ar": "زيت الأوريجانو",
+     "amount": "200,000 mg"
+    },
+    {
+     "en": "Carvacrol",
+     "ar": "كارفاكول",
+     "amount": "114,500 mg"
+    },
+    {
+     "en": "Thymol",
+     "ar": "ثايمول",
+     "amount": "9,375 mg"
+    },
+    {
+     "en": "Vitamin E",
+     "ar": "فيتامين هـ",
+     "amount": "30,620 mg"
+    },
+    {
+     "en": "Zinc",
+     "ar": "زنك",
+     "amount": "58,920 mg"
+    },
+    {
+     "en": "Sorbitol",
+     "ar": "سوربيتول",
+     "amount": "100,000 mg"
+    },
+    {
+     "en": "Distilled water",
+     "ar": "ماء مقطر",
+     "amount": "up to 1 liter"
+    }
+   ],
+   "indications_en": [
+    "To improve the productive performance of animals and poultry",
+    "To reduce cases of intestinal diarrhea",
+    "To support digestive health and intestinal microbial balance",
+    "As a powerful natural antibacterial and antiviral agent",
+    "To reduce the effects of stress (heat, transport, vaccination)",
+    "To improve feed conversion ratio (FCR)",
+    "It supplies lymphocytes",
+    "To improve the vitality and activity of birds",
+    "It supplies microphages, which engulf the virus",
+    "Digestive disorders and malabsorption",
+    "Periods of weakened immunity",
+    "Microbial challenges in cultures"
+   ],
+   "indications_ar": [
+    "لتحسين الأداء الإنتاجي للحيوانات والدواجن",
+    "تقليل حالات الإسهال المعوي",
+    "دعم صحة الجهاز الهضمي والتوازن الميكروبي للأمعاء",
+    "كمضاد طبيعي قوي للبكتيريا والفيروسات",
+    "تقليل تأثير الإجهاد الحراري - النقل - التحصين",
+    "تحسين معامل التحويل الغذائي",
+    "تزود الخلايا اللمفاوية",
+    "تحسين حيوية ونشاط الطيور",
+    "تزود الميكروفاج التي تعمل على التهام الفيروس",
+    "اضطرابات الهضم وسوء الامتصاص",
+    "فترات ضعف المناعة",
+    "التحديات الميكروبية في المزارع"
+   ],
+   "dosage_en": "0.5-1 ml per 1 liter of drinking water",
+   "dosage_ar": "0.5-1 مل لكل 1 لتر من ماء الشرب",
+   "pack_brochure": "1 Liter",
+   "prices": [
+    {
+     "pack_ar": "نصف لتر",
+     "pack_en": "0.5 L",
+     "egp": 1450
+    },
+    {
+     "pack_ar": "لتر",
+     "pack_en": "1 L",
+     "egp": 2800
+    }
+   ],
+   "image": "oro-diare.jpg",
+   "image_thumb": "oro-diare-thumb.jpg",
+   "source_page": 9,
+   "brochure_subtitle_ar": "",
+   "note_ar": "",
+   "note_en": "",
+   "low_res": false
+  },
+  {
+   "page": 10,
+   "slug": "promotan-plus",
+   "name_en": "PROMOTAN PLUS",
+   "name_ar": "بروموتان بلس",
+   "category_ar": "خمائر ومنشط نمو",
+   "category_en": "Yeasts and growth stimulant",
+   "origin_ar": "إيطاليا",
+   "origin_en": "Italy",
+   "composition": [
+    {
+     "en": "Yeast extract (dried Saccharomyces cerevisiae cell wall)",
+     "ar": "مستخلص الخميرة (جدار خلية خميرة ساكاروميسيس سيريفيسيا المجفف)",
+     "amount": "115,000 mg"
+    },
+    {
+     "en": "Mannan oligosaccharide",
+     "ar": "سكريات قليلة من المانان",
+     "amount": "22,000 mg"
+    },
+    {
+     "en": "1,3 / 1,6 Beta glucan",
+     "ar": "بيتا جلوكان 1,3 / 1,6",
+     "amount": "28,000 mg"
+    },
+    {
+     "en": "Nucleotides (Saccharomyces cerevisiae CNCM I-4407)",
+     "ar": "نيوكليوتيدات (خميرة ساكاروميسيس سيريفيسيا CNCM I-4407)",
+     "amount": "10,000 mg"
+    },
+    {
+     "en": "Lactobacillus acidophilus (CECT 4529)",
+     "ar": "لاكتوباسيلوس أسيدوفيلوس (CECT 4529)",
+     "amount": "1 x 10^10 CFU"
+    },
+    {
+     "en": "Enterococcus faecium (DSM 7134)",
+     "ar": "إنتروكوكوس فيسيوم (DSM 7134)",
+     "amount": "1 x 10^10 CFU"
+    },
+    {
+     "en": "Betaine (Betaine HCl)",
+     "ar": "بيتايين (بيتايين هيدروكلوريد)",
+     "amount": "50,000 mg"
+    },
+    {
+     "en": "Artichoke extract (Cynarine 1000 mg)",
+     "ar": "مستخلص الخرشوف (سينارين 1000 ملغ)",
+     "amount": "50,000 mg"
+    },
+    {
+     "en": "Vitamin A (Retinyl acetate)",
+     "ar": "فيتامين أ (أسيتات الرتينيل)",
+     "amount": "1,200,000 IU"
+    },
+    {
+     "en": "Vitamin D3 (Cholecalciferol)",
+     "ar": "فيتامين د3 (كوليكالسيفيرول)",
+     "amount": "310,000 IU"
+    },
+    {
+     "en": "Vitamin E (DL-alpha-tocopheryl acetate)",
+     "ar": "فيتامين هـ (أسيتات ثنائي ألفا توكوفيريل)",
+     "amount": "1,300 mg"
+    },
+    {
+     "en": "Vitamin B1 (Thiamine mononitrate)",
+     "ar": "فيتامين ب1 (أحادي نترات الثيامين)",
+     "amount": "280 mg"
+    },
+    {
+     "en": "Vitamin B2 (Riboflavin phosphate ester monosodium salt)",
+     "ar": "فيتامين ب2 (ملح أحادي الصوديوم إستر فوسفات الريبوفلافين)",
+     "amount": "500 mg"
+    },
+    {
+     "en": "Vitamin B5 (Calcium D-pantothenate)",
+     "ar": "فيتامين ب5 (بانتوتينات الكالسيوم)",
+     "amount": "1,200 mg"
+    },
+    {
+     "en": "Vitamin B6 (Pyridoxine hydrochloride)",
+     "ar": "فيتامين ب6 (بيريدوكسين هيدروكلوريد)",
+     "amount": "500 mg"
+    },
+    {
+     "en": "Vitamin B12 (Cyanocobalamin)",
+     "ar": "فيتامين ب12 (سيانوكوبالامين)",
+     "amount": "2,000 mcg"
+    },
+    {
+     "en": "Vitamin B3 (Niacin)",
+     "ar": "فيتامين ب3 (نياسين)",
+     "amount": "3,000 mg"
+    },
+    {
+     "en": "Vitamin B9 (Folic acid)",
+     "ar": "فيتامين ب9 (حمض الفوليك)",
+     "amount": "100,000 mcg"
+    },
+    {
+     "en": "Vitamin H (Biotin)",
+     "ar": "فيتامين هـ (بيوتين)",
+     "amount": "20,000 mcg"
+    },
+    {
+     "en": "Vitamin C (Ascorbic acid)",
+     "ar": "فيتامين ج (حمض الأسكوربيك)",
+     "amount": "2,000 mg"
+    },
+    {
+     "en": "Vitamin K3 (Menadione sodium bisulfate 1000 mg)",
+     "ar": "فيتامين ك3 (ميناديون صوديوم بيسولفات 1000 ملغ)",
+     "amount": "500 mg"
+    }
+   ],
+   "indications_en": [
+    "Increased utilization of protein and energy",
+    "Breakdown of non-digestible fiber (NSP)",
+    "Reduced intestinal viscosity and improved absorption",
+    "Reduced loss in manure",
+    "Improved feed conversion ratio (FCR)",
+    "Reduced feed cost",
+    "Reduced diarrhea caused by poor digestion",
+    "Support for beneficial bacteria in the intestine",
+    "Prevents Salmonella and E. coli adhesion to the intestinal wall",
+    "Raises natural immunity",
+    "Reduced intestinal inflammation",
+    "Improved response to vaccination",
+    "Reduced effect of mycotoxins",
+    "Improved appetite and growth",
+    "Higher productive performance",
+    "Increased marketing weight",
+    "Reduced use of antibiotics",
+    "Increased profitability"
+   ],
+   "indications_ar": [
+    "زيادة الاستفادة من البروتين والطاقة",
+    "تكسير الألياف غير المهضومة",
+    "تقليل لزوجة الأمعاء وتحسين الامتصاص",
+    "تقليل الفاقد في الروث",
+    "تحسين معامل التحويل الغذائي",
+    "تقليل تكلفة العلف",
+    "تقليل الإسهالات الناتجة عن سوء الهضم",
+    "دعم البكتيريا النافعة في الأمعاء",
+    "منع التصاق السالمونيلا والإيكولاي بجدار الأمعاء",
+    "رفع المناعة الطبيعية",
+    "تقليل الالتهابات المعوية",
+    "تحسين الاستجابة للتحصين",
+    "تقليل تأثير السموم الفطرية",
+    "تحسين الشهية والنمو",
+    "أداء إنتاجي أعلى",
+    "زيادة وزن التسويق",
+    "تقليل استخدام المضادات الحيوية",
+    "زيادة الربحية"
+   ],
+   "dosage_en": "0.5-1 g per liter for 3-5 days",
+   "dosage_ar": "من 0.5 - 1 جرام/لتر لمدة 3-5 أيام",
+   "pack_brochure": "1 kg",
+   "prices": [
+    {
+     "pack_ar": "نصف كيلو",
+     "pack_en": "0.5 kg",
+     "egp": 1700
+    },
+    {
+     "pack_ar": "كيلو",
+     "pack_en": "1 kg",
+     "egp": 3200
+    }
+   ],
+   "image": "promotan-plus.jpg",
+   "image_thumb": "promotan-plus-thumb.jpg",
+   "source_page": 10,
+   "brochure_subtitle_ar": "",
+   "note_ar": "",
+   "note_en": "",
+   "low_res": false
+  },
+  {
+   "page": 11,
+   "slug": "entero-guard-plus",
+   "name_en": "ENTERO GUARD PLUS",
+   "name_ar": "انترو جارد بلس",
+   "category_ar": "مجموعة أحماض عضوية ومعززات طبيعية لحماية الأمعاء وتحسين الهضم",
+   "category_en": "Organic acids and natural enhancers for gut protection and better digestion",
+   "origin_ar": "",
+   "origin_en": "",
+   "composition": [
+    {
+     "en": "Triglyceride of butyric acid (butyric acid 82000 mg)",
+     "ar": "تراي جلسريد حمض البيوتيريك (حمض البيوتيريك)",
+     "amount": "100,000 mg"
+    },
+    {
+     "en": "Sodium butyrate (98%)",
+     "ar": "صوديوم بيوتيرات (98%)",
+     "amount": "50,000 mg"
+    },
+    {
+     "en": "Sweet chestnut extract (Castanes sativa mill extract)",
+     "ar": "مستخلص كستناء الحلو (Castanes sativa mill extract)",
+     "amount": "50,000 mg"
+    },
+    {
+     "en": "Garlic natural oil",
+     "ar": "زيت الثوم الطبيعي",
+     "amount": "100,000 mg"
+    },
+    {
+     "en": "Yucca schidigera extract",
+     "ar": "مستخلص يوكا شيديجيرا",
+     "amount": "50,000 mg"
+    },
+    {
+     "en": "Copper sulphate pentahydrate (Cu = 2500 mg)",
+     "ar": "كبريتات النحاس الخماسية (Cu = 2500 مجم)",
+     "amount": "10,000 mg"
+    },
+    {
+     "en": "Formic acid (85%)",
+     "ar": "حمض الفورميك (85%)",
+     "amount": "75,000 mg"
+    },
+    {
+     "en": "Propionic acid (99%)",
+     "ar": "حمض البروبيونيك (99%)",
+     "amount": "75,000 mg"
+    },
+    {
+     "en": "Lactic acid (80%)",
+     "ar": "حمض اللاكتيك (80%)",
+     "amount": "75,000 mg"
+    },
+    {
+     "en": "Demineralized water",
+     "ar": "ماء منزوع المعادن",
+     "amount": "up to 1 liter"
+    }
+   ],
+   "indications_en": [
+    "Supports intestinal health and integrity",
+    "Improves digestion and nutrient absorption",
+    "Helps control pathogenic bacteria",
+    "Reduces harmful effects of toxins",
+    "Enhances growth performance",
+    "Improves feed conversion ratio (FCR)",
+    "Supports immune system",
+    "Reduces incidence of diarrhea",
+    "Natural alternative to antibiotics",
+    "Improves overall gut environment"
+   ],
+   "indications_ar": [
+    "دعم صحة وسلامة الأمعاء",
+    "تحسين الهضم وامتصاص العناصر الغذائية",
+    "يساعد في السيطرة على البكتيريا الضارة",
+    "يقلل من التأثيرات الضارة للسموم",
+    "يعزز الأداء والنمو",
+    "يحسن معامل التحويل الغذائي",
+    "يدعم جهاز المناعة",
+    "يقلل من حدوث الإسهال",
+    "بديل طبيعي للمضادات الحيوية",
+    "يحسن البيئة المعوية بشكل عام"
+   ],
+   "dosage_en": "From 0.5 - 1 ml / liter of drinking water for 3-5 days",
+   "dosage_ar": "من 0.5 - 1 مل / لتر لمدة 3-5 أيام",
+   "pack_brochure": "1 Liter",
+   "prices": [
+    {
+     "pack_ar": "",
+     "pack_en": "",
+     "egp": 2400
+    }
+   ],
+   "image": "entero-guard-plus.jpg",
+   "image_thumb": "entero-guard-plus-thumb.jpg",
+   "source_page": 11,
+   "brochure_subtitle_ar": "",
+   "note_ar": "",
+   "note_en": "",
+   "low_res": false
+  }
+ ]
+}

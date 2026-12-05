@@ -1340,3 +1340,228 @@ html[lang="en"] .oc-foot h2 { letter-spacing: 0.1em; text-transform: uppercase; 
 
 .oc-qty { justify-self: start; width: max-content; }
 .oc-cart__item { justify-items: stretch; }
+
+/* ---------- brand logo ---------- */
+
+.oc-brand__logo {
+  block-size: 34px;
+  inline-size: auto;
+  flex: none;
+}
+@media (min-width: 900px) { .oc-brand__logo { block-size: 42px; } }
+.oc-foot__brand .oc-brand__logo { block-size: 40px; }
+
+/* ---------- product cards (photo) ---------- */
+
+.oc-prod__photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  padding: 16px;
+  background: #f7f5f0;
+  border-block-end: 1px solid var(--oc-line);
+  overflow: hidden;
+}
+.oc-prod__photo img {
+  position: absolute;
+  inset-block-start: 14px;
+  inset-inline-start: 14px;
+  inline-size: calc(100% - 28px);
+  block-size: calc(100% - 28px);
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.oc-prod__tag {
+  position: absolute;
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(7, 43, 37, 0.72);
+  color: #fff;
+}
+.oc-prod__cat {
+  font-size: 12px;
+  color: var(--oc-muted);
+  letter-spacing: 0.01em;
+}
+.oc-prod__latin-line {
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  color: var(--oc-muted);
+  margin-block-start: -6px;
+}
+.oc-prod__buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  border-block-start: 1px solid var(--oc-line-soft);
+  padding-block-start: 10px;
+  margin-block-start: auto;
+}
+.oc-prod__price {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--oc-green-900);
+  font-variant-numeric: tabular-nums;
+}
+.oc-prod__from { font-size: 12px; font-weight: 400; color: var(--oc-muted); }
+.oc-prod__cur { font-size: 12.5px; font-weight: 500; color: var(--oc-muted); }
+.oc-prod__packs { font-size: 12px; color: var(--oc-muted); }
+.oc-prod__actions { padding-block-start: 6px; }
+
+/* ---------- product detail ---------- */
+
+.oc-pd {
+  display: grid;
+  gap: clamp(24px, 4vw, 52px);
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+@media (min-width: 880px) {
+  .oc-pd { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+}
+.oc-pd__photo {
+  background: #f7f5f0;
+  border: 1px solid var(--oc-line);
+  border-radius: var(--oc-radius-lg);
+  padding: 24px;
+  display: grid;
+  place-items: center;
+  min-block-size: 300px;
+}
+.oc-pd__photo img {
+  max-block-size: 520px;
+  max-inline-size: 100%;
+  inline-size: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.oc-pd__badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.oc-badge--soft { background: #eef1ee; color: var(--oc-ink-2); border-color: var(--oc-line); }
+.oc-pd__name { margin-block: 14px 2px; }
+.oc-pd__latin { color: var(--oc-muted); font-size: 14px; letter-spacing: 0.09em; }
+.oc-pd__label {
+  font-size: 12.5px;
+  letter-spacing: 0.07em;
+  color: var(--oc-muted);
+  margin-block: 26px 10px;
+  font-weight: 500;
+}
+.oc-prices {
+  inline-size: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid var(--oc-line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.oc-prices th {
+  background: var(--oc-sand);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--oc-ink-2);
+  text-align: start;
+  padding: 9px 14px;
+}
+.oc-prices td {
+  padding: 11px 14px;
+  border-block-start: 1px solid var(--oc-line-soft);
+  font-size: 15px;
+}
+.oc-prices td:last-child { text-align: end; font-variant-numeric: tabular-nums; }
+.oc-prices td span { font-size: 12.5px; color: var(--oc-muted); }
+.oc-pd__price-single {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--oc-green-900);
+  font-variant-numeric: tabular-nums;
+}
+.oc-pd__price-single span { font-size: 14px; color: var(--oc-muted); }
+.oc-pd__note { font-size: 12.5px; color: var(--oc-muted); margin-block-start: 10px; }
+
+.oc-pd__cols {
+  display: grid;
+  gap: clamp(28px, 4vw, 56px);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 900px) { .oc-pd__cols { grid-template-columns: 1fr 1fr; } }
+.oc-pd__col > .oc-h2 { margin-block-end: 16px; font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); }
+.oc-comp {
+  inline-size: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid var(--oc-line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.oc-comp th {
+  background: var(--oc-sand);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--oc-ink-2);
+  text-align: start;
+  padding: 9px 14px;
+}
+.oc-comp td {
+  padding: 9px 14px;
+  border-block-start: 1px solid var(--oc-line-soft);
+  font-size: 14px;
+  line-height: 1.6;
+  vertical-align: top;
+}
+.oc-comp__amt { text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--oc-ink-2); }
+.oc-comp__alt { display: block; font-size: 11.5px; color: var(--oc-muted); }
+.oc-ind { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.oc-ind li {
+  position: relative;
+  padding-inline-start: 20px;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--oc-ink-2);
+}
+.oc-ind li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 2px;
+  inset-block-start: 0.62em;
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 50%;
+  background: var(--oc-teal-500);
+}
+.oc-dose {
+  margin-block-start: 24px;
+  background: #eef5f2;
+  border: 1px solid var(--oc-line);
+  border-radius: var(--oc-radius);
+  padding: 16px 20px;
+}
+.oc-dose h3 {
+  font-size: 12.5px;
+  letter-spacing: 0.07em;
+  color: var(--oc-muted);
+  font-weight: 500;
+  margin-block-end: 6px;
+}
+.oc-dose p { font-size: 15px; line-height: 1.75; }
+.oc-note--price { background: #fbf7ee; border-color: var(--oc-bronze-200); }
+.oc-pd__packnote {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-block-start: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fbf7ee;
+  border: 1px solid var(--oc-bronze-200);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--oc-ink-2);
+}
+.oc-pd__packnote svg { flex: none; margin-block-start: 3px; }
+.oc-pd__photo--small img { max-block-size: 330px; }
