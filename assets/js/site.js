@@ -292,7 +292,8 @@
   function nameOf(id) {
     var m = META[id];
     if (!m) return id;
-    return (AR ? m.ar || m.en || id : m.en || m.ar || id) + (m.latin ? " (" + m.latin + ")" : "");
+    var nm = AR ? m.ar || m.en || id : m.en || m.ar || id;
+    return (m.latin && m.latin !== nm) ? nm + " (" + m.latin + ")" : nm;
   }
   function refreshCount() {
     var n = count();
@@ -604,6 +605,7 @@
     }
   }
 
+  loadCust();
   $$("[data-cart-open]").forEach(function (b) {
     b.addEventListener("click", function () { render(); openDrawer(); });
   });
@@ -677,7 +679,6 @@
   $$("[data-add]").forEach(function (b) {
     b.addEventListener("click", function () { addItem(b.getAttribute("data-add")); });
   });
-  loadCust();
   refreshCount();
   render();
 
