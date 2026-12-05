@@ -148,13 +148,43 @@
      "egp": 1300
     }
    ],
-   "image": "vc-enzymax.jpg",
-   "image_thumb": "vc-enzymax-thumb.jpg",
+   "image": "../products-2000/vc-enzymax.jpg",
+   "image_thumb": "../products-2000/vc-enzymax-thumb.jpg",
    "source_page": 1,
    "brochure_subtitle_ar": "",
    "note_ar": "",
    "note_en": "",
-   "low_res": false
+   "low_res": false,
+   "graphics": {
+    "ar": [
+     [
+      "gallery/vc-enzymax-composition-ar.webp",
+      "المكونات"
+     ],
+     [
+      "gallery/vc-enzymax-benefits-ar.webp",
+      "المميزات"
+     ],
+     [
+      "gallery/vc-enzymax-uses-ar.webp",
+      "دواعي الاستخدام"
+     ]
+    ],
+    "en": [
+     [
+      "gallery/vc-enzymax-composition-en.webp",
+      "Composition"
+     ],
+     [
+      "gallery/vc-enzymax-benefits-en.webp",
+      "Benefits"
+     ],
+     [
+      "gallery/vc-enzymax-uses-en.webp",
+      "Uses"
+     ]
+    ]
+   }
   },
   {
    "page": 2,
@@ -350,13 +380,43 @@
      "egp": 800
     }
    ],
-   "image": "multi-vit.jpg",
-   "image_thumb": "multi-vit-thumb.jpg",
+   "image": "../products-2000/multi-vit.jpg",
+   "image_thumb": "../products-2000/multi-vit-thumb.jpg",
    "source_page": 2,
    "brochure_subtitle_ar": "",
    "note_ar": "صورة العبوة في النشرة لعبوة 1 لتر، أما البيع في قائمة الأسعار فبالكيلو.",
    "note_en": "The brochure pack shot is a 1-litre bottle; the price list sells this product by the kilo.",
-   "low_res": false
+   "low_res": false,
+   "graphics": {
+    "ar": [
+     [
+      "gallery/multi-vit-composition-ar.webp",
+      "المكونات"
+     ],
+     [
+      "gallery/multi-vit-benefits-ar.webp",
+      "المميزات"
+     ],
+     [
+      "gallery/multi-vit-uses-ar.webp",
+      "دواعي الاستخدام"
+     ]
+    ],
+    "en": [
+     [
+      "gallery/multi-vit-composition-en.webp",
+      "Composition"
+     ],
+     [
+      "gallery/multi-vit-benefits-en.webp",
+      "Benefits"
+     ],
+     [
+      "gallery/multi-vit-uses-en.webp",
+      "Uses"
+     ]
+    ]
+   }
   },
   {
    "page": 3,
@@ -422,13 +482,43 @@
      "egp": 1400
     }
    ],
-   "image": "oc-gint-plus.jpg",
-   "image_thumb": "oc-gint-plus-thumb.jpg",
+   "image": "../products-2000/oc-gint-plus.jpg",
+   "image_thumb": "../products-2000/oc-gint-plus-thumb.jpg",
    "source_page": 3,
    "brochure_subtitle_ar": "",
    "note_ar": "",
    "note_en": "",
-   "low_res": false
+   "low_res": false,
+   "graphics": {
+    "ar": [
+     [
+      "gallery/ocrint-plus-composition-ar.webp",
+      "المكونات"
+     ],
+     [
+      "gallery/ocrint-plus-benefits-ar.webp",
+      "المميزات"
+     ],
+     [
+      "gallery/ocrint-plus-uses-ar.webp",
+      "دواعي الاستخدام"
+     ]
+    ],
+    "en": [
+     [
+      "gallery/ocrint-plus-composition-en.webp",
+      "Composition"
+     ],
+     [
+      "gallery/ocrint-plus-benefits-en.webp",
+      "Benefits"
+     ],
+     [
+      "gallery/ocrint-plus-uses-en.webp",
+      "Uses"
+     ]
+    ]
+   }
   },
   {
    "page": 4,
@@ -532,13 +622,43 @@
      "egp": 4700
     }
    ],
-   "image": "seramune.jpg",
-   "image_thumb": "seramune-thumb.jpg",
+   "image": "../products-2000/seramune.jpg",
+   "image_thumb": "../products-2000/seramune-thumb.jpg",
    "source_page": 4,
    "brochure_subtitle_ar": "",
    "note_ar": "",
    "note_en": "",
-   "low_res": false
+   "low_res": false,
+   "graphics": {
+    "ar": [
+     [
+      "gallery/seramune-composition-ar.webp",
+      "المكونات"
+     ],
+     [
+      "gallery/seramune-benefits-ar.webp",
+      "المميزات"
+     ],
+     [
+      "gallery/seramune-uses-ar.webp",
+      "دواعي الاستخدام"
+     ]
+    ],
+    "en": [
+     [
+      "gallery/seramune-composition-en.webp",
+      "Composition"
+     ],
+     [
+      "gallery/seramune-benefits-en.webp",
+      "Benefits"
+     ],
+     [
+      "gallery/seramune-uses-en.webp",
+      "Uses"
+     ]
+    ]
+   }
   },
   {
    "page": 5,
@@ -664,13 +784,43 @@
      "egp": 2100
     }
    ],
-   "image": "tuxano.jpg",
-   "image_thumb": "tuxano-thumb.jpg",
+   "image": "../products-2000/tuxano.jpg",
+   "image_thumb": "../products-2000/tuxano-thumb.jpg",
    "source_page": 5,
    "brochure_subtitle_ar": "",
    "note_ar": "",
    "note_en": "",
-   "low_res": false
+   "low_res": false,
+   "graphics": {
+    "ar": [
+     [
+      "gallery/tuxano-composition-ar.webp",
+      "المكونات"
+     ],
+     [
+      "gallery/tuxano-benefits-ar.webp",
+      "المميزات"
+     ],
+     [
+      "gallery/tuxano-uses-ar.webp",
+      "دواعي الاستخدام"
+     ]
+    ],
+    "en": [
+     [
+      "gallery/tuxano-composition-en.webp",
+      "Composition"
+     ],
+     [
+      "gallery/tuxano-benefits-en.webp",
+      "Benefits"
+     ],
+     [
+      "gallery/tuxano-uses-en.webp",
+      "Uses"
+     ]
+    ]
+   }
   },
   {
    "page": 6,
@@ -770,13 +920,43 @@
      "egp": 900
     }
    ],
-   "image": "livoro.jpg",
-   "image_thumb": "livoro-thumb.jpg",
+   "image": "../products-2000/livoro.jpg",
+   "image_thumb": "../products-2000/livoro-thumb.jpg",
    "source_page": 6,
    "brochure_subtitle_ar": "",
    "note_ar": "",
    "note_en": "",
-   "low_res": false
+   "low_res": false,
+   "graphics": {
+    "ar": [
+     [
+      "gallery/livoro-composition-ar.webp",
+      "المكونات"
+     ],
+     [
+      "gallery/livoro-benefits-ar.webp",
+      "المميزات"
+     ],
+     [
+      "gallery/livoro-diseases-ar.webp",
+      "الأمراض التي يكافحها"
+     ]
+    ],
+    "en": [
+     [
+      "gallery/livoro-composition-en.webp",
+      "Composition"
+     ],
+     [
+      "gallery/livoro-benefits-en.webp",
+      "Benefits"
+     ],
+     [
+      "gallery/livoro-diseases-en.webp",
+      "Diseases It Fights"
+     ]
+    ]
+   }
   },
   {
    "page": 7,
@@ -888,13 +1068,43 @@
      "egp": 3000
     }
    ],
-   "image": "kena-lectin.jpg",
-   "image_thumb": "kena-lectin-thumb.jpg",
+   "image": "../products-2000/kena-lectin.jpg",
+   "image_thumb": "../products-2000/kena-lectin-thumb.jpg",
    "source_page": 7,
    "brochure_subtitle_ar": "",
    "note_ar": "",
    "note_en": "",
-   "low_res": true
+   "low_res": true,
+   "graphics": {
+    "ar": [
+     [
+      "gallery/kena-lectin-composition-ar.webp",
+      "المكونات"
+     ],
+     [
+      "gallery/kena-lectin-benefits-ar.webp",
+      "المميزات"
+     ],
+     [
+      "gallery/kena-lectin-diseases-ar.webp",
+      "الأمراض التي يكافحها"
+     ]
+    ],
+    "en": [
+     [
+      "gallery/kena-lectin-composition-en.webp",
+      "Composition"
+     ],
+     [
+      "gallery/kena-lectin-benefits-en.webp",
+      "Benefits"
+     ],
+     [
+      "gallery/kena-lectin-diseases-en.webp",
+      "Diseases It Fights"
+     ]
+    ]
+   }
   },
   {
    "page": 8,
@@ -1020,13 +1230,43 @@
      "egp": 900
     }
    ],
-   "image": "oro-nil.jpg",
-   "image_thumb": "oro-nil-thumb.jpg",
+   "image": "../products-2000/oro-nil.jpg",
+   "image_thumb": "../products-2000/oro-nil-thumb.jpg",
    "source_page": 8,
    "brochure_subtitle_ar": "",
    "note_ar": "",
    "note_en": "",
-   "low_res": false
+   "low_res": false,
+   "graphics": {
+    "ar": [
+     [
+      "gallery/orio-nil-composition-ar.webp",
+      "المكونات"
+     ],
+     [
+      "gallery/orio-nil-benefits-ar.webp",
+      "المميزات"
+     ],
+     [
+      "gallery/orio-nil-diseases-ar.webp",
+      "الأمراض التي يكافحها"
+     ]
+    ],
+    "en": [
+     [
+      "gallery/orio-nil-composition-en.webp",
+      "Composition"
+     ],
+     [
+      "gallery/orio-nil-benefits-en.webp",
+      "Benefits"
+     ],
+     [
+      "gallery/orio-nil-diseases-en.webp",
+      "Diseases It Fights"
+     ]
+    ]
+   }
   },
   {
    "page": 9,
@@ -1117,13 +1357,43 @@
      "egp": 2800
     }
    ],
-   "image": "oro-diare.jpg",
-   "image_thumb": "oro-diare-thumb.jpg",
+   "image": "../products-2000/oro-diare.jpg",
+   "image_thumb": "../products-2000/oro-diare-thumb.jpg",
    "source_page": 9,
    "brochure_subtitle_ar": "",
    "note_ar": "",
    "note_en": "",
-   "low_res": false
+   "low_res": false,
+   "graphics": {
+    "ar": [
+     [
+      "gallery/oro-diare-composition-ar.webp",
+      "المكونات"
+     ],
+     [
+      "gallery/oro-diare-benefits-ar.webp",
+      "المميزات"
+     ],
+     [
+      "gallery/oro-diare-uses-ar.webp",
+      "دواعي الاستخدام"
+     ]
+    ],
+    "en": [
+     [
+      "gallery/oro-diare-composition-en.webp",
+      "Composition"
+     ],
+     [
+      "gallery/oro-diare-benefits-en.webp",
+      "Benefits"
+     ],
+     [
+      "gallery/oro-diare-uses-en.webp",
+      "Uses"
+     ]
+    ]
+   }
   },
   {
    "page": 10,
@@ -1296,13 +1566,43 @@
      "egp": 3200
     }
    ],
-   "image": "promotan-plus.jpg",
-   "image_thumb": "promotan-plus-thumb.jpg",
+   "image": "../products-2000/promotan-plus.jpg",
+   "image_thumb": "../products-2000/promotan-plus-thumb.jpg",
    "source_page": 10,
    "brochure_subtitle_ar": "",
    "note_ar": "",
    "note_en": "",
-   "low_res": false
+   "low_res": false,
+   "graphics": {
+    "ar": [
+     [
+      "gallery/promotan-plus-composition-ar.webp",
+      "المكونات"
+     ],
+     [
+      "gallery/promotan-plus-benefits-ar.webp",
+      "المميزات"
+     ],
+     [
+      "gallery/promotan-plus-uses-ar.webp",
+      "دواعي الاستخدام"
+     ]
+    ],
+    "en": [
+     [
+      "gallery/promotan-plus-composition-en.webp",
+      "Composition"
+     ],
+     [
+      "gallery/promotan-plus-benefits-en.webp",
+      "Benefits"
+     ],
+     [
+      "gallery/promotan-plus-uses-en.webp",
+      "Uses"
+     ]
+    ]
+   }
   },
   {
    "page": 11,
@@ -1399,13 +1699,43 @@
      "egp": 2400
     }
    ],
-   "image": "entero-guard-plus.jpg",
-   "image_thumb": "entero-guard-plus-thumb.jpg",
+   "image": "../products-2000/entero-guard-plus.jpg",
+   "image_thumb": "../products-2000/entero-guard-plus-thumb.jpg",
    "source_page": 11,
    "brochure_subtitle_ar": "",
    "note_ar": "",
    "note_en": "",
-   "low_res": false
+   "low_res": false,
+   "graphics": {
+    "ar": [
+     [
+      "gallery/entero-guard-plus-composition-ar.webp",
+      "المكونات"
+     ],
+     [
+      "gallery/entero-guard-plus-benefits-ar.webp",
+      "المميزات"
+     ],
+     [
+      "gallery/entero-guard-plus-uses-ar.webp",
+      "دواعي الاستخدام"
+     ]
+    ],
+    "en": [
+     [
+      "gallery/entero-guard-plus-composition-en.webp",
+      "Composition"
+     ],
+     [
+      "gallery/entero-guard-plus-benefits-en.webp",
+      "Benefits"
+     ],
+     [
+      "gallery/entero-guard-plus-uses-en.webp",
+      "Uses"
+     ]
+    ]
+   }
   }
  ]
 }

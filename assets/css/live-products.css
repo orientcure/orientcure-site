@@ -3,3 +3,17 @@
 .oc-lp-badge{position:absolute;inset-block-start:12px;inset-inline-end:12px;background:var(--oc-bronze);color:#fff;font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px;z-index:2}
 .oc-prod__photo,.oc-pd__photo{position:relative}
 .oc-lp-offer{display:inline-block;margin:0 0 12px;background:var(--oc-bronze-200);color:var(--oc-ink);font-weight:600;padding:6px 14px;border-radius:999px;font-size:.9rem}
+
+/* Product gallery (photo + info graphics), built by live-products.js from data/products.json */
+.oc-gallery{padding:16px}
+.oc-gallery__track{display:flex;inline-size:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:var(--oc-radius)}
+.oc-gallery__track::-webkit-scrollbar{display:none}
+.oc-gallery__slide{flex:0 0 100%;min-inline-size:0;scroll-snap-align:center;display:grid;place-items:center}
+.oc-gallery__slide img{max-block-size:520px;max-inline-size:100%;inline-size:auto;object-fit:contain}
+.oc-gallery__slide:not(.oc-gallery__slide--photo) img{mix-blend-mode:normal;border-radius:calc(var(--oc-radius) - 6px)}
+.oc-gallery__dots{display:flex;gap:8px;justify-content:center;margin-block-start:12px}
+.oc-gallery__dot{inline-size:10px;block-size:10px;border-radius:50%;border:0;padding:0;background:var(--oc-line);cursor:pointer}
+.oc-gallery__dot.is-active{background:var(--oc-green-800)}
+.oc-gallery__nav{position:absolute;inset-block-start:45%;inline-size:36px;block-size:36px;border-radius:50%;border:1px solid var(--oc-line);background:rgba(255,255,255,.94);color:var(--oc-ink);font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer;z-index:2}
+.oc-gallery__nav--prev{inset-inline-start:8px}
+.oc-gallery__nav--next{inset-inline-end:8px}
