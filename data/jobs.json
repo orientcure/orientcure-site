@@ -54,6 +54,33 @@
    ],
    "benefits_ar": "رواتب مجزية وحوافز",
    "benefits_en": "Competitive salaries and incentives"
+  },
+  {
+   "id": "sales-rep-beheira-alexandria-desert",
+   "title_ar": "مندوب مبيعات — البحيرة والإسكندرية الصحراوي",
+   "title_en": "Sales Representative - Beheira & the Alexandria Desert Road",
+   "dept_ar": "المبيعات",
+   "dept_en": "Sales",
+   "loc_ar": "البحيرة والإسكندرية الصحراوي",
+   "loc_en": "Beheira & the Alexandria Desert Road",
+   "type_ar": "دوام كامل",
+   "type_en": "Full-time",
+   "summary_ar": "مندوب مبيعات لمنطقة البحيرة والإسكندرية الصحراوي، لديه خبرة جيدة في التعامل مع شركات التربية في المنطقة.",
+   "summary_en": "Sales representative for the Beheira area and the Alexandria Desert Road, with good experience working with poultry breeding companies there.",
+   "requirements_ar": [
+    "خبرة لا تقل عن سنتين في نفس المجال",
+    "خبرة جيدة في التعامل مع شركات التربية في المنطقة",
+    "يفضل طبيب بيطري أو مهندس زراعي",
+    "يفضل من يمتلك سيارة"
+   ],
+   "requirements_en": [
+    "At least two years of experience in the same field",
+    "Good experience working with breeding companies in the area",
+    "A veterinarian or agricultural engineer is preferred",
+    "Owning a car is preferred"
+   ],
+   "benefits_ar": "رواتب مجزية وحوافز",
+   "benefits_en": "Competitive salaries and incentives"
   }
  ]
 }
