@@ -1,4 +1,55 @@
 {
  "updated": "2026-12-05",
- "jobs": []
+ "jobs": [
+  {
+   "id": "sales-rep-cairo-giza",
+   "title_ar": "مندوب مبيعات — القاهرة والجيزة",
+   "title_en": "Sales Representative - Cairo & Giza",
+   "dept_ar": "المبيعات",
+   "dept_en": "Sales",
+   "loc_ar": "القاهرة والجيزة",
+   "loc_en": "Cairo & Giza",
+   "type_ar": "دوام كامل",
+   "type_en": "Full-time",
+   "summary_ar": "مندوب مبيعات لمنطقة القاهرة والجيزة، لديه خبرة جيدة في التعامل مع شركات التربية في المنطقة.",
+   "summary_en": "Sales representative for the Cairo and Giza area, with good experience working with poultry breeding companies there.",
+   "requirements_ar": [
+    "خبرة لا تقل عن سنتين في نفس المجال",
+    "خبرة جيدة في التعامل مع شركات التربية في المنطقة",
+    "يفضل طبيب بيطري أو مهندس زراعي",
+    "يفضل من يمتلك سيارة"
+   ],
+   "requirements_en": [
+    "At least two years of experience in the same field",
+    "Good experience working with breeding companies in the area",
+    "A veterinarian or agricultural engineer is preferred",
+    "Owning a car is preferred"
+   ]
+  },
+  {
+   "id": "sales-rep-beni-suef-minya",
+   "title_ar": "مندوب مبيعات — بني سويف والمنيا",
+   "title_en": "Sales Representative - Beni Suef & Minya",
+   "dept_ar": "المبيعات",
+   "dept_en": "Sales",
+   "loc_ar": "بني سويف والمنيا",
+   "loc_en": "Beni Suef & Minya",
+   "type_ar": "دوام كامل",
+   "type_en": "Full-time",
+   "summary_ar": "مندوب مبيعات لمنطقة بني سويف والمنيا، لديه خبرة جيدة في التعامل مع شركات التربية في المنطقة.",
+   "summary_en": "Sales representative for the Beni Suef and Minya area, with good experience working with poultry breeding companies there.",
+   "requirements_ar": [
+    "خبرة لا تقل عن سنتين في نفس المجال",
+    "خبرة جيدة في التعامل مع شركات التربية في المنطقة",
+    "يفضل طبيب بيطري أو مهندس زراعي",
+    "يفضل من يمتلك سيارة"
+   ],
+   "requirements_en": [
+    "At least two years of experience in the same field",
+    "Good experience working with breeding companies in the area",
+    "A veterinarian or agricultural engineer is preferred",
+    "Owning a car is preferred"
+   ]
+  }
+ ]
 }
