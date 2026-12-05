@@ -66,7 +66,7 @@
   function toForm(p) {
     var f = clone(p);
     f.latin = f.latin || f.name_en || "";
-    f.prices = (f.prices || []).map(function (r) { return { pack_ar: r.pack_ar || "", pack_en: r.pack_en || "", egp: String(r.egp == null ? "" : r.egp) }; });
+    f.prices = (f.prices || []).map(function (r, i) { return { _i: i, pack_ar: r.pack_ar || "", pack_en: r.pack_en || "", egp: String(r.egp == null ? "" : r.egp) }; });
     var o = f.offer || {};
     f._offer = { type: o.type || "none", value: o.value != null ? String(o.value) : "", packs: (o.packs || []).map(function (x) { return x == null ? "" : String(x); }), label_ar: o.label_ar || "", label_en: o.label_en || "", ends: o.ends || "" };
     f._compText = (f.composition || []).map(function (c) { return [c.en || "", c.ar || "", c.amount || ""].join(" | "); }).join("\n");
@@ -84,8 +84,7 @@
     Object.keys(p).forEach(function (k) { if (k.charAt(0) === "_") delete p[k]; });
     p.name_ar = f.name_ar.trim(); p.name_en = f.name_en.trim(); p.latin = (f.latin || "").trim();
     p.category_ar = (f.category_ar || "").trim(); p.category_en = (f.category_en || "").trim();
-    p.prices = f.prices.filter(function (r) { return r.pack_ar.trim() || r.pack_en.trim() || String(r.egp).trim(); }).map(function (r) { return { pack_ar: r.pack_ar.trim(), pack_en: r.pack_en.trim() || r.pack_ar.trim(), egp: Number(r.egp) }; });
-    if (S.isNew || !S.orig || JSON.stringify(p.prices) !== JSON.stringify(S.orig.prices)) p.pack_brochure = p.prices.map(function (r) { return r.pack_en; }).join(" / ") || p.pack_brochure || "";
+    p.prices = f.prices.filter(function (r) { return r.pack_ar.trim() || r.pack_en.trim() || String(r.egp).trim(); }).map(function (r) { var base = (S.orig && r._i != null && S.orig.prices && S.orig.prices[r._i]) || {}; return Object.assign({}, base, { pack_ar: r.pack_ar.trim(), pack_en: r.pack_en.trim() || r.pack_ar.trim(), egp: Number(r.egp) }); });
     if (!p.latin || (!(S.orig && S.orig.latin) && p.latin === p.name_en)) delete p.latin;
     if (f._isNew || S.isNew) {
       p.composition = lines(f._compText).map(function (l) { var a = l.split("|").map(function (x) { return x.trim(); }); return { en: a[0] || "", ar: a[1] || "", amount: a[2] || "" }; });
@@ -151,7 +150,7 @@
 
   /* ---------- views ---------- */
   function setup(err) {
-    app.innerHTML = '<div class="ed-card"><h1>إعداد أول مرة</h1><p class="ed-muted">الصفحة دي بتعدّل الموقع مباشرة، ومحتاجة مفتاح من جيت هاب (GitHub) يسمحلها تحفظ. بتحطه مرة واحدة بس.</p><ol class="ed-steps"><li>افتح <code>github.com/settings/personal-access-tokens/new</code> وسجّل دخول بحساب orientcure.</li><li>الاسم: أي اسم (مثلا edit-page). الصلاحية: أطول مدة تناسبك.</li><li>Repository access: اختار <b>Only select repositories</b> وبعدين <code>orientcure-site</code> بس.</li><li>Permissions ثم Repository permissions ثم <b>Contents</b>: اختار <b>Read and write</b>.</li><li>اضغط Generate token وانسخ المفتاح (بيبدأ بـ github_pat_) والصقه هنا.</li></ol>' + (err ? '<div class="ed-err">' + esc(err) + '</div>' : '') + '<label for="tok">المفتاح</label><input id="tok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…"><p class="ed-muted">المفتاح بيتحفظ على جهازك بس، ومابيتبعتش لأي مكان غير جيت هاب. لو فتحت الصفحة دي من جهاز مش بتاعك، امسح المفتاح بعدها.</p><button class="ed-btn" id="savetok">حفظ المفتاح والدخول</button></div>';
+    app.innerHTML = '<div class="ed-card"><h1>أهلا يا مصطفى</h1><p class="ed-muted">الصق المفتاح اللي اتبعتلك عشان تبدأ تعدّل. بتحطه مرة واحدة بس على الجهاز ده.</p>' + (err ? '<div class="ed-err">' + esc(err) + '</div>' : '') + '<label for="tok">المفتاح</label><input id="tok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…"><button class="ed-btn" id="savetok" style="width:100%;margin-top:14px">دخول</button><p class="ed-muted" style="margin-top:12px">المفتاح بيتحفظ على جهازك بس، وماتبعتوش لحد.</p><details style="margin-top:8px"><summary>إزاي أجيب مفتاح؟</summary><ol class="ed-steps"><li>افتح <code>github.com/settings/personal-access-tokens/new</code> بحساب orientcure.</li><li>Repository access: <b>Only select repositories</b> ثم <code>orientcure-site</code>.</li><li>Permissions ثم Repository permissions ثم <b>Contents</b>: <b>Read and write</b>.</li><li>Generate token وانسخه (بيبدأ بـ github_pat_) والصقه فوق.</li></ol></details></div>';
     $("#savetok").onclick = function () {
       var t = $("#tok").value.trim();
       if (!/^(github_pat_|ghp_)[A-Za-z0-9_]+$/.test(t)) { setup("المفتاح شكله مش صح. لازم يبدأ بـ github_pat_ ومن غير مسافات."); return; }
@@ -169,7 +168,7 @@
     h += '<div class="ed-card"><div style="display:flex;gap:8px"><input id="q" type="text" placeholder="ابحث عن منتج…" value="' + esc(S.q) + '" aria-label="بحث"><button class="ed-btn" id="add" style="white-space:nowrap">+ منتج</button></div><ul class="ed-list" style="margin-top:8px">';
     items.forEach(function (p) {
       var r = rowsOf(p), m = r.length ? Math.min.apply(null, r.map(function (x) { return x.n; })) : "";
-      h += '<li><button class="ed-item" data-slug="' + esc(p.slug) + '"><img src="' + esc(imgOf(Object.assign({}, p), true)) + '" alt=""><span><b>' + esc(p.name_ar) + (p.hidden ? '<span class="ed-tag">مخفي</span>' : '') + (offerOn(p.offer) ? '<span class="ed-tag">عرض</span>' : '') + '</b><small>' + esc(p.name_en) + (m !== "" ? " · من " + fmt(m) + " ج.م" : "") + '</small></span></button></li>';
+      h += '<li><button class="ed-item" data-slug="' + esc(p.slug) + '"><img src="' + esc(imgOf(Object.assign({}, p), true)) + '" alt=""><span><b>' + esc(p.name_ar) + (p.hidden ? '<span class="ed-tag">مخفي</span>' : '') + (offerOn(p.offer) ? '<span class="ed-tag">عرض</span>' : '') + '</b><small>' + esc(p.name_en) + (r.length ? '<br>' + esc(r.map(function (x) { return x.pack + " " + fmt(x.n); }).join(" · ")) + " ج.م" : "") + '</small></span></button></li>';
     });
     if (!items.length) h += '<li class="ed-muted">مفيش نتائج.</li>';
     h += '</ul></div><div class="ed-card"><p class="ed-muted">المفتاح محفوظ على الجهاز ده فقط. لو بتستخدم جهاز مش بتاعك، امسحه بعد ما تخلص.</p><button class="ed-btn ed-btn--d" id="wipe">امسح المفتاح من الجهاز</button></div>';
@@ -286,6 +285,10 @@
     if (S.busy) return;
     var errs = validate(S.form);
     if (errs.length) { S.err = errs.map(esc).join("<br>"); S.msg = null; editView(); window.scrollTo(0, 0); return; }
+    if (!S.isNew && !S.imgFile) {
+      var pp = fromForm(S.form), bb = S.orig || {};
+      if (!Object.keys(Object.assign({}, pp, bb)).some(function (k) { return JSON.stringify(pp[k]) !== JSON.stringify(bb[k]); })) { S.err = null; S.msg = "مفيش أي تغيير يتحفظ."; editView(); window.scrollTo(0, 0); return; }
+    }
     S.busy = true; S.err = null; S.msg = null; editView();
     var f = S.form, slug = S.isNew ? slugify(f.slug) : f.slug;
     f.slug = slug;
@@ -310,8 +313,14 @@
           var i = cur.doc.products.findIndex(function (x) { return x.slug === slug; });
           if (S.isNew && i > -1) throw { status: -1, msg: "dup" };
           var before = i > -1 ? cur.doc.products[i] : null;
-          if (i > -1) cur.doc.products[i] = Object.assign({}, before, p); else cur.doc.products.push(p);
-          if (i > -1) { var np = cur.doc.products[i]; if (!p.offer) delete np.offer; if (!p.hidden) delete np.hidden; }
+          if (i > -1) {
+            var np = Object.assign({}, before), base = S.orig || {};
+            Object.keys(Object.assign({}, p, base)).forEach(function (k) {
+              if (JSON.stringify(p[k]) === JSON.stringify(base[k])) return;
+              if (p[k] === undefined) delete np[k]; else np[k] = p[k];
+            });
+            cur.doc.products[i] = np;
+          } else cur.doc.products.push(p);
           cur.doc.updated = today();
           var saved = i > -1 ? cur.doc.products[i] : p;
           var body = { message: "Edit page: " + describe(saved, before), content: b64enc(JSON.stringify(cur.doc, null, 1)), sha: cur.sha, branch: BRANCH };

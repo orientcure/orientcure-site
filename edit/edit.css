@@ -39,4 +39,4 @@
 .ed-chk{display:flex;gap:10px;align-items:center;margin-top:12px}
 .ed-chk input{width:22px;height:22px}
 .ed-chk label{margin:0}
-@media(max-width:520px){.ed-pack{grid-template-columns:1fr 1fr;}.ed-pack .ed-x{width:100%}}
+@media(max-width:520px){.ed-pack{grid-template-columns:1fr 1fr;border-bottom:1px solid var(--oc-line-soft);padding-bottom:10px}.ed-pack div:empty{display:none}.ed-pack .ed-x{width:100%}}
