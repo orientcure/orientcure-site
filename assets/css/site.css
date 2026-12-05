@@ -1665,3 +1665,25 @@ html[lang="en"] .oc-foot h2 { letter-spacing: 0.1em; text-transform: uppercase; 
 }
 .oc-news__text { font-size: 14.5px; line-height: 1.8; color: var(--oc-ink-2); }
 .oc-news__body .oc-link-arrow { margin-block-start: 4px; }
+
+/* ---------- jobs ---------- */
+
+.oc-jobs__list { display: grid; gap: 16px; }
+.oc-job {
+  background: #fff;
+  border: 1px solid var(--oc-line);
+  border-radius: var(--oc-radius);
+  padding: clamp(18px, 3vw, 26px);
+  box-shadow: var(--oc-shadow);
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.oc-job h2 { font-size: 1.1rem; font-weight: 700; color: var(--oc-ink); }
+.oc-job__meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--oc-muted); }
+.oc-job__meta span { display: inline-flex; align-items: center; gap: 6px; }
+.oc-job__meta span + span::before { content: "·"; color: var(--oc-bronze-400); }
+.oc-job__summary { font-size: 14.5px; line-height: 1.9; color: var(--oc-ink); }
+.oc-job__reqs { font-size: 13.5px; line-height: 1.9; color: var(--oc-muted); padding-inline-start: 20px; display: grid; gap: 4px; }
+.oc-jobs__cvnote { background: #fbf7ee; border-color: var(--oc-bronze-200); color: var(--oc-ink); }
+.oc-jobs .oc-empty .oc-btn { justify-self: center; }

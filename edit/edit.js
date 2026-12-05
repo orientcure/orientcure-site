@@ -6,9 +6,10 @@
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO;
   var LIVE = "https://orientcure.github.io/orientcure-site/";
   var FILE = "data/products.json";
-  var TK = "oc_edit_token_v1", DK = "oc_edit_draft_v1";
+  var FILE_J = "data/jobs.json";
+  var TK = "oc_edit_token_v1", DK = "oc_edit_draft_v1", DKJ = "oc_edit_draft_jobs_v1";
   var app = document.getElementById("app");
-  var S = { token: null, doc: null, sha: null, view: "list", q: "", form: null, isNew: false, orig: null, imgFile: null, busy: false, msg: null, err: null, done: null };
+  var S = { token: null, doc: null, sha: null, view: "list", q: "", form: null, isNew: false, orig: null, imgFile: null, busy: false, msg: null, err: null, done: null, jobs: null, jsha: null, jform: null, jisNew: false, jorig: null };
 
   function $(q, c) { return (c || document).querySelector(q); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -148,6 +149,198 @@
     return '<div class="ed-card"><h2>معاينة الكارت</h2><div class="ed-prev">' + card + '</div></div><div class="ed-card ed-prevpage"><h2>معاينة صفحة المنتج</h2>' + page + '</div>';
   }
 
+
+  /* ---------- jobs ----------
+     Same idea as products: data/jobs.json in the repo, edited here. A 404
+     (file not created yet) reads as an empty list and is created on save. */
+  function fetchJobs() {
+    return gh("GET", "/contents/" + FILE_J + "?ref=" + BRANCH).then(function (r) {
+      return { doc: JSON.parse(b64dec(r.content)), sha: r.sha };
+    }, function (e) {
+      if (e.status === 404) return { doc: { jobs: [] }, sha: null };
+      throw e;
+    });
+  }
+  function jemptyForm() {
+    return { id: "", title_ar: "", title_en: "", dept_ar: "", dept_en: "", loc_ar: "", loc_en: "", type_ar: "دوام كامل", type_en: "Full-time", summary_ar: "", summary_en: "", _reqAr: "", _reqEn: "", _hidden: false, _isNew: true };
+  }
+  function jtoForm(j) {
+    var f = clone(j);
+    f._reqAr = (j.requirements_ar || []).join("\n");
+    f._reqEn = (j.requirements_en || []).join("\n");
+    f._hidden = !!j.hidden;
+    return f;
+  }
+  function jfromForm(f) {
+    var j = { id: f.id, title_ar: f.title_ar.trim(), title_en: f.title_en.trim(),
+      dept_ar: (f.dept_ar || "").trim(), dept_en: (f.dept_en || "").trim(),
+      loc_ar: (f.loc_ar || "").trim(), loc_en: (f.loc_en || "").trim(),
+      type_ar: (f.type_ar || "").trim(), type_en: (f.type_en || "").trim(),
+      summary_ar: (f.summary_ar || "").trim(), summary_en: (f.summary_en || "").trim(),
+      requirements_ar: lines(f._reqAr), requirements_en: lines(f._reqEn) };
+    if (f._hidden) j.hidden = true;
+    return j;
+  }
+  function jvalidate(f) {
+    var e = [];
+    if (!f.title_ar.trim()) e.push("اكتب اسم الوظيفة بالعربي.");
+    var id = S.jisNew ? slugify(f.id) : f.id;
+    if (!id) e.push("الرابط (id) فاضي. اكتب حروف إنجليزية وأرقام وشرطة فقط.");
+    else if (S.jisNew && S.jobs.jobs.some(function (j) { return j.id === id; })) e.push("الرابط ده مستخدم لوظيفة تانية. غيّره.");
+    return e;
+  }
+  function jsaveDraft() {
+    if (!S.jform) return;
+    try { localStorage.setItem(DKJ, JSON.stringify({ form: S.jform, isNew: S.jisNew, orig: S.jorig, at: Date.now() })); } catch (e) {}
+  }
+  function jloadDraft() { try { return JSON.parse(localStorage.getItem(DKJ)); } catch (e) { return null; } }
+  function jclearDraft() { try { localStorage.removeItem(DKJ); } catch (e) {} }
+
+  function tabsHtml(active) {
+    return '<div class="ed-card" style="display:flex;gap:8px">' +
+      '<button class="ed-btn ' + (active === "products" ? "" : "ed-btn--o") + '" id="tab-products" style="flex:1">المنتجات</button>' +
+      '<button class="ed-btn ' + (active === "jobs" ? "" : "ed-btn--o") + '" id="tab-jobs" style="flex:1">الوظائف</button></div>';
+  }
+  function wireTabs() {
+    if ($("#tab-products")) $("#tab-products").onclick = function () { S.view = "list"; render(); };
+    if ($("#tab-jobs")) $("#tab-jobs").onclick = function () { S.view = "jobs"; render(); };
+  }
+  function jobsView() {
+    var h = tabsHtml("jobs");
+    if (S.done) h += '<div class="ed-ok">' + S.done + '</div>';
+    var dr = jloadDraft();
+    if (dr && dr.form) h += '<div class="ed-card"><b>عندك تعديل ما اتحفظش</b> على "' + esc(dr.form.title_ar || "وظيفة جديدة") + '"<div style="margin-top:10px;display:flex;gap:8px"><button class="ed-btn" id="jresume">كمّل</button><button class="ed-btn ed-btn--o" id="jdropdraft">امسح المسودة</button></div></div>';
+    h += '<div class="ed-card"><div style="display:flex;gap:8px;align-items:center"><h2 style="flex:1;margin:0">الوظائف المعروضة</h2><button class="ed-btn" id="jadd" style="white-space:nowrap">+ وظيفة</button></div><ul class="ed-list" style="margin-top:8px">';
+    (S.jobs.jobs || []).forEach(function (j) {
+      h += '<li><button class="ed-item" data-jid="' + esc(j.id) + '"><span><b>' + esc(j.title_ar || j.id) + (j.hidden ? '<span class="ed-tag">مخفية</span>' : '') + '</b><small>' + esc([j.dept_ar, j.loc_ar, j.type_ar].filter(Boolean).join(" · ")) + '</small></span></button></li>';
+    });
+    if (!(S.jobs.jobs || []).length) h += '<li class="ed-muted">لا توجد وظائف متاحة حاليًا. الموقع بيعرض صفحة «لا توجد وظائف» مع زر التقديم العام.</li>';
+    h += '</ul><p class="ed-muted" style="margin-top:10px">حذف وظيفة أو إخفاءها بيحصل فور الحفظ، والموقع بينزل التعديل بعد حوالي دقيقة.</p></div>';
+    app.innerHTML = h;
+    wireTabs();
+    $("#jadd").onclick = function () { S.jisNew = true; S.jorig = null; S.jform = jemptyForm(); S.view = "jobedit"; S.err = null; S.msg = null; jsaveDraft(); render(); };
+    Array.prototype.forEach.call(app.querySelectorAll(".ed-item[data-jid]"), function (b) {
+      b.onclick = function () {
+        var j = S.jobs.jobs.filter(function (x) { return x.id === b.getAttribute("data-jid"); })[0];
+        S.jisNew = false; S.jorig = clone(j); S.jform = jtoForm(j); S.view = "jobedit"; S.err = null; S.msg = null; jsaveDraft(); render();
+      };
+    });
+    if ($("#jresume")) $("#jresume").onclick = function () { var d = jloadDraft(); S.jform = d.form; S.jisNew = d.isNew; S.jorig = d.orig; S.view = "jobedit"; render(); };
+    if ($("#jdropdraft")) $("#jdropdraft").onclick = function () { jclearDraft(); jobsView(); };
+  }
+  function jfield(id, label, val, ph) { return '<label for="' + id + '">' + label + '</label><input id="' + id + '" data-jf="' + id + '" type="text" value="' + esc(val) + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : '') + '>'; }
+  function jobEditView() {
+    var f = S.jform, h = '';
+    h += '<div class="ed-card"><button class="ed-btn ed-btn--o" id="jback">← رجوع للوظائف</button><h1 style="margin-top:14px">' + (S.jisNew ? "وظيفة جديدة" : esc(f.title_ar)) + '</h1>';
+    if (S.err) h += '<div class="ed-err">' + S.err + '</div>';
+    if (S.msg) h += '<div class="ed-ok">' + S.msg + '</div>';
+    h += '<div class="ed-row"><div>' + jfield("title_ar", "اسم الوظيفة بالعربي", f.title_ar) + '</div><div>' + jfield("title_en", "Job title (EN)", f.title_en) + '</div></div>';
+    if (S.jisNew) h += jfield("id", "الرابط (حروف إنجليزية صغيرة وشرطة)", f.id, "مثال: sales-rep");
+    h += '<div class="ed-row"><div>' + jfield("dept_ar", "القسم (عربي)", f.dept_ar) + '</div><div>' + jfield("dept_en", "Department (EN)", f.dept_en) + '</div></div>';
+    h += '<div class="ed-row"><div>' + jfield("loc_ar", "مكان العمل (عربي)", f.loc_ar) + '</div><div>' + jfield("loc_en", "Location (EN)", f.loc_en) + '</div></div>';
+    h += '<div class="ed-row"><div>' + jfield("type_ar", "نوع الدوام (عربي)", f.type_ar) + '</div><div>' + jfield("type_en", "Type (EN)", f.type_en) + '</div></div>';
+    h += '<label for="summary_ar">نبذة عن الوظيفة (عربي)</label><textarea id="summary_ar" data-jf="summary_ar">' + esc(f.summary_ar) + '</textarea>';
+    h += '<label for="summary_en">Summary (EN)</label><textarea id="summary_en" data-jf="summary_en" dir="ltr">' + esc(f.summary_en) + '</textarea>';
+    h += '</div><div class="ed-card"><h2>المتطلبات</h2><label for="reqar">المتطلبات بالعربي (سطر لكل متطلب)</label><textarea id="reqar" data-jf="_reqAr">' + esc(f._reqAr) + '</textarea>';
+    h += '<label for="reqen">Requirements (EN), one per line</label><textarea id="reqen" data-jf="_reqEn" dir="ltr">' + esc(f._reqEn) + '</textarea></div>';
+    h += '<div class="ed-card"><div class="ed-chk"><input type="checkbox" id="jhid" data-jchk="_hidden"' + (f._hidden ? " checked" : "") + '><label for="jhid">إخفاء الوظيفة من الموقع (تقدر ترجّعها في أي وقت)</label></div></div>';
+    h += '<div class="ed-bar">' + (S.jisNew ? '' : '<button class="ed-btn ed-btn--d" id="jdelete"' + (S.busy ? " disabled" : "") + '>حذف</button>') + '<button class="ed-btn ed-btn--o" id="jcancel">إلغاء</button><button class="ed-btn" id="jsave"' + (S.busy ? " disabled" : "") + '>' + (S.busy ? "جاري الحفظ…" : "حفظ ونشر") + '</button></div>';
+    app.innerHTML = h;
+    $("#jback").onclick = $("#jcancel").onclick = function () { S.jform = null; S.view = "jobs"; jclearDraft(); render(); };
+    app.oninput = function (ev) {
+      var t = ev.target;
+      if (t.hasAttribute("data-jf")) {
+        f[t.getAttribute("data-jf")] = t.value;
+        if (S.jisNew && t.id === "title_en" && !f._idTouched) { f.id = slugify(t.value); var s = $("#id"); if (s) s.value = f.id; }
+        if (t.id === "id") f._idTouched = true;
+        jsaveDraft();
+      }
+    };
+    app.onchange = function (ev) {
+      var t = ev.target;
+      if (t.hasAttribute("data-jchk")) { f[t.getAttribute("data-jchk")] = t.checked; jsaveDraft(); }
+    };
+    $("#jsave").onclick = jsave;
+    if ($("#jdelete")) $("#jdelete").onclick = jdelete;
+  }
+  function jput(doc, sha, message) {
+    var body = { message: message, content: b64enc(JSON.stringify(doc, null, 1)), branch: BRANCH };
+    if (sha) body.sha = sha;
+    return gh("PUT", "/contents/" + FILE_J, body);
+  }
+  function jsave() {
+    if (S.busy) return;
+    var errs = jvalidate(S.jform);
+    if (errs.length) { S.err = errs.map(esc).join("<br>"); S.msg = null; jobEditView(); window.scrollTo(0, 0); return; }
+    S.busy = true; S.err = null; S.msg = null; jobEditView();
+    var f = S.jform, id = S.jisNew ? slugify(f.id) : f.id;
+    f.id = id;
+    var attempt = 0;
+    function go() {
+      return fetchJobs().then(function (cur) {
+        var j = jfromForm(f); j.id = id;
+        var doc = cur.doc;
+        if (!Array.isArray(doc.jobs)) doc.jobs = [];
+        var i = doc.jobs.findIndex(function (x) { return x.id === id; });
+        if (S.jisNew && i > -1) throw { status: -1, msg: "dup" };
+        if (i > -1) doc.jobs[i] = j; else doc.jobs.push(j);
+        doc.updated = today();
+        return jput(doc, cur.sha, "Edit page: " + (S.jisNew ? "add job " + id : "update job " + id)).then(function (r) { return { r: r, job: j }; });
+      }).catch(function (e) {
+        if (e && e.status === 409 && attempt++ < 3) return go();
+        throw e;
+      });
+    }
+    go().then(function (out) {
+      S.busy = false; S.jform = null; jclearDraft(); S.view = "jobs";
+      fetchJobs().then(function (cur) { S.jobs = cur.doc; S.jsha = cur.sha; render(); });
+      S.done = 'اتحفظ ✓ (commit <code>' + esc(out.r.commit.sha.slice(0, 7)) + '</code>). النشر بياخد حوالي دقيقة، وبعدها شوف التعديل: <a href="' + LIVE + 'jobs/" target="_blank" rel="noopener">صفحة الوظائف</a><br><span id="pub" class="ed-muted">بتأكد من النشر…</span>';
+      render();
+      jpoll(out.job);
+    }).catch(function (e) {
+      S.busy = false;
+      S.err = e && e.msg === "dup" ? "فيه وظيفة بنفس الرابط اتضافت في نفس الوقت. غيّر الرابط." : esc(errText(e));
+      jsaveDraft(); jobEditView(); window.scrollTo(0, 0);
+    });
+  }
+  function jdelete() {
+    if (S.busy) return;
+    if (!window.confirm("حذف الوظيفة دي من الموقع نهائيًا؟")) return;
+    S.busy = true; S.err = null; S.msg = null; jobEditView();
+    var id = S.jform.id;
+    var attempt = 0;
+    function go() {
+      return fetchJobs().then(function (cur) {
+        var doc = cur.doc;
+        doc.jobs = (doc.jobs || []).filter(function (x) { return x.id !== id; });
+        doc.updated = today();
+        return jput(doc, cur.sha, "Edit page: remove job " + id);
+      }).catch(function (e) {
+        if (e && e.status === 409 && attempt++ < 3) return go();
+        throw e;
+      });
+    }
+    go().then(function () {
+      S.busy = false; S.jform = null; jclearDraft(); S.view = "jobs";
+      fetchJobs().then(function (cur) { S.jobs = cur.doc; S.jsha = cur.sha; S.done = "اتحذفت الوظيفة ✓. النشر بياخد حوالي دقيقة."; render(); });
+      S.done = "اتحذفت الوظيفة ✓. النشر بياخد حوالي دقيقة.";
+      render();
+    }).catch(function (e) {
+      S.busy = false; S.err = esc(errText(e)); jsaveDraft(); jobEditView(); window.scrollTo(0, 0);
+    });
+  }
+  function jpoll(j) {
+    var n = 0, want = JSON.stringify(j);
+    (function tick() {
+      fetch(LIVE + FILE_J + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+        var live = (d.jobs || []).filter(function (x) { return x.id === j.id; })[0];
+        var el = $("#pub"); if (!el) return;
+        if (live && JSON.stringify(live) === want) el.textContent = "اتنشر على الموقع ✓";
+        else if (++n < 24) setTimeout(tick, 10000); else el.textContent = "لسه ما ظهرش. استنى شوية وحدّث الصفحة.";
+      }).catch(function () { if (++n < 24) setTimeout(tick, 10000); });
+    })();
+  }
+
   /* ---------- views ---------- */
   function setup(err) {
     app.innerHTML = '<div class="ed-card"><h1>أهلا يا مصطفى</h1><p class="ed-muted">الصق المفتاح اللي اتبعتلك عشان تبدأ تعدّل. بتحطه مرة واحدة بس على الجهاز ده.</p>' + (err ? '<div class="ed-err">' + esc(err) + '</div>' : '') + '<label for="tok">المفتاح</label><input id="tok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…"><button class="ed-btn" id="savetok" style="width:100%;margin-top:14px">دخول</button><p class="ed-muted" style="margin-top:12px">المفتاح بيتحفظ على جهازك بس، وماتبعتوش لحد.</p><details style="margin-top:8px"><summary>إزاي أجيب مفتاح؟</summary><ol class="ed-steps"><li>افتح <code>github.com/settings/personal-access-tokens/new</code> بحساب orientcure.</li><li>Repository access: <b>Only select repositories</b> ثم <code>orientcure-site</code>.</li><li>Permissions ثم Repository permissions ثم <b>Contents</b>: <b>Read and write</b>.</li><li>Generate token وانسخه (بيبدأ بـ github_pat_) والصقه فوق.</li></ol></details></div>';
@@ -155,13 +348,13 @@
       var t = $("#tok").value.trim();
       if (!/^(github_pat_|ghp_)[A-Za-z0-9_]+$/.test(t)) { setup("المفتاح شكله مش صح. لازم يبدأ بـ github_pat_ ومن غير مسافات."); return; }
       S.token = t; $("#savetok").disabled = true; $("#savetok").textContent = "جاري التحقق…";
-      fetchProducts().then(function (r) { setToken(t); S.doc = r.doc; S.sha = r.sha; afterLoad(); }).catch(function (e) { S.token = null; setup(errText(e)); });
+      Promise.all([fetchProducts(), fetchJobs()]).then(function (r) { setToken(t); S.doc = r[0].doc; S.sha = r[0].sha; S.jobs = r[1].doc; S.jsha = r[1].sha; afterLoad(); }).catch(function (e) { S.token = null; setup(errText(e)); });
     };
   }
   function listView() {
     var q = S.q.trim().toLowerCase();
     var items = S.doc.products.filter(function (p) { return !q || (p.name_ar + " " + p.name_en + " " + (p.latin || "") + " " + p.slug + " " + p.category_ar).toLowerCase().indexOf(q) > -1; });
-    var h = '';
+    var h = tabsHtml("products");
     if (S.done) h += '<div class="ed-ok">' + S.done + '</div>';
     var dr = loadDraft();
     if (dr && dr.form) h += '<div class="ed-card"><b>عندك تعديل ما اتحفظش</b> على "' + esc(dr.form.name_ar || "منتج جديد") + '"<div style="margin-top:10px;display:flex;gap:8px"><button class="ed-btn" id="resume">كمّل</button><button class="ed-btn ed-btn--o" id="dropdraft">امسح المسودة</button></div></div>';
@@ -173,6 +366,7 @@
     if (!items.length) h += '<li class="ed-muted">مفيش نتائج.</li>';
     h += '</ul></div><div class="ed-card"><p class="ed-muted">المفتاح محفوظ على الجهاز ده فقط. لو بتستخدم جهاز مش بتاعك، امسحه بعد ما تخلص.</p><button class="ed-btn ed-btn--d" id="wipe">امسح المفتاح من الجهاز</button></div>';
     app.innerHTML = h;
+    wireTabs();
     var q_ = $("#q"); q_.oninput = function () { S.q = q_.value; var pos = q_.selectionStart; listView(); var n = $("#q"); n.focus(); n.setSelectionRange(pos, pos); };
     $("#add").onclick = function () { S.isNew = true; S.orig = null; S.form = emptyForm(); S.form._isNew = true; S.imgFile = null; S.imgPreview = null; S.view = "edit"; S.err = null; S.msg = null; saveDraft(); render(); };
     Array.prototype.forEach.call(app.querySelectorAll(".ed-item"), function (b) { b.onclick = function () { var p = S.doc.products.filter(function (x) { return x.slug === b.getAttribute("data-slug"); })[0]; S.isNew = false; S.orig = clone(p); S.form = toForm(p); S.imgFile = null; S.imgPreview = null; S.view = "edit"; S.err = null; S.msg = null; saveDraft(); render(); }; });
@@ -356,12 +550,17 @@
   }
 
   /* ---------- boot ---------- */
-  function render() { if (S.view === "edit" && S.form) editView(); else listView(); }
+  function render() {
+    if (S.view === "edit" && S.form) { editView(); return; }
+    if (S.view === "jobedit" && S.jform) { jobEditView(); return; }
+    if (S.view === "jobs") { jobsView(); return; }
+    listView();
+  }
   function afterLoad() { S.view = "list"; var d = loadDraft(); render(); }
   function boot() {
     S.token = getToken();
     if (!S.token) { setup(); return; }
-    fetchProducts().then(function (r) { S.doc = r.doc; S.sha = r.sha; afterLoad(); }).catch(function (e) {
+    Promise.all([fetchProducts(), fetchJobs()]).then(function (r) { S.doc = r[0].doc; S.sha = r[0].sha; S.jobs = r[1].doc; S.jsha = r[1].sha; afterLoad(); }).catch(function (e) {
       if (e.status === 401 || e.status === 403 || e.status === 404) { clearToken(); S.token = null; setup(errText(e)); }
       else { app.innerHTML = '<div class="ed-err">' + esc(errText(e)) + '</div><button class="ed-btn" id="retry">حاول تاني</button> <button class="ed-btn ed-btn--d" id="wipe">امسح المفتاح من الجهاز</button>'; $("#wipe").onclick = wipe; $("#retry").onclick = function () { location.reload(); }; }
     });

@@ -682,6 +682,258 @@
   refreshCount();
   render();
 
+  /* ---------------------------------------------------------- jobs
+     Openings come from data/jobs.json at runtime, so publishing a job is a
+     data edit only. The application goes through WhatsApp to the hiring
+     number in the drawer markup (data-jobs-wa): one number, one chat.
+     The site cannot receive files, so the applicant attaches the CV in the
+     WhatsApp chat after it opens; the message says so. */
+  var JT = AR ? {
+    title: "تقديم على وظيفة — Orient Cure",
+    general: "تقديم عام",
+    apply: "قدّم على هذه الوظيفة",
+    need: "أكمل الاسم ورقم الموبايل والوظيفة لإرسال التقديم.",
+    copied: "تم نسخ التقديم", cleared: "تم مسح البيانات",
+    head: "بيانات المتقدم:",
+    pos: "الوظيفة: ", nm: "الاسم: ", ph: "الهاتف: ",
+    exp: "سنوات الخبرة: ", qual: "المؤهل / التخصص: ",
+    car: "نوع السيارة: ", nt: "ملاحظات: ",
+    cv: "السيرة الذاتية: سأرفقها في هذه المحادثة."
+  } : {
+    title: "Job application — Orient Cure",
+    general: "General application",
+    apply: "Apply for this job",
+    need: "Add your name, mobile number and the position to send the application.",
+    copied: "Application copied", cleared: "Details cleared",
+    head: "Applicant details:",
+    pos: "Position: ", nm: "Name: ", ph: "Phone: ",
+    exp: "Years of experience: ", qual: "Qualification: ",
+    car: "Car type: ", nt: "Notes: ",
+    cv: "CV: I will attach it in this chat."
+  };
+
+  var jobDrawer = $("[data-jobdrawer]");
+  var JOBS = [];
+  var JOBS_WA = (function () {
+    var v = jobDrawer && jobDrawer.getAttribute("data-jobs-wa");
+    return v || "201146729252";
+  })();
+  var JSTORE = "oc_job_applicant_v1";
+  var J = { name: "", phone: "", exp: "", qual: "", car: "", notes: "" };
+  var JPOS = "";
+  function loadJob() {
+    try {
+      var raw = localStorage.getItem(JSTORE);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (o && typeof o === "object") {
+        J.name = o.name || ""; J.phone = o.phone || "";
+        J.exp = o.exp || ""; J.qual = o.qual || "";
+        J.car = o.car || ""; J.notes = o.notes || "";
+      }
+    } catch (e) {}
+  }
+  function saveJob() { try { localStorage.setItem(JSTORE, JSON.stringify(J)); } catch (e) {} }
+  function jobLines() {
+    var L = [JT.title, ""];
+    L.push(JT.pos + (JPOS.trim() || JT.general));
+    L.push("");
+    L.push(JT.head);
+    var nm = J.name.trim(), ph = normPhone(J.phone), ex = J.exp.trim(),
+        qu = J.qual.trim(), cr = J.car.trim(), nt = J.notes.trim();
+    if (nm) L.push(JT.nm + nm);
+    if (ph) L.push(JT.ph + ph);
+    if (ex) L.push(JT.exp + ex);
+    if (qu) L.push(JT.qual + qu);
+    if (cr) L.push(JT.car + cr);
+    if (nt) L.push(JT.nt + nt.replace(/\s*\n+\s*/g, " "));
+    L.push("");
+    L.push(JT.cv);
+    return L;
+  }
+  function jobWa() {
+    return "https://wa.me/" + JOBS_WA + "?text=" + encodeURIComponent(jobLines().join("\n"));
+  }
+  function syncJobSend() {
+    var send = $("[data-job-send]", jobDrawer);
+    if (send) send.href = jobWa();
+  }
+  function jobText(o, base) {
+    var v = AR ? o[base + "_ar"] : o[base + "_en"];
+    if (!v && !AR) v = o[base + "_ar"];
+    if (!v && AR) v = o[base + "_en"];
+    return typeof v === "string" ? v.trim() : "";
+  }
+  function jobReqs(o) {
+    var v = AR ? o.requirements_ar : o.requirements_en;
+    if ((!v || !v.length) && !AR) v = o.requirements_ar;
+    if ((!v || !v.length) && AR) v = o.requirements_en;
+    return Array.isArray(v) ? v.filter(function (x) { return typeof x === "string" && x.trim(); }) : [];
+  }
+  function paintJobs(wrap, jobs) {
+    var list = jobs.filter(function (j) {
+      return j && typeof j === "object" && !j.hidden && jobText(j, "title");
+    }).slice(0, 60);
+    if (!list.length) return;
+    var html = list.map(function (j) {
+      var meta = [jobText(j, "dept"), jobText(j, "loc"), jobText(j, "type")].filter(Boolean);
+      var reqs = jobReqs(j);
+      return '<article class="oc-job"><h2>' + esc(jobText(j, "title")) + "</h2>" +
+        (meta.length ? '<p class="oc-job__meta">' + meta.map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("") + "</p>" : "") +
+        (jobText(j, "summary") ? '<p class="oc-job__summary">' + esc(jobText(j, "summary")) + "</p>" : "") +
+        (reqs.length ? '<ul class="oc-job__reqs">' + reqs.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul>" : "") +
+        '<button class="oc-btn oc-btn--primary oc-btn--sm" type="button" data-job-apply="' + esc(j.id || "") + '">' + JT.apply + "</button></article>";
+    }).join("");
+    var empty = $("[data-jobs-empty]", wrap);
+    if (empty) empty.remove();
+    var div = document.createElement("div");
+    div.className = "oc-jobs__list";
+    div.innerHTML = html;
+    wrap.appendChild(div);
+  }
+  $$("[data-jobs]").forEach(function (wrap) {
+    var src = wrap.getAttribute("data-jobs-source") || (ROOT + "data/jobs.json");
+    if (!window.fetch) return;
+    fetch(src, { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data || !Array.isArray(data.jobs)) return;
+        JOBS = data.jobs;
+        paintJobs(wrap, data.jobs);
+      })
+      .catch(function () { /* keep the built-in empty state */ });
+  });
+
+  if (jobDrawer) {
+    var jobLastFocus = null;
+    function openJobDrawer(pos) {
+      JPOS = pos || "";
+      var posEl = $("[data-jf-pos]", jobDrawer);
+      if (posEl) posEl.value = JPOS;
+      jobLastFocus = document.activeElement;
+      jobDrawer.hidden = false;
+      document.documentElement.style.overflow = "hidden";
+      syncJobSend();
+      var c = $("[data-job-close]", jobDrawer);
+      if (c) c.focus();
+    }
+    function closeJobDrawer() {
+      jobDrawer.hidden = true;
+      document.documentElement.style.overflow = "";
+      if (jobLastFocus && jobLastFocus.focus) jobLastFocus.focus();
+    }
+    function showJobErr(msg, field) {
+      var errEl = $("[data-job-error]", jobDrawer);
+      if (errEl) { errEl.textContent = msg; errEl.hidden = false; }
+      if (field && field.focus) field.focus();
+    }
+    function copyJobApp() {
+      var txt = jobLines().join("\n");
+      var done = function () { toast(JT.copied); };
+      function legacy() {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done, legacy);
+      } else { legacy(); }
+    }
+
+    loadJob();
+    var jmap = { name: "[data-jf-name]", phone: "[data-jf-phone]", exp: "[data-jf-exp]",
+                 qual: "[data-jf-qual]", car: "[data-jf-car]", notes: "[data-jf-notes]" };
+    Object.keys(jmap).forEach(function (k) {
+      var el = $(jmap[k], jobDrawer);
+      if (!el) return;
+      el.value = J[k] || "";
+      el.addEventListener("input", function () {
+        J[k] = el.value;
+        saveJob();
+        el.removeAttribute("aria-invalid");
+        var errEl = $("[data-job-error]", jobDrawer);
+        if (errEl) errEl.hidden = true;
+        syncJobSend();
+      });
+      if (k === "phone") {
+        el.addEventListener("blur", function () {
+          var v = el.value.trim();
+          if (v && !phoneOK(v)) el.setAttribute("aria-invalid", "true");
+          else el.removeAttribute("aria-invalid");
+        });
+      }
+    });
+    var jpos = $("[data-jf-pos]", jobDrawer);
+    if (jpos) {
+      jpos.addEventListener("input", function () {
+        JPOS = jpos.value;
+        jpos.removeAttribute("aria-invalid");
+        var errEl = $("[data-job-error]", jobDrawer);
+        if (errEl) errEl.hidden = true;
+        syncJobSend();
+      });
+    }
+
+    document.addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest("[data-job-apply]") : null;
+      if (!b) return;
+      var id = b.getAttribute("data-job-apply");
+      var job = null;
+      JOBS.forEach(function (j) { if (j && j.id === id) job = j; });
+      openJobDrawer(job ? jobText(job, "title") : "");
+    });
+    jobDrawer.addEventListener("click", function (ev) {
+      if (ev.target === jobDrawer) closeJobDrawer();
+      var t = ev.target.closest ? ev.target.closest("[data-job-close]") : null;
+      if (t) closeJobDrawer();
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && !jobDrawer.hidden) closeJobDrawer();
+    });
+    var jobCopyBtn = $("[data-job-copy]", jobDrawer);
+    if (jobCopyBtn) jobCopyBtn.addEventListener("click", copyJobApp);
+    var jobClearBtn = $("[data-job-clear]", jobDrawer);
+    if (jobClearBtn) {
+      jobClearBtn.addEventListener("click", function () {
+        Object.keys(J).forEach(function (k) { J[k] = ""; });
+        saveJob();
+        Object.keys(jmap).forEach(function (k) {
+          var el = $(jmap[k], jobDrawer);
+          if (el) el.value = "";
+        });
+        syncJobSend();
+        toast(JT.cleared);
+      });
+    }
+    var jobSendBtn = $("[data-job-send]", jobDrawer);
+    if (jobSendBtn) {
+      jobSendBtn.addEventListener("click", function (ev) {
+        var nameEl = $("[data-jf-name]", jobDrawer);
+        var phoneEl = $("[data-jf-phone]", jobDrawer);
+        var posEl = $("[data-jf-pos]", jobDrawer);
+        if (!J.name.trim()) { ev.preventDefault(); showJobErr(JT.need, nameEl); return; }
+        if (!phoneOK(J.phone)) {
+          ev.preventDefault();
+          if (phoneEl) phoneEl.setAttribute("aria-invalid", "true");
+          showJobErr(T.badPhone, phoneEl);
+          return;
+        }
+        if (!JPOS.trim()) { ev.preventDefault(); showJobErr(JT.need, posEl); return; }
+        var errEl = $("[data-job-error]", jobDrawer);
+        if (errEl) errEl.hidden = true;
+        jobSendBtn.href = jobWa();
+      });
+    }
+    syncJobSend();
+  }
+
   /* ---------------------------------------------------------- contact form */
   var form = $("[data-wa-form]");
   if (form) {
