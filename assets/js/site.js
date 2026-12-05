@@ -137,6 +137,12 @@
     } catch (e) { return raw; }
   }
 
+  /* market tab glyphs (presentation only) */
+  var TAB_ICONS = {"eggs": "<path d=\"M12 3c3.600 0 6.500 5.600 6.500 10a6.500 6.500 0 0 1-13 0C5.500 8.600 8.400 3 12 3z\"/><path d=\"M8.800 14.200a3.400 3.400 0 0 0 2.800 2.800\"/>", "meat": "<path d=\"M19.500 4.500c-2.400-1.300-5.900-.3-7.900 2.200-1.800 2.200-2 4.800-.8 6.600l-.1.100 2.400 2.400c1.800 1.200 4.400 1 6.600-.8 2.500-2 3.500-5.500 2.200-8l-.4-.5z\"/><path d=\"M10.700 13.300L6 18\"/><path d=\"M4.300 16.700a1.900 1.900 0 0 0 1.300 3.200 1.900 1.900 0 0 0 3.200-1.300\"/>", "chicks": "<circle cx=\"11.500\" cy=\"12.500\" r=\"7.500\"/><path d=\"M19 11.500l2.300 1.100-2.300 1.100\"/><circle cx=\"14.700\" cy=\"10.500\" r=\".8\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M11.500 5.200V3.400M9.200 5.700L8.300 4.200M13.800 5.700l.9-1.500\"/><path d=\"M8 17c1.500 1.300 4.500 1.500 7 0\"/>", "feed": "<path d=\"M12 21V9\"/><path d=\"M12 9c-2.500 0-3.700-1.700-3.700-4 2.300 0 3.700 1.500 3.700 4zM12 9c2.500 0 3.700-1.700 3.700-4-2.300 0-3.700 1.500-3.700 4z\"/><path d=\"M12 14.500c-2.500 0-3.900-1.700-3.900-4 2.400 0 3.900 1.500 3.900 4zM12 14.500c2.500 0 3.900-1.700 3.900-4-2.400 0-3.900 1.500-3.900 4z\"/><path d=\"M12 20c-2.300 0-3.600-1.500-3.600-3.600 2.200 0 3.600 1.400 3.600 3.600zM12 20c2.300 0 3.600-1.500 3.600-3.600-2.200 0-3.600 1.400-3.600 3.600z\"/>"};
+  function tabIcon(id) {
+    return TAB_ICONS[id] ? '<svg class="oc-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + TAB_ICONS[id] + "</svg>" : "";
+  }
+
   function paintBoard(board, data) {
     var tabsWrap = $(".oc-tabs", board);
     if (!tabsWrap) return;
@@ -145,7 +151,7 @@
       var label = AR ? tab.label_ar : tab.label_en;
       html += '<button class="oc-tab" type="button" role="tab" id="oc-tab-' + tab.id +
         '" aria-controls="oc-panel-' + tab.id + '" aria-selected="' + (i === 0) +
-        '" tabindex="' + (i === 0 ? 0 : -1) + '">' + esc(label) + "</button>";
+        '" tabindex="' + (i === 0 ? 0 : -1) + '">' + tabIcon(tab.id) + esc(label) + "</button>";
     });
     tabsWrap.innerHTML = html;
 

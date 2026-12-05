@@ -1,0 +1,252 @@
+/* Orient Cure - visual layer: icons, photography, colour blocks.
+   Presentation only. Loaded after site.css on every page.
+
+   PALETTE: every colour this layer adds comes from the variables in the next
+   block. To try the hiring-poster colours, copy the "poster" block below over
+   the default one. Nothing else needs to change. */
+
+:root,
+.oc-site {
+  /* surfaces behind photos, hero and page headers (deep green) */
+  --oc-deep-1: #0d4239;
+  --oc-deep-2: #072b25;
+  --oc-deep-3: #04201c;
+  /* icon medallions: ink = the glyph, bg = the disc */
+  --oc-ico-ink: #e8d6bb;
+  --oc-ico-bg: linear-gradient(150deg, #10483f 0%, #072b25 100%);
+  /* accent: bronze */
+  --oc-accent: #c08b4a;
+  --oc-accent-strong: #a9762f;
+  --oc-accent-soft: #e8d6bb;
+  --oc-accent-on: #ffffff;
+  /* overlay used on photo edges */
+  --oc-photo-veil: 7, 43, 37;
+}
+
+/* Poster palette (navy and yellow). Uncomment to use.
+:root,
+.oc-site {
+  --oc-deep-1: #17306b;
+  --oc-deep-2: #0f2250;
+  --oc-deep-3: #0a1738;
+  --oc-ico-ink: #ffd23f;
+  --oc-ico-bg: linear-gradient(150deg, #1d3c86 0%, #0f2250 100%);
+  --oc-accent: #ffc928;
+  --oc-accent-strong: #e8a900;
+  --oc-accent-soft: #ffe7a3;
+  --oc-accent-on: #0f2250;
+  --oc-photo-veil: 15, 34, 80;
+}
+*/
+
+/* ---------- re-point the existing dark surfaces at the palette ---------- */
+
+.oc-hero__panel {
+  background:
+    radial-gradient(120% 90% at 85% 8%, rgba(30, 127, 113, 0.5) 0%, rgba(30, 127, 113, 0) 55%),
+    radial-gradient(90% 80% at 8% 100%, color-mix(in srgb, var(--oc-accent-strong) 28%, transparent) 0%, transparent 60%),
+    linear-gradient(158deg, var(--oc-deep-1) 0%, var(--oc-deep-2) 58%, var(--oc-deep-3) 100%);
+}
+.oc-pagehead { background: linear-gradient(150deg, var(--oc-deep-1) 0%, var(--oc-deep-2) 70%, var(--oc-deep-3) 100%); }
+.oc-figure { background: linear-gradient(160deg, var(--oc-deep-1) 0%, var(--oc-deep-2) 70%, var(--oc-deep-3) 100%); }
+
+/* ---------- icons ---------- */
+
+.oc-i { inline-size: 1.15em; block-size: 1.15em; flex: none; display: inline-block; vertical-align: -0.2em; }
+
+/* medallion: bold disc with a cream glyph */
+.oc-ico {
+  inline-size: 54px;
+  block-size: 54px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--oc-ico-ink);
+  background: var(--oc-ico-bg);
+  box-shadow: 0 0 0 4px rgba(192, 139, 74, 0.2), 0 10px 22px -12px rgba(var(--oc-photo-veil), 0.7);
+}
+.oc-ico svg { inline-size: 28px; block-size: 28px; stroke-width: 1.7; }
+.oc-ico--accent { background: var(--oc-accent); color: var(--oc-accent-on); box-shadow: 0 10px 22px -12px rgba(var(--oc-photo-veil), 0.6); }
+.oc-ico--sm { inline-size: 40px; block-size: 40px; box-shadow: 0 0 0 3px rgba(192, 139, 74, 0.2); }
+.oc-ico--sm svg { inline-size: 21px; block-size: 21px; }
+
+/* the existing square icon tiles become the same bold discs */
+.oc-icon {
+  inline-size: 52px;
+  block-size: 52px;
+  border-radius: 50%;
+  background: var(--oc-ico-bg);
+  color: var(--oc-ico-ink);
+  box-shadow: 0 0 0 4px rgba(192, 139, 74, 0.18);
+}
+.oc-icon svg { inline-size: 26px; block-size: 26px; stroke-width: 1.7; }
+
+/* section heads: medallion above the eyebrow */
+.oc-sec__head > .oc-ico { margin-block-end: 2px; }
+
+/* inner page headers: medallion above the title */
+.oc-pagehead__in > .oc-ico { margin-block-end: 4px; }
+.oc-pagehead .oc-ico { background: var(--oc-accent); color: var(--oc-accent-on); box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.1); }
+
+/* hero chips */
+.oc-hero__chip { display: inline-flex; align-items: center; gap: 8px; padding-inline-start: 10px; font-size: 13px; }
+.oc-hero__chip .oc-i { color: var(--oc-accent); inline-size: 17px; block-size: 17px; vertical-align: 0; }
+
+/* facts rows in the dark company card */
+.oc-facts dt { display: flex; align-items: center; gap: 8px; }
+.oc-facts dt .oc-i { inline-size: 16px; block-size: 16px; vertical-align: 0; color: var(--oc-accent); }
+
+/* market tabs */
+.oc-tab { display: inline-flex; align-items: center; gap: 8px; }
+.oc-tab .oc-i { inline-size: 18px; block-size: 18px; vertical-align: 0; }
+.oc-tab[aria-selected="true"] .oc-i { color: var(--oc-accent-soft); }
+
+/* order button: cart glyph without touching the button's text (the cart script rewrites it) */
+[data-add]::before {
+  content: "";
+  inline-size: 18px;
+  block-size: 18px;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: var(--oc-cart-mask) center / contain no-repeat;
+  mask: var(--oc-cart-mask) center / contain no-repeat;
+  --oc-cart-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h2.200l2.100 9.400h9.100l1.900-6.600H7'/%3E%3Ccircle cx='9.500' cy='19' r='1.400'/%3E%3Ccircle cx='16.800' cy='19' r='1.400'/%3E%3C/svg%3E");
+}
+[data-add].oc-btn { gap: 8px; }
+
+/* footer contact lines */
+.oc-foot__contact a,
+.oc-foot__addr { display: inline-flex; align-items: center; gap: 9px; }
+.oc-foot__contact .oc-i { color: var(--oc-accent); inline-size: 16px; block-size: 16px; vertical-align: 0; }
+.oc-foot__addr { align-items: flex-start; }
+.oc-foot__addr .oc-i { margin-block-start: 4px; }
+.oc-addr > span:first-child { display: inline-flex; align-items: center; gap: 8px; }
+.oc-addr .oc-i { color: var(--oc-accent); }
+
+/* ---------- photography ---------- */
+
+.oc-photo { display: block; inline-size: 100%; block-size: 100%; }
+.oc-photo img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+
+/* home hero */
+.oc-hero__art { display: block; }
+.oc-hero__grid > .oc-hero__art { order: -1; }
+@media (min-width: 980px) { .oc-hero__grid > .oc-hero__art { order: 0; } }
+.oc-heroph {
+  position: relative;
+  margin: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 16 / 8;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 24px 50px -26px rgba(0, 0, 0, 0.7);
+  background: var(--oc-deep-2);
+}
+@media (min-width: 980px) { .oc-heroph { aspect-ratio: 4 / 4.4; border-radius: 22px; } }
+.oc-heroph::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(var(--oc-photo-veil), 0) 45%, rgba(var(--oc-photo-veil), 0.82) 100%);
+}
+.oc-heroph .oc-photo { position: absolute; inset: 0; }
+.oc-heroph__badge {
+  position: absolute;
+  z-index: 1;
+  inset-block-end: 14px;
+  inset-inline-start: 14px;
+  inset-inline-end: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.oc-heroph__year {
+  flex: none;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  inline-size: 68px;
+  block-size: 68px;
+  border-radius: 50%;
+  background: var(--oc-accent);
+  color: var(--oc-accent-on);
+  line-height: 1.15;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.16);
+}
+.oc-heroph__year strong { font-size: 17px; font-weight: 700; display: block; }
+.oc-heroph__year span { font-size: 9.5px; font-weight: 500; display: block; }
+@media (max-width: 979px) {
+  .oc-heroph__year { inline-size: 56px; block-size: 56px; }
+  .oc-heroph__year strong { font-size: 15px; }
+  .oc-heroph__year span { font-size: 8.5px; }
+  .oc-heroph__badge p { display: none; }
+  .oc-heroph__badge { inset-block-end: 10px; }
+}
+
+/* company card: photo on top, facts below */
+.oc-figure--photo { padding: 0; gap: 0; align-content: start; --oc-figpad: clamp(22px, 3vw, 38px); }
+.oc-figure__photo { aspect-ratio: 16 / 9; position: relative; }
+.oc-figure__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(var(--oc-photo-veil), 0) 55%, rgba(var(--oc-photo-veil), 0.7) 100%);
+}
+.oc-figure--photo > .oc-figure__label { margin: var(--oc-figpad) var(--oc-figpad) 12px; }
+.oc-figure--photo > .oc-facts { margin: 0 var(--oc-figpad) var(--oc-figpad); }
+.oc-figure--photo > *:not(.oc-figure__photo):not(.oc-figure__label):not(.oc-facts) { margin-inline: var(--oc-figpad); }
+
+/* market page header: eggs photo behind the title */
+.oc-pagehead--photo { isolation: isolate; }
+.oc-pagehead__bg { position: absolute; inset: 0; z-index: -1; }
+.oc-pagehead__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(var(--oc-photo-veil), 0.94) 0%, rgba(var(--oc-photo-veil), 0.82) 55%, rgba(var(--oc-photo-veil), 0.5) 100%);
+}
+html[dir="rtl"] .oc-pagehead__bg::after { transform: scaleX(-1); }
+.oc-pagehead__bg img { object-position: 70% 45%; }
+.oc-pagehead--photo::after { z-index: -1; }
+
+/* ---------- colour blocks ---------- */
+
+/* a deep green band so colour carries down the page */
+.oc-sec--deep {
+  background: linear-gradient(165deg, var(--oc-deep-1) 0%, var(--oc-deep-2) 70%, var(--oc-deep-3) 100%);
+  color: #f2f7f5;
+  position: relative;
+}
+.oc-sec--deep::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  block-size: 4px;
+  background: linear-gradient(90deg, var(--oc-accent-strong), var(--oc-accent), var(--oc-accent-soft));
+}
+.oc-sec--deep .oc-h2 { color: #fff; }
+.oc-sec--deep .oc-card { color: var(--oc-ink); }
+.oc-sec--deep .oc-lead { color: rgba(240, 246, 244, 0.8); }
+.oc-sec--deep .oc-eyebrow { color: var(--oc-accent); }
+.oc-sec--deep .oc-sec__head > .oc-ico { background: var(--oc-accent); color: var(--oc-accent-on); }
+.oc-sec--deep .oc-link-arrow { color: #fff; }
+.oc-sec--deep .oc-card .oc-icon { background: var(--oc-accent); color: var(--oc-accent-on); box-shadow: 0 0 0 4px rgba(192, 139, 74, 0.2); }
+.oc-sec--deep > .oc-wrap > p > .oc-link-arrow { color: #fff; }
+
+/* product card: category medallion on the photo corner */
+.oc-prod__photo { position: relative; }
+.oc-prod__ico {
+  position: absolute;
+  inset-block-end: 10px;
+  inset-inline-end: 10px;
+  z-index: 1;
+}
+
+/* about page product cards: icon above the name */
+.oc-card > .oc-ico--sm { margin-block-end: 2px; }
+
+@media (prefers-reduced-motion: reduce) { .oc-heroph, .oc-ico { transition: none; } }
