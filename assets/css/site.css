@@ -1253,6 +1253,22 @@ html[lang="en"] .oc-foot h2 { letter-spacing: 0.1em; text-transform: uppercase; 
 .oc-cart__footrow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .oc-cart__footrow .oc-btn { justify-content: center; }
 
+/* voucher code in the order drawer */
+.oc-cart__voucher { display: grid; gap: 8px; padding-block-start: 12px; border-block-start: 1px dashed var(--oc-line); }
+.oc-cart__voucher[hidden] { display: none; }
+.oc-cart__vlabel { font-size: 13px; font-weight: 600; }
+.oc-cart__vrow { display: flex; align-items: stretch; gap: 8px; }
+.oc-cart__vinput { flex: 1 1 auto; min-inline-size: 0; min-block-size: 44px; font-size: 16px; text-transform: uppercase; letter-spacing: 0.04em; }
+.oc-cart__vrow .oc-btn { flex: none; white-space: nowrap; }
+.oc-cart__vhint { font-size: 12.5px; line-height: 1.65; color: var(--oc-muted); margin: 0; }
+.oc-cart__vhint.is-ok { color: var(--oc-green-800); font-weight: 600; }
+.oc-cart__vhint.is-bad { color: #b3261e; }
+.oc-cart__vunset { font: inherit; font-weight: 600; color: var(--oc-teal-500); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+.oc-cart__disc { display: grid; gap: 4px; font-size: 13px; color: var(--oc-muted); }
+.oc-cart__disc[hidden] { display: none; }
+.oc-cart__disc > div { display: flex; justify-content: space-between; gap: 10px; }
+.oc-cart__disc > div:last-child { color: var(--oc-green-800); font-weight: 600; }
+
 .oc-toast {
   position: fixed;
   inset-block-end: 18px;

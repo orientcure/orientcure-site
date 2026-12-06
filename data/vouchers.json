@@ -1,0 +1,15 @@
+{
+  "updated": "2026-12-06",
+  "note": "Codes accepted in the order drawer (طلبك). Switch a code off by setting its \"active\" to false; the site reads this file on every page load, so no other change is needed. percent is a whole number: 20 means 20% off the priced subtotal.",
+  "vouchers": [
+    {
+      "code": "ORIENTCURE20",
+      "percent": 20,
+      "active": true,
+      "starts": "2026-12-06",
+      "ends": "",
+      "note_ar": "كود تجريبي — خصم ٢٠٪ على إجمالي الطلب",
+      "note_en": "Test code - 20% off the order total"
+    }
+  ]
+}

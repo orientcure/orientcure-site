@@ -20,7 +20,18 @@
     badPhone: "رقم الموبايل غير صحيح. اكتب 11 رقمًا يبدأ بـ 01، أو +20 والرقم.",
     locWait: "جارٍ تحديد موقعك…", locOk: "تمت إضافة موقعك إلى الطلب.",
     locNo: "لم نتمكن من قراءة موقعك. يمكنك إرسال الطلب بدونه.",
-    needName: "أضف اسمك أو رسالتك أولًا."
+    needName: "أضف اسمك أو رسالتك أولًا.",
+    vLabel: "كود الخصم (اختياري)", vPh: "اكتب الكود هنا",
+    vApply: "تطبيق", vRemove: "إزالة", vCheck: "جارٍ التحقق من الكود…",
+    vEmpty: "اكتب كود الخصم الأول.",
+    vBad: "الكود غير صحيح أو لم يعد ساريًا.",
+    vOffline: "تعذر التحقق من الكود دلوقتي. جرّب تاني.",
+    vOk: "تم تطبيق الكود {c}: خصم {p}% على الطلب.",
+    vApplied: "تم تطبيق كود الخصم", vRemoved: "تم إلغاء كود الخصم",
+    vNote: "اكتب الكود واضغط تطبيق، والخصم ينزل على الإجمالي قبل ما تبعت.",
+    vOnPrice: "الخصم يتحسب لما تتسعّر البنود",
+    vTotal: "الإجمالي", vTotalAfter: "الإجمالي بعد الخصم",
+    vBefore: "قبل الخصم", vDiscount: "خصم"
   } : {
     empty: "No products added yet.",
     emptyHint: "Add the products you want to order from the products page.",
@@ -30,7 +41,18 @@
     badPhone: "That mobile number does not look right. Use 11 digits starting 01, or +20 and the number.",
     locWait: "Getting your location…", locOk: "Your location was added to the order.",
     locNo: "We could not read your location. You can still send the order without it.",
-    needName: "Add your name or your message first."
+    needName: "Add your name or your message first.",
+    vLabel: "Discount code (optional)", vPh: "Enter code",
+    vApply: "Apply", vRemove: "Remove", vCheck: "Checking the code…",
+    vEmpty: "Enter the discount code first.",
+    vBad: "That code is not valid or has expired.",
+    vOffline: "We could not check the code just now. Please try again.",
+    vOk: "Code {c} applied: {p}% off the order.",
+    vApplied: "Discount code applied", vRemoved: "Discount code removed",
+    vNote: "Type the code and press Apply; the discount comes off the total before you send.",
+    vOnPrice: "The discount is calculated when the items are priced",
+    vTotal: "Total", vTotalAfter: "Total after discount",
+    vBefore: "Before discount", vDiscount: "Discount"
   };
 
   /* Order handoff numbers, read from the drawer markup (content.ORDER_WA).
@@ -398,6 +420,170 @@
     return GEO ? "https://maps.google.com/?q=" + GEO.lat.toFixed(6) + "," + GEO.lng.toFixed(6) : "";
   }
 
+  /* ---------------------------------------------------------- vouchers
+     A code typed in the order drawer cuts the total before the request is
+     sent, and the code plus the discounted total travel in the same WhatsApp
+     message as the items. Codes live in data/vouchers.json, so switching one
+     off is a one-line edit in that file and nothing here changes. If the file
+     cannot be read, no code is accepted and the total stays whole: a discount
+     is never shown on a guess. */
+  var VSTORE = "oc_order_voucher_v1";
+  var VOUCH = null, vState = 0, vWaiters = [], VM = { kind: "", text: "" }, pricedTotal = 0;
+  var VCODE = (function () {
+    try { return localStorage.getItem(VSTORE) || ""; } catch (e) { return ""; }
+  })();
+
+  function vNorm(s) {
+    return String(s == null ? "" : s).toUpperCase().replace(/[^A-Z0-9]/g, "");
+  }
+  function vSave(code) {
+    VCODE = code || "";
+    try {
+      if (VCODE) localStorage.setItem(VSTORE, VCODE);
+      else localStorage.removeItem(VSTORE);
+    } catch (e) {}
+  }
+  function vFind(raw) {
+    var want = vNorm(raw);
+    if (!want || !VOUCH) return null;
+    for (var i = 0; i < VOUCH.length; i++) {
+      var v = VOUCH[i];
+      if (!v || v.active !== true) continue;
+      if (vNorm(v.code) !== want) continue;
+      var pct = Number(v.percent);
+      if (!(pct > 0 && pct <= 100)) continue;
+      if (v.starts && new Date(v.starts + "T00:00:00") > new Date()) continue;
+      if (v.ends && new Date(v.ends + "T23:59:59") < new Date()) continue;
+      return { code: String(v.code), percent: pct };
+    }
+    return null;
+  }
+  function vCurrent() { return VCODE ? vFind(VCODE) : null; }
+  function vOff(sub) {
+    var v = vCurrent();
+    if (!v || !(sub > 0)) return null;
+    var off = Math.round(sub * v.percent / 100);
+    if (!(off > 0)) return null;
+    return { code: v.code, percent: v.percent, off: off, net: sub - off };
+  }
+  function loadVouchers(cb) {
+    if (vState === 2 || !window.fetch) { if (cb) cb(); return; }
+    if (cb) vWaiters.push(cb);
+    if (vState === 1) return;
+    vState = 1;
+    fetch(ROOT + "data/vouchers.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { VOUCH = (d && Array.isArray(d.vouchers)) ? d.vouchers : []; })
+      .catch(function () { VOUCH = null; })
+      .then(function () {
+        vState = 2;
+        var w = vWaiters;
+        vWaiters = [];
+        if (!w.length) { render(); return; }
+        w.forEach(function (f) { try { f(); } catch (e) {} });
+      });
+  }
+  function paintMsg() {
+    var m = drawer ? $("[data-voucher-msg]", drawer) : null;
+    if (!m) return;
+    var v = vCurrent();
+    if (v) {
+      m.className = "oc-cart__vhint is-ok";
+      m.innerHTML = esc(T.vOk.replace("{c}", v.code).replace("{p}", String(v.percent))) +
+        (pricedTotal ? "" : " · " + esc(T.vOnPrice)) +
+        ' <button type="button" class="oc-cart__vunset" data-voucher-clear>' + esc(T.vRemove) + "</button>";
+      return;
+    }
+    if (VM.text) {
+      m.className = "oc-cart__vhint" + (VM.kind ? " is-" + VM.kind : "");
+      m.textContent = VM.text;
+      return;
+    }
+    m.className = "oc-cart__vhint";
+    m.textContent = T.vNote;
+  }
+  function settleVoucher(raw, inp) {
+    var v = vFind(raw);
+    if (!v) {
+      vSave("");
+      VM = { kind: "bad", text: VOUCH ? T.vBad : T.vOffline };
+      if (inp) { inp.setAttribute("aria-invalid", "true"); inp.focus(); }
+      render();
+      return;
+    }
+    vSave(v.code);
+    VM = { kind: "", text: "" };
+    if (inp) { inp.value = v.code; inp.removeAttribute("aria-invalid"); }
+    render();
+    toast(T.vApplied);
+  }
+  function applyVoucher() {
+    var inp = drawer ? $("[data-voucher-input]", drawer) : null;
+    var raw = inp ? inp.value : "";
+    if (!vNorm(raw)) {
+      VM = { kind: "bad", text: T.vEmpty };
+      if (inp) inp.focus();
+      paintMsg();
+      return;
+    }
+    if (vState !== 2) {
+      VM = { kind: "", text: T.vCheck };
+      paintMsg();
+      loadVouchers(function () { settleVoucher(raw, inp); });
+      return;
+    }
+    settleVoucher(raw, inp);
+  }
+  function clearVoucher() {
+    vSave("");
+    VM = { kind: "", text: "" };
+    var inp = drawer ? $("[data-voucher-input]", drawer) : null;
+    if (inp) { inp.value = ""; inp.removeAttribute("aria-invalid"); }
+    render();
+    toast(T.vRemoved);
+  }
+  function vUI() {
+    if (!drawer) return null;
+    var box = $("[data-voucher]", drawer);
+    if (box) return box;
+    var itemsEl = $("[data-cart-items]", drawer);
+    var totalEl = $("[data-cart-total]", drawer);
+    if (!itemsEl || !itemsEl.parentNode) return null;
+    box = document.createElement("div");
+    box.className = "oc-cart__voucher";
+    box.setAttribute("data-voucher", "");
+    box.hidden = true;
+    box.innerHTML =
+      '<label class="oc-cart__vlabel" for="of-voucher">' + esc(T.vLabel) + "</label>" +
+      '<div class="oc-cart__vrow">' +
+      '<input class="oc-input oc-cart__vinput" id="of-voucher" type="text" dir="ltr" autocomplete="off" spellcheck="false" placeholder="' +
+      esc(T.vPh) + '" data-voucher-input>' +
+      '<button class="oc-btn oc-btn--outline oc-btn--sm" type="button" data-voucher-apply>' + esc(T.vApply) + "</button>" +
+      "</div>" +
+      '<p class="oc-cart__vhint" data-voucher-msg role="status" aria-live="polite"></p>';
+    itemsEl.parentNode.insertBefore(box, itemsEl.nextSibling);
+    var disc = document.createElement("div");
+    disc.className = "oc-cart__disc";
+    disc.setAttribute("data-voucher-disc", "");
+    disc.hidden = true;
+    if (totalEl && totalEl.parentNode) totalEl.parentNode.insertBefore(disc, totalEl);
+    var inp = $("[data-voucher-input]", box);
+    var btn = $("[data-voucher-apply]", box);
+    if (inp) {
+      inp.value = VCODE || "";
+      inp.addEventListener("input", function () {
+        inp.removeAttribute("aria-invalid");
+        if (VM.text) { VM = { kind: "", text: "" }; paintMsg(); }
+      });
+      inp.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter") { ev.preventDefault(); applyVoucher(); }
+      });
+    }
+    if (btn) btn.addEventListener("click", applyVoucher);
+    paintMsg();
+    return box;
+  }
+
   function waLines(list) {
     var L = [AR ? "طلب جديد — Orient Cure" : "New order — Orient Cure", ""];
     L.push(AR ? "المنتجات:" : "Items:");
@@ -417,10 +603,22 @@
           (AR ? "السعر عند التواصل" : "price on request"));
       }
     });
-    if (total) {
+    var off = vOff(total);
+    if (off) {
+      L.push("");
+      L.push((AR ? "الإجمالي قبل الخصم" : "Subtotal") + ": " + money(total));
+      L.push((AR ? "كود الخصم" : "Voucher code") + ": " + off.code + " (" + off.percent + "%)");
+      L.push((AR ? "الخصم" : "Discount") + ": -" + money(off.off));
+      L.push((AR ? "الإجمالي بعد الخصم" : "Total after discount") + ": " + money(off.net) +
+        (unpriced ? (AR ? " (لبنود لها سعر منشور)" : " (priced items)") : ""));
+    } else if (total) {
       L.push("");
       L.push((AR ? "الإجمالي" : "Total") +
         (unpriced ? (AR ? " (لبنود لها سعر منشور)" : " (priced items)") : "") + ": " + money(total));
+      if (vCurrent()) {
+        L.push((AR ? "كود الخصم" : "Voucher code") + ": " + vCurrent().code +
+          (AR ? " (يتحسب عند التسعير)" : " (to be applied when priced)"));
+      }
     }
     var nm = CUST.name.trim(), ph = normPhone(CUST.phone), ad = CUST.addr.trim(), nt = CUST.notes.trim();
     L.push("");
@@ -510,21 +708,41 @@
       }
     }
     if (formEl) formEl.hidden = !list.length;
+    var vBox = vUI();
+    if (vBox) vBox.hidden = !list.length;
     if (totalEl) {
       var sum = 0, any = false, missing = false;
       list.forEach(function (it) {
         var r = rowOf(it);
         if (r && r.egp) { sum += (it.qty || 1) * r.egp; any = true; } else { missing = true; }
       });
+      pricedTotal = any ? sum : 0;
+      var off = vOff(pricedTotal);
       totalEl.hidden = !any;
       var v = $("[data-cart-total-value]", drawer);
-      if (v) v.textContent = money(sum) + (missing ? (AR ? " + بنود بدون سعر" : " + items on request") : "");
+      if (v) v.textContent = money(off ? off.net : sum) +
+        (missing ? (AR ? " + بنود بدون سعر" : " + items on request") : "");
+      var lbl = totalEl.querySelector("span");
+      if (lbl) lbl.textContent = off ? T.vTotalAfter : T.vTotal;
+      var dEl = $("[data-voucher-disc]", drawer);
+      if (dEl) {
+        if (off) {
+          dEl.hidden = false;
+          dEl.innerHTML =
+            "<div><span>" + esc(T.vBefore) + "</span><span>" + esc(money(sum)) + "</span></div>" +
+            "<div><span>" + esc(T.vDiscount) + ' <bdi dir="ltr">' + esc(off.code) + "</bdi> " +
+            esc(off.percent + "%") + "</span><span>" +
+            esc((AR ? "" : "−") + money(off.off)) + "</span></div>";
+        } else { dEl.hidden = true; dEl.innerHTML = ""; }
+      }
     }
     var send = $("[data-cart-send]", drawer);
     if (send) { send.href = waText(list); send.style.display = list.length ? "" : "none"; }
     var clearBtn = $("[data-cart-clear]", drawer);
     if (clearBtn) clearBtn.style.display = list.length ? "" : "none";
+    paintMsg();
     loadPrices();
+    loadVouchers();
   }
   var ICON_CLOSE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
@@ -620,6 +838,8 @@
       if (ev.target === drawer) closeDrawer();
       var t = ev.target.closest ? ev.target.closest("[data-cart-close]") : null;
       if (t) closeDrawer();
+      var vclr = ev.target.closest ? ev.target.closest("[data-voucher-clear]") : null;
+      if (vclr) clearVoucher();
       var inc = ev.target.closest ? ev.target.closest("[data-inc]") : null;
       var dec = ev.target.closest ? ev.target.closest("[data-dec]") : null;
       var rem = ev.target.closest ? ev.target.closest("[data-remove]") : null;
