@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T06:32:00+02:00",
+  "updated_at": "2026-12-06T18:04:00+02:00",
   "currency": "EGP",
   "note_ar": "الأسعار استرشادية. وكل رقم إما متوسط أسعار منشورة من أكثر من مصدر سوق، وإما نطاق سعري كما نشره المصدر. تُقرأ المصادر وتُحدَّث الأسعار مرتين يوميًا، والوقت أعلى الجدول هو وقت آخر قراءة. وتظهر عبارة «لم يتم التحديث» إذا لم يتوفر سعر من المصادر.",
   "note_en": "Prices are indicative. Each figure is either a market average of published prices from more than one source, or a price range as the source published it. The sources are read and the board is updated twice a day, and the time above the table is when they were last read. \"Not updated\" appears where no price is available from the sources.",
@@ -17,17 +17,18 @@
           "en": "White eggs",
           "price": "110",
           "basis": "farm-gate, per tray",
-          "source": "المصري اليوم + مصر تايمز",
-          "source_url": "https://www.almasryalyoum.com/news/details/4429918 ; https://www.masrtimes.com/785601",
-          "published_at": "2026-12-06T02:52:00+02:00",
+          "source": "القاهرة مباشر + المصري اليوم + مصر تايمز",
+          "source_url": "https://www.cairomubasher.com/262622 ; https://www.almasryalyoum.com/news/details/4429918 ; https://www.masrtimes.com/785601",
+          "published_at": "2026-12-06T12:27:00+02:00",
           "avg": true,
           "figures_averaged": [
+            "القاهرة مباشر 6 ديسمبر: 109.5-111 (mid 110.25)",
             "المصري اليوم 6 ديسمبر: 109.5-111 (mid 110.25)",
             "مصر تايمز 6 ديسمبر: 109.5-111 (mid 110.25)"
           ],
           "calc": "110.25 -> 110",
           "spread": "109.5-111",
-          "corroboration": "retail 125 (مصر تايمز) / 130-140 (المصري اليوم) not on the board"
+          "corroboration": "retail 130-140 not on the board"
         },
         {
           "id": "eggs-red",
@@ -35,17 +36,18 @@
           "en": "Red eggs",
           "price": "120",
           "basis": "farm-gate, per tray",
-          "source": "المصري اليوم + مصر تايمز",
-          "source_url": "https://www.almasryalyoum.com/news/details/4429918 ; https://www.masrtimes.com/785601",
-          "published_at": "2026-12-06T02:52:00+02:00",
+          "source": "القاهرة مباشر + المصري اليوم + مصر تايمز",
+          "source_url": "https://www.cairomubasher.com/262622 ; https://www.almasryalyoum.com/news/details/4429918 ; https://www.masrtimes.com/785601",
+          "published_at": "2026-12-06T12:27:00+02:00",
           "avg": true,
           "figures_averaged": [
+            "القاهرة مباشر 6 ديسمبر: 119-120.5 (mid 119.75)",
             "المصري اليوم 6 ديسمبر: 119-120.5 (mid 119.75)",
             "مصر تايمز 6 ديسمبر: 119-120.5 (mid 119.75)"
           ],
           "calc": "119.75 -> 120",
           "spread": "119-120.5",
-          "corroboration": "retail 129-150 across the two outlets, not on the board"
+          "corroboration": "retail 140-150 not on the board"
         }
       ]
     },
@@ -62,18 +64,19 @@
           "en": "White broiler meat",
           "price": "65",
           "basis": "farm-gate, per kg",
-          "source": "المصري اليوم + مصر تايمز + آخر الأخبار",
-          "source_url": "https://www.almasryalyoum.com/news/details/4429918 ; https://www.masrtimes.com/785601 ; https://www.akher.news/4590/%D8%B3%D8%B9%D8%B1-%D9%83%D9%8A%D9%84%D9%88-%D8%A7%D9%84%D9%81%D8%B1%D8%A7%D8%AE-%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1-%D9%88%D8%A7%D9%86%D8%AE%D9%81%D8%A7%D8%B6-%D9%83%D8%A8%D9%8A%D8%B1-%D8%A8/",
-          "published_at": "2026-12-06T02:52:00+02:00",
+          "source": "القاهرة مباشر + جريدة المال + المصري اليوم + بنكر",
+          "source_url": "https://www.cairomubasher.com/262622 ; https://almalnews.com/2151824/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D9%81%D8%B1%D8%A7%D8%AE-%D9%81%D9%8A-%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%AC%D9%86-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%AD%D8%AF/ ; https://www.almasryalyoum.com/news/details/4429918 ; https://www.banker.news/164712",
+          "published_at": "2026-12-06T12:27:00+02:00",
           "avg": true,
           "figures_averaged": [
+            "القاهرة مباشر 6 ديسمبر: 65-66 (mid 65.5)",
+            "جريدة المال 6 ديسمبر 08:49: 65-66 (mid 65.5)",
             "المصري اليوم 6 ديسمبر: 65-66 (mid 65.5)",
-            "مصر تايمز 6 ديسمبر: 65-66 (mid 65.5)",
-            "آخر الأخبار 6 ديسمبر: 65-66 (mid 65.5)"
+            "بنكر 6 ديسمبر: 65-66 (mid 65.5)"
           ],
-          "calc": "65.5 -> 65 (kept at the published floor; the range is unchanged from yesterday, so a half-pound rounding should not read as a price move)",
+          "calc": "65.5 -> 65 (kept at the published floor so a half-pound rounding is not read as a price move)",
           "spread": "65-66",
-          "corroboration": "retail 77-78 in all three outlets; not on the board"
+          "corroboration": "retail 75-81 not on the board"
         },
         {
           "id": "meat-baladi",
@@ -82,16 +85,18 @@
           "price": "100 - 110",
           "avg": false,
           "figures_averaged": [
+            "القاهرة مباشر 6 ديسمبر: 100-110 (مزرعة)",
+            "جريدة المال 6 ديسمبر: 100-110",
             "المصري اليوم 6 ديسمبر: 100-110 (مزرعة)",
-            "مصر تايمز 6 ديسمبر: 100-110 (مزرعة)",
-            "آخر الأخبار 6 ديسمبر: 100-110 (مزرعة)"
+            "مصر تايمز 6 ديسمبر: 100-110 (مزرعة)"
           ],
-          "calc": "range published by all three outlets; not averaged",
-          "spread": "100-110 (retail 120-130)",
+          "calc": "range published by the majority; not averaged",
+          "spread": "100-110",
           "basis": "farm-gate, per kg",
-          "source": "المصري اليوم + مصر تايمز + آخر الأخبار",
-          "source_url": "https://www.almasryalyoum.com/news/details/4429918 ; https://www.masrtimes.com/785601 ; https://www.akher.news/4590/%D8%B3%D8%B9%D8%B1-%D9%83%D9%8A%D9%84%D9%88-%D8%A7%D9%84%D9%81%D8%B1%D8%A7%D8%AE-%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1-%D9%88%D8%A7%D9%86%D8%AE%D9%81%D8%A7%D8%B6-%D9%83%D8%A8%D9%8A%D8%B1-%D8%A8/",
-          "published_at": "2026-12-06T02:52:00+02:00"
+          "source": "القاهرة مباشر + جريدة المال + المصري اليوم + مصر تايمز",
+          "source_url": "https://www.cairomubasher.com/262622 ; https://almalnews.com/2151824/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D9%81%D8%B1%D8%A7%D8%AE-%D9%81%D9%8A-%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%AC%D9%86-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%AD%D8%AF/ ; https://www.almasryalyoum.com/news/details/4429918 ; https://www.masrtimes.com/785601",
+          "published_at": "2026-12-06T12:27:00+02:00",
+          "corroboration": "بنكر alone gives about 111 farm; not adopted as the range because the majority publish 100-110"
         }
       ]
     },
@@ -108,17 +113,16 @@
           "en": "White broiler chicks",
           "price": "15 - 24",
           "basis": "hatchery/company chicks, per chick",
-          "source": "الوطن + صوت + أجري نيوز",
-          "source_url": "https://www.elwatannews.com/news/details/8410356 ; https://sawt.news/news/33859 ; https://www.agrinewz.com/1469668",
-          "published_at": "2026-12-05",
-          "corroboration": "flock/ahali chicks 10-17 are a different product and are not on the board",
+          "source": "القاهرة مباشر",
+          "source_url": "https://www.cairomubasher.com/262622",
+          "published_at": "2026-12-06T12:27:00+02:00",
+          "corroboration": "جريدة المال 6 ديسمبر: الكتكوت الأبيض 12 جنيهًا without stating the basis; not merged",
           "avg": false,
           "figures_averaged": [
-            "الوطن 5 ديسمبر: 15-24",
-            "صوت 5 ديسمبر: 17-22 (24 في الدقهلية)",
-            "أجري نيوز 5 ديسمبر: 24 (شركات)"
+            "القاهرة مباشر 6 ديسمبر: شركات 15-24",
+            "القاهرة مباشر: قطعان 10-10.5 (different product, not on the board)"
           ],
-          "calc": "range; 15 to 24 is a spread of 9 pounds across hatcheries, not averaged",
+          "calc": "range as published; not averaged",
           "spread": "15-24"
         },
         {
@@ -135,25 +139,25 @@
           "basis": "free-range baladi chicks, per chick",
           "source": "أجري نيوز",
           "source_url": "https://www.agrinewz.com/1469668",
-          "published_at": "2026-12-05"
+          "published_at": "2026-12-05",
+          "corroboration": "no 6 Dec publication names this strain; القاهرة مباشر publishes an unlabelled 'بلدي 8.5-9.5' which is not merged into it"
         },
         {
           "id": "chicks-baladi-moshaar",
           "ar": "كتاكيت بلدي مشعر",
           "en": "Feathered baladi chicks",
-          "price": "9",
+          "price": "7",
           "avg": true,
           "figures_averaged": [
-            "أجري نيوز 5 ديسمبر: 6.75-7.5 (mid 7.125)",
-            "صوت 5 ديسمبر: 10",
-            "الوطن 5 ديسمبر: 8.5-9.5 (mid 9)"
+            "القاهرة مباشر 6 ديسمبر: 6.75-7.5 (mid 7.125)"
           ],
-          "calc": "8.71 -> 9",
-          "spread": "6.75-10 (wide, rough)",
+          "calc": "7.125 -> 7",
+          "spread": "6.75-7.5",
           "basis": "feathered baladi chicks, per chick",
-          "source": "أجري نيوز + صوت + الوطن",
-          "source_url": "https://www.agrinewz.com/1469668 ; https://sawt.news/news/33859 ; https://www.elwatannews.com/news/details/8410356",
-          "published_at": "2026-12-05"
+          "source": "القاهرة مباشر",
+          "source_url": "https://www.cairomubasher.com/262622",
+          "published_at": "2026-12-06T12:27:00+02:00",
+          "corroboration": "was 9 on 5 Dec when أجري نيوز 7.125, صوت 10 and الوطن 9 were averaged; today only القاهرة مباشر publishes this strain, and its figure is the same 6.75-7.5 as yesterday's أجري نيوز"
         },
         {
           "id": "chicks-sasso",
@@ -161,17 +165,16 @@
           "en": "Sasso chicks",
           "price": "18",
           "basis": "hatchery sasso chicks, per chick",
-          "source": "صوت + أجري نيوز + الوطن",
-          "source_url": "https://sawt.news/news/33859 ; https://www.agrinewz.com/1469668 ; https://www.elwatannews.com/news/details/8410356",
-          "published_at": "2026-12-05",
+          "source": "القاهرة مباشر",
+          "source_url": "https://www.cairomubasher.com/262622",
+          "published_at": "2026-12-06T12:27:00+02:00",
           "avg": true,
           "figures_averaged": [
-            "صوت 5 ديسمبر: 17-18 (mid 17.5)",
-            "أجري نيوز 5 ديسمبر: 18",
-            "الوطن 5 ديسمبر: 17-18 (mid 17.5)"
+            "القاهرة مباشر 6 ديسمبر: 17-18 (mid 17.5)"
           ],
-          "calc": "17.67 -> 18",
-          "spread": "17-18"
+          "calc": "17.5 -> 18",
+          "spread": "17-18",
+          "corroboration": "ساسو بيور 18-19 is a different product and is not on the board"
         }
       ]
     },
@@ -186,18 +189,18 @@
           "id": "feed-starter",
           "ar": "علف بادي",
           "en": "Starter feed",
-          "price": "22500 - 26000",
+          "price": "22800 - 26000",
           "basis": "per ton, starter feed, trade range quoted by mills",
           "source": "جريدة المال",
-          "source_url": "https://almalnews.com/2151661/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%A3%D8%B9%D9%84%D8%A7%D9%81-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%B3%D8%A8%D8%AA-5-12-2026/",
-          "published_at": "2026-12-05T13:12:00+02:00",
-          "corroboration": "تفاصيلة 3 ديسمبر: 22,750-25,900. جدولها يضم 21 شركة منها فيدمكس بـ19,750 لكن النطاق المعلن يستبعدها",
+          "source_url": "https://almalnews.com/2151872/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%A3%D8%B9%D9%84%D8%A7%D9%81-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D8%A7%D9%84%D8%A3%D8%B3%D9%88%D8%A7%D9%82-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%AD%D8%AF/",
+          "published_at": "2026-12-06T15:08:00+02:00",
+          "corroboration": "was 22,500-26,000 on 5 Dec; the low end moved up 300",
           "avg": false,
           "figures_averaged": [
-            "جريدة المال 5 ديسمبر: 22,500-26,000 (تجار، ونقله رئيس شعبة الثروة الداجنة)"
+            "جريدة المال 6 ديسمبر 15:08: 22,800-26,000 لدى عدد من المصانع"
           ],
           "calc": "published trade range; not averaged",
-          "spread": "22500-26000"
+          "spread": "22800-26000"
         },
         {
           "id": "feed-grower",
@@ -208,7 +211,7 @@
           "source": "تفاصيلة",
           "source_url": "https://www.tafsela.net/117789",
           "published_at": "2026-12-03T09:30:00+02:00",
-          "corroboration": "no outlet published a standalone grower range on 5-6 Dec; the 16-company table is in the second file",
+          "corroboration": "no outlet published a standalone grower range on 5-6 Dec; أجري نيوز 6 Dec says fattening feed mostly 23,000-25,000 a ton",
           "avg": false,
           "figures_averaged": [
             "تفاصيلة 3 ديسمبر: 22,650-25,600"

@@ -33,7 +33,12 @@
     x.fillText(L.title || '', rx, 108);
     x.fillStyle = '#9fe8ad';
     x.font = '600 26px Alexandria, "Noto Sans Arabic", "Segoe UI", sans-serif';
-    x.fillText((L.read || '') + ': ' + (L.stamp || ''), rx, 152);
+    var stampTxt = L.stamp || '';
+    try {
+      var sd = new Date(data.updated_at);
+      if (!isNaN(sd.getTime())) stampTxt = sd.toLocaleString(rtl ? 'ar-EG' : 'en-GB', { timeZone: 'Africa/Cairo', year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    } catch (e) {}
+    x.fillText((L.read || '') + ': ' + stampTxt, rx, 152);
 
     var rows = [];
     data.tabs.forEach(function (t) {
