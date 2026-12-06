@@ -45,7 +45,7 @@
   }
   function injectCss() {
     if ($("link[data-lp]")) return;
-    var l = el("link"); l.rel = "stylesheet"; l.href = ROOT + "assets/css/live-products.css"; l.setAttribute("data-lp", "1");
+    var l = el("link"); l.rel = "stylesheet"; l.href = ROOT + "assets/css/live-products.css?v=2"; l.setAttribute("data-lp", "1");
     document.head.appendChild(l);
   }
 
@@ -163,9 +163,14 @@
     var im = ph.querySelector(":scope > img");
     if (!im) return;
     var nm = txt(p, "name");
+    /* hero master: its own background is already the card colour (#F7F5F0),
+       so the photo slide needs no multiply. Products without one (entero)
+       keep the plain photo and its multiply blend. */
+    var hero = p.hero ? imgSrc(p.hero) : "";
+    if (hero) { setSrc(im, hero); im.removeAttribute("width"); im.removeAttribute("height"); }
     ph.classList.add("oc-gallery");
     var track = el("div", "oc-gallery__track");
-    var s0 = el("div", "oc-gallery__slide oc-gallery__slide--photo");
+    var s0 = el("div", "oc-gallery__slide oc-gallery__slide--photo" + (hero ? " is-flat" : ""));
     s0.appendChild(im); track.appendChild(s0);
     g.forEach(function (pair) {
       if (!pair || !pair[0]) return;
