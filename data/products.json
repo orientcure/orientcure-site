@@ -148,8 +148,8 @@
      "egp": 1300
     }
    ],
-   "image": "../products-2000/vc-enzymax-v3.jpg",
-   "image_thumb": "../products-2000/vc-enzymax-v3-thumb.jpg",
+   "image": "../products-2000/vc-enzymax-photo.webp",
+   "image_thumb": "../products-2000/vc-enzymax-photo.webp",
    "source_page": 1,
    "brochure_subtitle_ar": "",
    "note_ar": "",
@@ -184,8 +184,7 @@
       "Uses"
      ]
     ]
-   },
-   "hero": "../products-2000/vc-enzymax-hero.webp"
+   }
   },
   {
    "page": 2,
@@ -381,8 +380,8 @@
      "egp": 800
     }
    ],
-   "image": "../products-2000/multi-vit-v3.jpg",
-   "image_thumb": "../products-2000/multi-vit-v3-thumb.jpg",
+   "image": "../products-2000/multi-vit-photo.webp",
+   "image_thumb": "../products-2000/multi-vit-photo.webp",
    "source_page": 2,
    "brochure_subtitle_ar": "",
    "note_ar": "صورة العبوة في النشرة لعبوة 1 لتر، أما البيع في قائمة الأسعار فبالكيلو.",
@@ -417,8 +416,7 @@
       "Uses"
      ]
     ]
-   },
-   "hero": "../products-2000/multi-vit-hero.webp"
+   }
   },
   {
    "page": 3,
@@ -484,8 +482,8 @@
      "egp": 1400
     }
    ],
-   "image": "../products-2000/oc-gint-plus-v3.jpg",
-   "image_thumb": "../products-2000/oc-gint-plus-v3-thumb.jpg",
+   "image": "../products-2000/oc-gint-plus-photo.webp",
+   "image_thumb": "../products-2000/oc-gint-plus-photo.webp",
    "source_page": 3,
    "brochure_subtitle_ar": "",
    "note_ar": "",
@@ -520,8 +518,7 @@
       "Uses"
      ]
     ]
-   },
-   "hero": "../products-2000/ocrint-plus-hero.webp"
+   }
   },
   {
    "page": 4,
@@ -625,8 +622,8 @@
      "egp": 4700
     }
    ],
-   "image": "../products-2000/seramune-v3.jpg",
-   "image_thumb": "../products-2000/seramune-v3-thumb.jpg",
+   "image": "../products-2000/seramune-photo.webp",
+   "image_thumb": "../products-2000/seramune-photo.webp",
    "source_page": 4,
    "brochure_subtitle_ar": "",
    "note_ar": "",
@@ -661,8 +658,7 @@
       "Uses"
      ]
     ]
-   },
-   "hero": "../products-2000/seramune-hero.webp"
+   }
   },
   {
    "page": 5,
@@ -788,8 +784,8 @@
      "egp": 2100
     }
    ],
-   "image": "../products-2000/tuxano-v3.jpg",
-   "image_thumb": "../products-2000/tuxano-v3-thumb.jpg",
+   "image": "../products-2000/tuxano-photo.webp",
+   "image_thumb": "../products-2000/tuxano-photo.webp",
    "source_page": 5,
    "brochure_subtitle_ar": "",
    "note_ar": "",
@@ -824,8 +820,7 @@
       "Uses"
      ]
     ]
-   },
-   "hero": "../products-2000/tuxano-hero.webp"
+   }
   },
   {
    "page": 6,
@@ -925,8 +920,8 @@
      "egp": 900
     }
    ],
-   "image": "../products-2000/livoro-v3.jpg",
-   "image_thumb": "../products-2000/livoro-v3-thumb.jpg",
+   "image": "../products-2000/livoro-photo.webp",
+   "image_thumb": "../products-2000/livoro-photo.webp",
    "source_page": 6,
    "brochure_subtitle_ar": "",
    "note_ar": "",
@@ -961,8 +956,7 @@
       "Diseases It Fights"
      ]
     ]
-   },
-   "hero": "../products-2000/livoro-hero.webp"
+   }
   },
   {
    "page": 7,
@@ -1074,8 +1068,8 @@
      "egp": 3000
     }
    ],
-   "image": "../products-2000/kena-lectin-v3.jpg",
-   "image_thumb": "../products-2000/kena-lectin-v3-thumb.jpg",
+   "image": "../products-2000/kena-lectin-photo.webp",
+   "image_thumb": "../products-2000/kena-lectin-photo.webp",
    "source_page": 7,
    "brochure_subtitle_ar": "",
    "note_ar": "",
@@ -1110,8 +1104,7 @@
       "Diseases It Fights"
      ]
     ]
-   },
-   "hero": "../products-2000/kena-lectin-hero.webp"
+   }
   },
   {
    "page": 8,
@@ -1237,8 +1230,8 @@
      "egp": 900
     }
    ],
-   "image": "../products-2000/oro-nil-v3.jpg",
-   "image_thumb": "../products-2000/oro-nil-v3-thumb.jpg",
+   "image": "../products-2000/orio-nil-photo.webp",
+   "image_thumb": "../products-2000/orio-nil-photo.webp",
    "source_page": 8,
    "brochure_subtitle_ar": "",
    "note_ar": "",
@@ -1273,8 +1266,7 @@
       "Diseases It Fights"
      ]
     ]
-   },
-   "hero": "../products-2000/orio-nil-hero.webp"
+   }
   },
   {
    "page": 9,
@@ -1365,8 +1357,8 @@
      "egp": 2800
     }
    ],
-   "image": "../products-2000/oro-diare-v3.jpg",
-   "image_thumb": "../products-2000/oro-diare-v3-thumb.jpg",
+   "image": "../products-2000/oro-diare-photo.webp",
+   "image_thumb": "../products-2000/oro-diare-photo.webp",
    "source_page": 9,
    "brochure_subtitle_ar": "",
    "note_ar": "",
@@ -1401,8 +1393,7 @@
       "Uses"
      ]
     ]
-   },
-   "hero": "../products-2000/oro-diare-hero.webp"
+   }
   },
   {
    "page": 10,
@@ -1575,8 +1566,8 @@
      "egp": 3200
     }
    ],
-   "image": "../products-2000/promotan-plus-v3.jpg",
-   "image_thumb": "../products-2000/promotan-plus-v3-thumb.jpg",
+   "image": "../products-2000/promotan-plus-photo.webp",
+   "image_thumb": "../products-2000/promotan-plus-photo.webp",
    "source_page": 10,
    "brochure_subtitle_ar": "",
    "note_ar": "",
@@ -1611,8 +1602,7 @@
       "Uses"
      ]
     ]
-   },
-   "hero": "../products-2000/promotan-plus-hero.webp"
+   }
   },
   {
    "page": 11,

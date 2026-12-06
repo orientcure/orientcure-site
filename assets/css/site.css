@@ -1427,8 +1427,10 @@ html[lang="en"] .oc-foot h2 { letter-spacing: 0.1em; text-transform: uppercase; 
   inline-size: calc(100% - 28px);
   block-size: calc(100% - 28px);
   object-fit: contain;
-  mix-blend-mode: multiply;
+  mix-blend-mode: normal;
 }
+/* entero-guard-plus: its old photo is not background-matched, so it keeps multiply */
+.oc-prod__photo img[src*="entero-guard-plus"] { mix-blend-mode: multiply; }
 .oc-prod__tag {
   position: absolute;
   inset-block-start: 12px;

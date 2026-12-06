@@ -19,4 +19,6 @@
 .oc-gallery__nav--next{inset-inline-end:8px}
 
 /* photo slide: hero master is painted #F7F5F0 to match the card, so no multiply */
-.oc-gallery__slide--photo.is-flat img{mix-blend-mode:normal}
+.oc-gallery__slide--photo img{mix-blend-mode:normal}
+/* entero-guard-plus keeps multiply on its photo slide: its photo is not background-matched */
+.oc-gallery__slide--photo img[src*="entero-guard-plus"]{mix-blend-mode:multiply}
