@@ -1,0 +1,19 @@
+/* Market board share bar and price card. Loaded on the two market pages only. */
+.mkt-share{padding-block:34px}
+.mkt-share__in{display:grid;gap:14px;background:var(--oc-paper-2,#fbfaf7);border:1px solid #e6e1d5;border-radius:16px;padding:22px}
+.mkt-share__in h2{margin:0;font-size:22px}
+.mkt-share__in p{margin:0;color:#4a4f4b;font-size:15.5px;line-height:1.75}
+.mkt-bar{display:flex;flex-wrap:wrap;gap:10px;margin-block-start:4px}
+.mkt-btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:11px 16px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none;color:#fff;background:#3a3f3b}
+.mkt-btn--wa{background:#1fa855}.mkt-btn--wa:hover{background:#178c46}
+.mkt-btn--fb{background:#1877f2}.mkt-btn--fb:hover{background:#0f63cf}
+.mkt-btn--cp{background:#fff;color:#0c0c10;border:1.5px solid #cfc9bb}
+.mkt-btn--cp:hover{border-color:var(--oc-green,#007018);color:var(--oc-green,#007018)}
+.mkt-btn--card{background:var(--oc-red,#cc0006)}.mkt-btn--card:hover{background:#a30005}
+.mkt-note{font-size:13.5px;color:#6b716c}
+.mkt-modal{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(8,10,9,.72);padding:18px}
+.mkt-modal[hidden]{display:none}
+.mkt-modal__box{background:#fff;border-radius:16px;padding:14px;max-width:min(94vw,760px);display:grid;gap:12px}
+.mkt-modal__box img{width:100%;height:auto;border-radius:10px;display:block}
+.mkt-modal__row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+@media (max-width:520px){.mkt-modal__row{justify-content:stretch}.mkt-modal__row .mkt-btn{flex:1;justify-content:center}}
