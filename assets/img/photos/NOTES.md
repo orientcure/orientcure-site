@@ -52,13 +52,19 @@ listed here.
 
 ## Moving banners, December 2026
 
-Every banner on the site rotates between two photographs. Each pair is used in
+Every banner on the site rotates between two pictures. Each pair is used in
 the home page section of the same name and on that section's own page. All files
 are in this folder: banners are cropped 16:9 at 1200 and 720 pixels wide, the
-hero pair is 3:2 at 1040 and 800. Every photo came from a Wikimedia Commons file
-page (or, for the three original site photos, from the source named below).
+hero pair is 3:2 at 1040 and 800. Every photograph came from a Wikimedia Commons
+file page (or, for the three original site photos, from the source named below).
 Nothing came from a search result, a stock preview or another company's site.
 No photo shows a uniform, a military scene or an identifiable foreign street.
+
+One banner picture is not a photograph: `own-products-1200/720` is a graphic
+built from the company's own product photographs (the same files the product
+pages use, under assets/img/products-2000). It needs no licence and shows no
+other company's product or packaging. It replaced a photograph of a veterinary
+medicine cabinet on which other manufacturers' boxes and bottles were readable.
 
 | Files | Shows | Source | Author | Licence |
 | --- | --- | --- | --- | --- |
@@ -70,7 +76,7 @@ No photo shows a uniform, a military scene or an identifiable foreign street.
 | `house-1200/720` | empty broiler house, feeders down the middle | https://commons.wikimedia.org/wiki/File:Baby_chickens_in_a_grower_broiler_house._(24481449624).jpg | USDA NRCS Texas | Public domain |
 | `house3-1200/720` | chicks along a feeder line | https://commons.wikimedia.org/wiki/File:Baby_chickens_in_a_grower_broiler_house._(25112103855).jpg | USDA NRCS Texas | Public domain |
 | `care-1200/720` | a chick held in cupped hands | https://commons.wikimedia.org/wiki/File:Baby_chickens_in_a_grower_broiler_house._(24485263333).jpg | USDA NRCS Texas | Public domain |
-| `medicine-1200/720` | veterinary medicine cabinet, labelled shelves | https://commons.wikimedia.org/wiki/File:Medicine_storage_cabinet_at_a_veterinary_clinic_in_Newark,_New_Jersey.jpg | Veterinarian Pet Alliance | CC BY 4.0 |
+| `own-products-1200/720` | the company's own products: five bottles laid out on a deep green panel | built here from the owner's product photographs, no external source | Orient Cure | company's own material |
 | `eggs-tray-1200/720` | brown eggs in a pulp tray | https://commons.wikimedia.org/wiki/File:Chicken_eggs_in_tray.jpg | Maksym Kozlenko | CC BY-SA 4.0 |
 | `eggs-close-1200/720` | close-up of brown eggs in trays | https://commons.wikimedia.org/wiki/File:A_Tray_Of_Eggs.jpg | safaritravelplus | CC0 |
 | `about-chicks-760/520` | chicks in a brooder (already on the site) | https://www.flickr.com/photos/41284017@N08/54674339666/ | USDA | Public domain |
@@ -79,12 +85,17 @@ No photo shows a uniform, a military scene or an identifiable foreign street.
 Where each pair is used:
 - home hero: hero-hens + hero-chicks
 - about: layers + house2
-- products: medicine + house
+- products: own-products (graphic) + house
 - market: eggs-tray + eggs-close
 - services: care + house3
 - coverage: about-chicks + market-eggs
-- page headers: the same pair as the section, except contact (chicks + eggs-close),
-  jobs (house3 + house) and news (eggs-tray + layers)
+- page headers: the same pair as the section, except products (house2 + care: the
+  graphic is built for a wide band and the page header crops it too hard),
+  contact (chicks + eggs-close), jobs (house3 + house) and news (eggs-tray + layers)
+
+Every other banner picture was checked on 6 December 2026 for other companies'
+brands and foreign packaging: none of them shows a readable brand, a label, a shop
+sign or a uniform. They show poultry houses, chicks, layer hens, eggs and hands.
 
 Licences: CC0 and public domain need no condition. CC BY 2.0/4.0 and CC BY-SA 4.0
 allow commercial use with credit; the credit is this file. The two CC BY-SA
