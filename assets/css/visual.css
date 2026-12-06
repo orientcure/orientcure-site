@@ -511,3 +511,11 @@ html[dir="rtl"] .oc-bnr--bg::after { transform: scaleX(-1); }
   to { transform: translate3d(6%, 2%, 0) scale(1.08); }
 }
 @media (prefers-reduced-motion: reduce) { .oc-pagehead::before { animation: none; } }
+
+/* Header fit: the nav gained an "Articles" item, so tighten spacing between 1150 and 1439px
+   so the quote and cart buttons are not pushed off the edge. */
+@media (min-width: 1150px) and (max-width: 1439px) {
+  .oc-head__in { gap: 14px; }
+  .oc-nav { gap: 0; }
+  .oc-nav a { padding-inline: 6px; font-size: 13.5px; }
+}
