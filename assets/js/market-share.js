@@ -63,7 +63,7 @@
     x.textAlign = rtl ? 'right' : 'left';
     x.fillStyle = '#ff8f86';
     x.font = '600 24px Alexandria, "Noto Sans Arabic", "Segoe UI", sans-serif';
-    x.fillText(L.url || '', rx, H - 44);
+    x.fillText('\u2066' + (L.url || '') + '\u2069', rx, H - 44);
     x.textAlign = rtl ? 'left' : 'right';
     x.fillStyle = '#d7ecd0';
     x.font = '600 24px Alexandria, "Noto Sans Arabic", "Segoe UI", sans-serif';
