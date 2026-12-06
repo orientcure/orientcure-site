@@ -1,60 +1,90 @@
-/* Orient Cure - visual layer: icons, photography, colour blocks.
-   Presentation only. Loaded after site.css on every page.
+/* Orient Cure - visual layer: logo palette, icons, photography, moving banners,
+   price blocks. Presentation only. Loaded after site.css on every page.
 
-   PALETTE: every colour this layer adds comes from the variables in the next
-   block. To try the hiring-poster colours, copy the "poster" block below over
-   the default one. Nothing else needs to change. */
+   PALETTE. Every colour this layer adds comes from the block below, and the
+   block is sampled from the company logo: green #007018, bright green #00a820,
+   red #cc0006, black #0c0c10, on cream paper. To restyle the whole site, edit
+   only this block. The alternative block underneath shows the shape of a swap. */
 
 :root,
 .oc-site {
-  /* surfaces behind photos, hero and page headers (deep green) */
-  --oc-deep-1: #0d4239;
-  --oc-deep-2: #072b25;
-  --oc-deep-3: #04201c;
-  /* icon medallions: ink = the glyph, bg = the disc */
-  --oc-ico-ink: #e8d6bb;
-  --oc-ico-bg: linear-gradient(150deg, #10483f 0%, #072b25 100%);
-  /* accent: bronze */
-  --oc-accent: #c08b4a;
-  --oc-accent-strong: #a9762f;
-  --oc-accent-soft: #e8d6bb;
+  /* --- logo colours --- */
+  --oc-green: #007018;
+  --oc-green-deep: #00540f;
+  --oc-green-bright: #00a820;
+  --oc-red: #cc0006;
+  --oc-red-strong: #a30005;
+  --oc-red-soft: #fbeceb;
+  --oc-black: #0c0c10;
+
+  /* --- surfaces --- */
+  --oc-deep-1: #07501c;      /* deep green band, top */
+  --oc-deep-2: #04380f;
+  --oc-deep-3: #021f09;      /* deep green band, bottom */
+  --oc-ink-band-1: #16171d;  /* black band, top */
+  --oc-ink-band-2: #0c0c10;
+  --oc-mint: #edf4ec;        /* pale green section */
+  --oc-paper-2: #fbfaf7;
+  --oc-on-dark: #f3f7f2;
+  --oc-on-dark-accent: #9fe8ad;
+
+  /* --- icon medallions: glyph colour and disc --- */
+  --oc-ico-ink: #ffffff;
+  --oc-ico-bg: linear-gradient(150deg, var(--oc-green) 0%, var(--oc-green-deep) 100%);
+
+  /* --- accent used for prices, eyebrows, medallions --- */
+  --oc-accent: var(--oc-red);
+  --oc-accent-strong: var(--oc-red-strong);
+  --oc-accent-soft: var(--oc-red-soft);
   --oc-accent-on: #ffffff;
+
   /* overlay used on photo edges */
-  --oc-photo-veil: 7, 43, 37;
+  --oc-photo-veil: 4, 56, 15;
 }
 
-/* Poster palette (navy and yellow). Uncomment to use.
+/* Alternative palette, kept as the shape of a swap: the hiring poster's navy
+   and yellow. Uncomment and the whole visual layer follows it.
 :root,
 .oc-site {
-  --oc-deep-1: #17306b;
-  --oc-deep-2: #0f2250;
-  --oc-deep-3: #0a1738;
-  --oc-ico-ink: #ffd23f;
-  --oc-ico-bg: linear-gradient(150deg, #1d3c86 0%, #0f2250 100%);
-  --oc-accent: #ffc928;
-  --oc-accent-strong: #e8a900;
-  --oc-accent-soft: #ffe7a3;
-  --oc-accent-on: #0f2250;
+  --oc-green: #17306b; --oc-green-deep: #0f2250; --oc-green-bright: #ffc928;
+  --oc-red: #ffc928; --oc-red-strong: #e8a900; --oc-red-soft: #fff6dd;
+  --oc-black: #0a1738;
+  --oc-deep-1: #17306b; --oc-deep-2: #0f2250; --oc-deep-3: #0a1738;
+  --oc-ink-band-1: #0f2250; --oc-ink-band-2: #0a1738;
+  --oc-mint: #f3f5fb; --oc-paper-2: #fbfaf7;
+  --oc-on-dark: #f4f6fb; --oc-on-dark-accent: #ffd23f;
+  --oc-ico-ink: #ffd23f; --oc-ico-bg: linear-gradient(150deg, #1d3c86 0%, #0f2250 100%);
+  --oc-accent: #ffc928; --oc-accent-strong: #e8a900; --oc-accent-soft: #fff6dd; --oc-accent-on: #0f2250;
   --oc-photo-veil: 15, 34, 80;
 }
 */
 
-/* ---------- re-point the existing dark surfaces at the palette ---------- */
+/* ---------- dark surfaces follow the palette ---------- */
 
 .oc-hero__panel {
   background:
-    radial-gradient(120% 90% at 85% 8%, rgba(30, 127, 113, 0.5) 0%, rgba(30, 127, 113, 0) 55%),
-    radial-gradient(90% 80% at 8% 100%, color-mix(in srgb, var(--oc-accent-strong) 28%, transparent) 0%, transparent 60%),
+    radial-gradient(115% 85% at 88% 6%, rgba(0, 168, 32, 0.42) 0%, rgba(0, 168, 32, 0) 58%),
+    radial-gradient(85% 75% at 6% 102%, rgba(204, 0, 6, 0.34) 0%, rgba(204, 0, 6, 0) 62%),
     linear-gradient(158deg, var(--oc-deep-1) 0%, var(--oc-deep-2) 58%, var(--oc-deep-3) 100%);
 }
 .oc-pagehead { background: linear-gradient(150deg, var(--oc-deep-1) 0%, var(--oc-deep-2) 70%, var(--oc-deep-3) 100%); }
 .oc-figure { background: linear-gradient(160deg, var(--oc-deep-1) 0%, var(--oc-deep-2) 70%, var(--oc-deep-3) 100%); }
 
+/* the closing call to action carries the logo red */
+.oc-cta {
+  background:
+    radial-gradient(120% 90% at 90% 0%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(150deg, #dd1016 0%, var(--oc-red) 52%, var(--oc-red-strong) 100%);
+  color: #fff;
+}
+.oc-cta .oc-btn--light { background: #fff; color: var(--oc-red-strong); border-color: #fff; }
+.oc-cta .oc-btn--onDark { border-color: rgba(255, 255, 255, 0.6); color: #fff; }
+.oc-cta .oc-btn--onDark:hover { background: rgba(255, 255, 255, 0.12); }
+
 /* ---------- icons ---------- */
 
 .oc-i { inline-size: 1.15em; block-size: 1.15em; flex: none; display: inline-block; vertical-align: -0.2em; }
 
-/* medallion: bold disc with a cream glyph */
 .oc-ico {
   inline-size: 54px;
   block-size: 54px;
@@ -64,45 +94,45 @@
   flex: none;
   color: var(--oc-ico-ink);
   background: var(--oc-ico-bg);
-  box-shadow: 0 0 0 4px rgba(192, 139, 74, 0.2), 0 10px 22px -12px rgba(var(--oc-photo-veil), 0.7);
+  box-shadow: 0 0 0 4px rgba(204, 0, 6, 0.16), 0 10px 22px -12px rgba(var(--oc-photo-veil), 0.7);
 }
 .oc-ico svg { inline-size: 28px; block-size: 28px; stroke-width: 1.7; }
 .oc-ico--accent { background: var(--oc-accent); color: var(--oc-accent-on); box-shadow: 0 10px 22px -12px rgba(var(--oc-photo-veil), 0.6); }
-.oc-ico--sm { inline-size: 40px; block-size: 40px; box-shadow: 0 0 0 3px rgba(192, 139, 74, 0.2); }
+.oc-ico--sm { inline-size: 40px; block-size: 40px; box-shadow: 0 0 0 3px rgba(204, 0, 6, 0.16); }
 .oc-ico--sm svg { inline-size: 21px; block-size: 21px; }
 
-/* the existing square icon tiles become the same bold discs */
 .oc-icon {
   inline-size: 52px;
   block-size: 52px;
   border-radius: 50%;
   background: var(--oc-ico-bg);
   color: var(--oc-ico-ink);
-  box-shadow: 0 0 0 4px rgba(192, 139, 74, 0.18);
+  box-shadow: 0 0 0 4px rgba(204, 0, 6, 0.14);
 }
 .oc-icon svg { inline-size: 26px; block-size: 26px; stroke-width: 1.7; }
 
-/* section heads: medallion above the eyebrow */
 .oc-sec__head > .oc-ico { margin-block-end: 2px; }
-
-/* inner page headers: medallion above the title */
 .oc-pagehead__in > .oc-ico { margin-block-end: 4px; }
-.oc-pagehead .oc-ico { background: var(--oc-accent); color: var(--oc-accent-on); box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.1); }
+.oc-pagehead .oc-ico { background: var(--oc-accent); color: var(--oc-accent-on); box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.12); }
+
+/* eyebrow: logo red, with a short rule before it */
+.oc-eyebrow { color: var(--oc-red); }
+.oc-eyebrow::before { content: ""; inline-size: 18px; block-size: 2px; background: currentColor; border-radius: 2px; }
 
 /* hero chips */
 .oc-hero__chip { display: inline-flex; align-items: center; gap: 8px; padding-inline-start: 10px; font-size: 13px; }
-.oc-hero__chip .oc-i { color: var(--oc-accent); inline-size: 17px; block-size: 17px; vertical-align: 0; }
+.oc-hero__chip .oc-i { color: var(--oc-on-dark-accent); inline-size: 17px; block-size: 17px; vertical-align: 0; }
 
 /* facts rows in the dark company card */
 .oc-facts dt { display: flex; align-items: center; gap: 8px; }
-.oc-facts dt .oc-i { inline-size: 16px; block-size: 16px; vertical-align: 0; color: var(--oc-accent); }
+.oc-facts dt .oc-i { inline-size: 16px; block-size: 16px; vertical-align: 0; color: var(--oc-on-dark-accent); }
 
 /* market tabs */
 .oc-tab { display: inline-flex; align-items: center; gap: 8px; }
 .oc-tab .oc-i { inline-size: 18px; block-size: 18px; vertical-align: 0; }
-.oc-tab[aria-selected="true"] .oc-i { color: var(--oc-accent-soft); }
+.oc-tab[aria-selected="true"] .oc-i { color: #fff; }
 
-/* order button: cart glyph without touching the button's text (the cart script rewrites it) */
+/* order button: cart glyph, without touching the button's text */
 [data-add]::before {
   content: "";
   inline-size: 18px;
@@ -118,18 +148,124 @@
 /* footer contact lines */
 .oc-foot__contact a,
 .oc-foot__addr { display: inline-flex; align-items: center; gap: 9px; }
-.oc-foot__contact .oc-i { color: var(--oc-accent); inline-size: 16px; block-size: 16px; vertical-align: 0; }
+.oc-foot__contact .oc-i { color: var(--oc-on-dark-accent); inline-size: 16px; block-size: 16px; vertical-align: 0; }
 .oc-foot__addr { align-items: flex-start; }
 .oc-foot__addr .oc-i { margin-block-start: 4px; }
 .oc-addr > span:first-child { display: inline-flex; align-items: center; gap: 8px; }
-.oc-addr .oc-i { color: var(--oc-accent); }
+.oc-addr .oc-i { color: var(--oc-green); }
 
 /* ---------- photography ---------- */
 
 .oc-photo { display: block; inline-size: 100%; block-size: 100%; }
 .oc-photo img { inline-size: 100%; block-size: 100%; object-fit: cover; }
 
-/* home hero */
+/* ---------- moving banners: two photographs per banner ----------
+   Markup: one .oc-bnr wrapper holding two .oc-bnr__layer pictures. The layers
+   cross-fade on a loop and each photograph drifts slowly. Variants --v1..--v5
+   change the pace and the direction of the drift, so no two sections move the
+   same way. Add the variant class next to .oc-bnr. */
+
+.oc-bnr {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  margin: 0 0 clamp(22px, 2.6vw, 34px);
+  border-radius: 18px;
+  aspect-ratio: 2.9 / 1;
+  background: var(--oc-deep-2);
+  box-shadow: 0 0 0 1px rgba(var(--oc-photo-veil), 0.14), 0 20px 44px -30px rgba(var(--oc-photo-veil), 0.8);
+  --oc-cycle: 22s;
+}
+@media (max-width: 640px) { .oc-bnr { aspect-ratio: 2.05 / 1; border-radius: 14px; } }
+
+.oc-bnr__layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  opacity: 0;
+  animation: ocBnrFade var(--oc-cycle) linear infinite;
+}
+.oc-bnr__layer:first-of-type { animation-delay: 0s; }
+.oc-bnr__layer + .oc-bnr__layer { animation-delay: calc(var(--oc-cycle) / -2); }
+.oc-bnr__layer .oc-photo { position: absolute; inset: 0; }
+.oc-bnr__layer img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  animation: ocKb1 var(--oc-cycle) ease-in-out infinite alternate;
+}
+.oc-bnr::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  block-size: 3px;
+  background: linear-gradient(90deg, var(--oc-red), var(--oc-red-strong) 45%, var(--oc-green-bright));
+  z-index: 2;
+}
+
+@keyframes ocBnrFade {
+  0%, 42% { opacity: 1; }
+  52%, 92% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes ocKb1 { from { transform: scale(1.03) translate3d(0, 0, 0); } to { transform: scale(1.14) translate3d(-2.2%, -1%, 0); } }
+@keyframes ocKb2 { from { transform: scale(1.15) translate3d(2%, 0.6%, 0); } to { transform: scale(1.03) translate3d(0, 0, 0); } }
+@keyframes ocKb3 { from { transform: scale(1.12) translate3d(0, 2%, 0); } to { transform: scale(1.05) translate3d(0, -2%, 0); } }
+@keyframes ocKb4 { from { transform: scale(1.04) translate3d(-1.6%, 1.4%, 0); } to { transform: scale(1.13) translate3d(1.6%, -1.2%, 0); } }
+@keyframes ocKb5 { from { transform: scale(1.06) translate3d(1.8%, 0, 0); } to { transform: scale(1.1) translate3d(-1.8%, 0, 0); } }
+
+.oc-bnr--v1 { --oc-cycle: 20s; }
+.oc-bnr--v1 .oc-bnr__layer img { animation-name: ocKb1; }
+.oc-bnr--v2 { --oc-cycle: 26s; }
+.oc-bnr--v2 .oc-bnr__layer img { animation-name: ocKb2; }
+.oc-bnr--v3 { --oc-cycle: 22s; }
+.oc-bnr--v3 .oc-bnr__layer img { animation-name: ocKb3; }
+.oc-bnr--v4 { --oc-cycle: 30s; }
+.oc-bnr--v4 .oc-bnr__layer img { animation-name: ocKb4; }
+.oc-bnr--v5 { --oc-cycle: 18s; }
+.oc-bnr--v5 .oc-bnr__layer img { animation-name: ocKb5; }
+
+/* banner used as a page header background */
+.oc-bnr--bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  margin: 0;
+  border-radius: 0;
+  aspect-ratio: auto;
+  box-shadow: none;
+}
+.oc-bnr--bg::after {
+  block-size: auto;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(var(--oc-photo-veil), 0.9) 0%, rgba(var(--oc-photo-veil), 0.76) 52%, rgba(var(--oc-photo-veil), 0.42) 100%);
+  z-index: 1;
+}
+html[dir="rtl"] .oc-bnr--bg::after { transform: scaleX(-1); }
+
+/* home hero: the same banner inside the photo frame */
+.oc-heroph .oc-bnr--hero {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border-radius: 0;
+  aspect-ratio: auto;
+  box-shadow: none;
+}
+.oc-heroph .oc-bnr--hero::after { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .oc-bnr__layer { animation: none; }
+  .oc-bnr__layer:first-of-type { opacity: 1; }
+  .oc-bnr__layer + .oc-bnr__layer { display: none; }
+  .oc-bnr__layer img { animation: none; }
+}
+
+/* ---------- home hero photo frame ---------- */
+
 .oc-hero__art { display: block; }
 .oc-hero__grid > .oc-hero__art { order: -1; }
 @media (min-width: 980px) { .oc-hero__grid > .oc-hero__art { order: 0; } }
@@ -139,7 +275,7 @@
   border-radius: 18px;
   overflow: hidden;
   aspect-ratio: 16 / 8;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 24px 50px -26px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18), 0 24px 50px -26px rgba(0, 0, 0, 0.7);
   background: var(--oc-deep-2);
 }
 @media (min-width: 980px) { .oc-heroph { aspect-ratio: 4 / 4.4; border-radius: 22px; } }
@@ -147,12 +283,13 @@
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
   background: linear-gradient(180deg, rgba(var(--oc-photo-veil), 0) 45%, rgba(var(--oc-photo-veil), 0.82) 100%);
+  pointer-events: none;
 }
-.oc-heroph .oc-photo { position: absolute; inset: 0; }
 .oc-heroph__badge {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   inset-block-end: 14px;
   inset-inline-start: 14px;
   inset-inline-end: 14px;
@@ -174,7 +311,7 @@
   background: var(--oc-accent);
   color: var(--oc-accent-on);
   line-height: 1.15;
-  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.16);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.18);
 }
 .oc-heroph__year strong { font-size: 17px; font-weight: 700; display: block; }
 .oc-heroph__year span { font-size: 9.5px; font-weight: 500; display: block; }
@@ -199,25 +336,17 @@
 .oc-figure--photo > .oc-facts { margin: 0 var(--oc-figpad) var(--oc-figpad); }
 .oc-figure--photo > *:not(.oc-figure__photo):not(.oc-figure__label):not(.oc-facts) { margin-inline: var(--oc-figpad); }
 
-/* market page header: eggs photo behind the title */
+/* older market header rule, kept harmless */
 .oc-pagehead--photo { isolation: isolate; }
 .oc-pagehead__bg { position: absolute; inset: 0; z-index: -1; }
-.oc-pagehead__bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(var(--oc-photo-veil), 0.94) 0%, rgba(var(--oc-photo-veil), 0.82) 55%, rgba(var(--oc-photo-veil), 0.5) 100%);
-}
-html[dir="rtl"] .oc-pagehead__bg::after { transform: scaleX(-1); }
 .oc-pagehead__bg img { object-position: 70% 45%; }
 .oc-pagehead--photo::after { z-index: -1; }
 
-/* ---------- colour blocks ---------- */
+/* ---------- colour blocks: the variety down the page ---------- */
 
-/* a deep green band so colour carries down the page */
 .oc-sec--deep {
   background: linear-gradient(165deg, var(--oc-deep-1) 0%, var(--oc-deep-2) 70%, var(--oc-deep-3) 100%);
-  color: #f2f7f5;
+  color: var(--oc-on-dark);
   position: relative;
 }
 .oc-sec--deep::before {
@@ -226,16 +355,129 @@ html[dir="rtl"] .oc-pagehead__bg::after { transform: scaleX(-1); }
   inset-inline: 0;
   inset-block-start: 0;
   block-size: 4px;
-  background: linear-gradient(90deg, var(--oc-accent-strong), var(--oc-accent), var(--oc-accent-soft));
+  background: linear-gradient(90deg, var(--oc-red), var(--oc-red-strong) 40%, var(--oc-green-bright));
 }
 .oc-sec--deep .oc-h2 { color: #fff; }
 .oc-sec--deep .oc-card { color: var(--oc-ink); }
-.oc-sec--deep .oc-lead { color: rgba(240, 246, 244, 0.8); }
-.oc-sec--deep .oc-eyebrow { color: var(--oc-accent); }
-.oc-sec--deep .oc-sec__head > .oc-ico { background: var(--oc-accent); color: var(--oc-accent-on); }
+.oc-sec--deep .oc-lead { color: rgba(243, 247, 242, 0.82); }
+.oc-sec--deep .oc-eyebrow { color: var(--oc-on-dark-accent); }
+.oc-sec--deep .oc-sec__head > .oc-ico { background: var(--oc-red); color: #fff; }
 .oc-sec--deep .oc-link-arrow { color: #fff; }
-.oc-sec--deep .oc-card .oc-icon { background: var(--oc-accent); color: var(--oc-accent-on); box-shadow: 0 0 0 4px rgba(192, 139, 74, 0.2); }
+.oc-sec--deep .oc-card .oc-icon { background: var(--oc-red); color: #fff; box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.12); }
 .oc-sec--deep > .oc-wrap > p > .oc-link-arrow { color: #fff; }
+
+/* pale green band */
+.oc-sec--mint {
+  background:
+    radial-gradient(90% 70% at 100% 0%, rgba(0, 168, 32, 0.1) 0%, rgba(0, 168, 32, 0) 60%),
+    var(--oc-mint);
+}
+
+/* black band */
+.oc-sec--ink {
+  background:
+    radial-gradient(85% 70% at 8% 0%, rgba(204, 0, 6, 0.24) 0%, rgba(204, 0, 6, 0) 58%),
+    linear-gradient(170deg, var(--oc-ink-band-1) 0%, var(--oc-ink-band-2) 100%);
+  color: var(--oc-on-dark);
+  position: relative;
+}
+.oc-sec--ink::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  block-size: 4px;
+  background: linear-gradient(90deg, var(--oc-green-bright), var(--oc-red));
+}
+.oc-sec--ink .oc-h2 { color: #fff; }
+.oc-sec--ink .oc-lead { color: rgba(243, 247, 242, 0.8); }
+.oc-sec--ink .oc-eyebrow { color: #ff8a83; }
+.oc-sec--ink .oc-sec__head > .oc-ico { background: var(--oc-red); color: #fff; }
+.oc-sec--ink .oc-link-arrow { color: #fff; }
+.oc-sec--ink .oc-note {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: rgba(243, 247, 242, 0.78);
+}
+.oc-sec--ink .oc-tabs { background: rgba(255, 255, 255, 0.09); }
+.oc-sec--ink .oc-tab { color: rgba(255, 255, 255, 0.82); }
+.oc-sec--ink .oc-tab:hover { color: #fff; }
+.oc-sec--ink .oc-tab[aria-selected="true"] { background: var(--oc-red); color: #fff; }
+.oc-sec--ink .oc-board { box-shadow: 0 24px 60px -34px rgba(0, 0, 0, 0.9); }
+.oc-sec--ink .oc-board__bar { background: #fff; }
+.oc-sec--ink > .oc-wrap > p > .oc-link-arrow { color: #fff; }
+
+/* ---------- prices: the thing the eye lands on ---------- */
+
+.oc-prod__buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 10px;
+  margin-block-start: auto;
+  padding: 10px 12px;
+  border: 1px solid rgba(204, 0, 6, 0.16);
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--oc-red-soft) 0%, #ffffff 100%);
+}
+.oc-prod__price {
+  display: block;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--oc-red);
+  font-variant-numeric: tabular-nums;
+}
+.oc-prod__from {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--oc-red-strong);
+  opacity: 0.85;
+}
+.oc-prod__cur { font-size: 13px; font-weight: 600; color: var(--oc-red-strong); }
+.oc-prod__packs {
+  font-size: 11.5px;
+  color: var(--oc-ink-2);
+  background: #fff;
+  border: 1px solid var(--oc-line);
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+
+/* product detail page prices */
+.oc-pd__price-single { font-size: 30px; font-weight: 700; color: var(--oc-red); }
+.oc-pd__price-single span { font-size: 13px; font-weight: 600; color: var(--oc-red-strong); }
+.oc-prices th { background: var(--oc-red-soft); color: var(--oc-red-strong); }
+.oc-prices td:last-child { font-size: 17px; font-weight: 700; color: var(--oc-ink); }
+.oc-prices td:last-child span { font-weight: 600; }
+
+/* market board prices */
+.oc-board__price { font-size: 16px; font-weight: 700; color: var(--oc-ink); font-variant-numeric: tabular-nums; }
+.oc-board__dot { background: var(--oc-green-bright); }
+
+/* ---------- compact product cards: thumbnail beside the name ---------- */
+
+.oc-card--prod { gap: 10px; }
+.oc-card--prod > .oc-ico--sm { align-self: flex-start; }
+.oc-prodrow { display: flex; align-items: center; gap: 12px; }
+.oc-prodrow__img {
+  inline-size: 68px;
+  block-size: 68px;
+  flex: none;
+  object-fit: contain;
+  padding: 3px;
+  border-radius: 12px;
+  border: 1px solid var(--oc-line);
+  background: #f7f5f0;
+}
+.oc-prodrow__body { min-inline-size: 0; }
+.oc-prodrow__body .oc-h3 { font-size: 1.02rem; }
+.oc-card--prod .oc-card__text { font-size: 12.5px; color: var(--oc-muted); }
 
 /* product card: category medallion on the photo corner */
 .oc-prod__photo { position: relative; }
@@ -250,3 +492,22 @@ html[dir="rtl"] .oc-pagehead__bg::after { transform: scaleX(-1); }
 .oc-card > .oc-ico--sm { margin-block-end: 2px; }
 
 @media (prefers-reduced-motion: reduce) { .oc-heroph, .oc-ico { transition: none; } }
+
+/* ---------- page headers without a photo still breathe ---------- */
+
+.oc-pagehead { position: relative; isolation: isolate; }
+.oc-pagehead::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10%;
+  z-index: -2;
+  background: radial-gradient(45% 60% at 22% 30%, rgba(0, 168, 32, 0.34) 0%, rgba(0, 168, 32, 0) 62%),
+              radial-gradient(38% 55% at 82% 78%, rgba(204, 0, 6, 0.26) 0%, rgba(204, 0, 6, 0) 62%);
+  animation: ocSheen 26s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes ocSheen {
+  from { transform: translate3d(-5%, 0, 0) scale(1); }
+  to { transform: translate3d(6%, 2%, 0) scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) { .oc-pagehead::before { animation: none; } }
