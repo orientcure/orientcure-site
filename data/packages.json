@@ -161,7 +161,8 @@
      "role_ar": "كلى وحمض يوريك",
      "role_en": "Kidneys and uric acid"
     }
-   ]
+   ],
+   "cover": "assets/img/packages/cover-complete-economy.jpg"
   },
   {
    "slug": "complete-imported",
@@ -236,7 +237,8 @@
      "role_ar": "كلى وحمض يوريك",
      "role_en": "Kidneys and uric acid"
     }
-   ]
+   ],
+   "cover": "assets/img/packages/cover-complete-imported.jpg"
   },
   {
    "slug": "promotan-large",
@@ -284,7 +286,8 @@
      "role_ar": "كلى وحمض يوريك",
      "role_en": "Kidneys and uric acid"
     }
-   ]
+   ],
+   "cover": "assets/img/packages/cover-promotan-large.jpg"
   },
   {
    "slug": "immunity-1",
@@ -314,7 +317,8 @@
      "role_ar": "مناعة وإسهالات بعد التحصين الثاني",
      "role_en": "Immunity and diarrhoea after the second vaccination"
     }
-   ]
+   ],
+   "cover": "assets/img/packages/cover-immunity-1.jpg"
   },
   {
    "slug": "immunity-2",
@@ -344,7 +348,8 @@
      "role_ar": "مناعة تنفسية وخلطية",
      "role_en": "Respiratory and humoral immunity"
     }
-   ]
+   ],
+   "cover": "assets/img/packages/cover-immunity-2.jpg"
   },
   {
    "slug": "toxins",
@@ -391,7 +396,8 @@
      "role_ar": "كبد بعد حمل السموم",
      "role_en": "Liver after the toxin load"
     }
-   ]
+   ],
+   "cover": "assets/img/packages/cover-toxins.jpg"
   },
   {
    "slug": "gut",
@@ -456,7 +462,8 @@
      "role_ar": "كلى وحمض يوريك",
      "role_en": "Kidneys and uric acid"
     }
-   ]
+   ],
+   "cover": "assets/img/packages/cover-gut.jpg"
   }
  ]
 }

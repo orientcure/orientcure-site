@@ -138,3 +138,4 @@
   background: var(--oc-mint, #eaf3ee);
   margin-block-end: 4px;
 }
+.oc-pkg--detail .oc-pkg__cover { max-width: 560px; }
