@@ -70,9 +70,11 @@ function readArticles() {
       date: ar.date || (en && en.date) || "",
       title_ar: ar.title,
       desc_ar: ar.description,
+      hook_ar: ar.hook,
       url_ar: ar.url,
       title_en: en ? en.title : "",
       desc_en: en ? en.description : "",
+      hook_en: en ? en.hook : "",
       url_en: en ? en.url : "",
     });
   }

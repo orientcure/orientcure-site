@@ -447,6 +447,8 @@ export function parseArticlePage(html, slug, lang) {
       metaContent(s, "property", "og:title") || decodeEntities(titleTag).replace(/\s+/g, " ").trim(),
     description:
       metaContent(s, "property", "og:description") || metaContent(s, "name", "description"),
+    /* The line written for the notification itself, when the page carries one. */
+    hook: metaContent(s, "name", "oc-push-hook"),
     url: href,
     date: metaContent(s, "property", "article:published_time"),
   };
@@ -463,11 +465,14 @@ export function articleKey(a) {
 export function buildArticle(a, lang) {
   const ar = lang !== "en";
   const title = (ar ? a.title_ar : a.title_en) || a.title_ar || a.title_en || "";
-  const body = (ar ? a.desc_ar : a.desc_en) || a.desc_ar || a.desc_en || "";
+  const hook = ((ar ? a.hook_ar : a.hook_en) || "").trim();
   const url = (ar ? a.url_ar : a.url_en) || a.url_ar || a.url_en || BASE;
   return {
     title: trunc(title, 90),
-    body: trunc(body, 130),
+    /* The hook is the whole body: one line, written for the notification, with
+       nothing appended to it. A page without a hook shows the title alone
+       rather than a cut-down description. */
+    body: hook ? trunc(hook, 140) : "",
     url,
     tag: "article",
     topic: "article",

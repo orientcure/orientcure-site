@@ -224,9 +224,11 @@ function articleRecord(slug) {
     date: ar.date,
     title_ar: ar.title,
     desc_ar: ar.description,
+    hook_ar: ar.hook,
     url_ar: ar.url,
     title_en: en.title,
     desc_en: en.description,
+    hook_en: en.hook,
     url_en: en.url,
   };
 }
@@ -247,6 +249,23 @@ ok("the english message opens the english page", artEn.url.endsWith(`/en/article
 ok("an article is identified by its slug alone",
   articleKey({ slug: firstSlug, date: "2026-12-07", title_ar: "x" }) ===
     articleKey({ slug: firstSlug, date: "2027-01-01", title_ar: "rewritten" }));
+
+/* The hook: one line written for the notification, and nothing else. */
+const hooked = { ...rec, hook_ar: "عندك جمبورو في العنبر؟ المقال ده ليك", hook_en: "Gumboro in your house? This one is for you" };
+const hookedAr = buildArticle(hooked, "ar");
+const hookedEn = buildArticle(hooked, "en");
+ok("the hook is the whole body", hookedAr.body === hooked.hook_ar, hookedAr.body);
+ok("nothing is appended to the hook", hookedAr.body === "عندك جمبورو في العنبر؟ المقال ده ليك", hookedAr.body);
+ok("each language gets its own hook", hookedEn.body === hooked.hook_en, hookedEn.body);
+ok("the title is still the article's title", hookedAr.title.startsWith(rec.title_ar.slice(0, 20)), hookedAr.title);
+const bare = buildArticle({ ...rec, hook_ar: "", hook_en: "" }, "ar");
+ok("a page without a hook shows the title alone, not the description", bare.body === "", JSON.stringify(bare.body));
+ok("the description is never used as the body", !bare.body.includes(rec.desc_ar.slice(0, 20)));
+
+const hookPage = `<html><head><meta property="og:title" content="عنوان"><meta name="oc-push-hook" content="عندك مشكلة؟ المقال ده ليك"></head></html>`;
+const parsedHook = parseArticlePage(hookPage, "x", "ar");
+ok("the page carries the hook in its own meta tag", parsedHook.hook === "عندك مشكلة؟ المقال ده ليك", parsedHook.hook);
+ok("a page with no hook tag yields an empty hook", parseArticlePage("<html><head><title>t</title></head></html>", "y", "ar").hook === "");
 
 const artCand = (list) => ({
   type: "article",
