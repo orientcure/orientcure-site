@@ -1734,9 +1734,9 @@ html[lang="en"] .oc-foot h2 { letter-spacing: 0.1em; text-transform: uppercase; 
   cursor: pointer;
 }
 .oc-install:hover { border-color: var(--oc-green-800); }
+@media (max-width: 420px) { .oc-install { font-size: 12px; padding: 8px 9px; gap: 4px; } .oc-install svg { width: 16px; height: 16px; } }
 .oc-install[hidden] { display: none; }
-.oc-install__label { display: none; }
-@media (min-width: 1000px) { .oc-install__label { display: inline; } }
+.oc-install__label { display: inline; }
 .oc-ios-hint {
   position: fixed; inset-inline: 10px;
   inset-block-end: calc(10px + env(safe-area-inset-bottom, 0px));

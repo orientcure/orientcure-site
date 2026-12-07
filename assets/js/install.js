@@ -22,7 +22,7 @@
       btn.className = "oc-install";
       btn.hidden = true;
       btn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v10.5"/><path d="M8 10.5l4 4 4-4"/><path d="M5 20h14"/></svg>'
-        + '<span class="oc-install__label">' + (AR ? "ثبّت التطبيق" : "Install app") + "</span>";
+        + '<span class="oc-install__label">' + (AR ? "تثبيت" : "Install") + "</span>";
       btn.setAttribute("aria-label", AR ? "ثبّت التطبيق على جهازك" : "Install the app on your device");
       btn.addEventListener("click", function () {
         if (!deferred) return;
@@ -32,7 +32,7 @@
           btn.hidden = true;
         });
       });
-      actions.appendChild(btn);
+      actions.insertBefore(btn, actions.firstChild);
     }
 
     window.addEventListener("beforeinstallprompt", function (ev) {
