@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Subscribers who tapped "enable notifications" on the site.
+    match /subs/{docId} {
+
+      // The site writes one document per device, with no login.
+      // Only the fields we use, nothing else.
+      allow create: if request.auth == null
+        && request.resource.data.keys().hasOnly(['endpoint', 'p256dh', 'auth', 'lang', 'created', 'ua', 'test'])
+        && request.resource.data.endpoint is string
+        && request.resource.data.endpoint.size() < 600
+        && request.resource.data.p256dh is string
+        && request.resource.data.auth is string;
+
+      // A device can remove its own entry: the document id is derived from
+      // its own push endpoint, so nobody else can know it.
+      allow delete: if true;
+
+      // Only the sender account can read the list. The site itself never can.
+      allow read: if request.auth != null
+        && request.auth.token.email == 'push-bot-7f3a91c2@orientcure.site';
+
+      allow update: if false;
+    }
+  }
+}

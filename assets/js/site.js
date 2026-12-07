@@ -1331,6 +1331,21 @@
     });
   }
 
+  /* ------------------------------------------------ notification opt-in
+     Lives in its own file, loaded after the page is up. If it is missing,
+     blocked or throws, the rest of the site is untouched. */
+  (function loadPush() {
+    try {
+      if (window.__ocPushLoaded) return;
+      window.__ocPushLoaded = true;
+      var p = document.createElement("script");
+      p.src = ROOT + "assets/js/push.js?v=bc73e53d";
+      p.defer = true;
+      p.onerror = function () {};
+      (document.head || document.documentElement).appendChild(p);
+    } catch (e) {}
+  })();
+
   }
 
   window.OCInit = ocInit;

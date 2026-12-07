@@ -1,0 +1,305 @@
+/* Tests for the push pipeline. Dev only, never loaded by the site.
+   Run with: node tools/push/test.mjs   (needs `npm i web-push` once) */
+
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import http from "node:http";
+import { spawn, spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+import {
+  cairoNow,
+  dueSlot,
+  hashPrices,
+  newsKey,
+  rotationList,
+  planSends,
+  buildMarket,
+  buildNews,
+  buildAd,
+  buildOfferVoucher,
+  buildOfferProduct,
+  buildTest,
+} from "./lib.mjs";
+
+const require = createRequire(import.meta.url);
+const webpush = require("web-push");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const readJson = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
+
+let pass = 0;
+let fail = 0;
+function ok(name, cond, extra) {
+  if (cond) {
+    pass++;
+    console.log(`  ok   ${name}`);
+  } else {
+    fail++;
+    console.log(`  FAIL ${name}${extra ? " :: " + extra : ""}`);
+  }
+}
+
+const products = readJson("data/products.json");
+const packages = readJson("data/packages.json");
+const market = readJson("data/market-prices.json");
+const news = readJson("data/news.json");
+const vouchers = readJson("data/vouchers.json");
+
+console.log("\n== content");
+const mAr = buildMarket(market, "ar");
+const mEn = buildMarket(market, "en");
+console.log(`  AR market: ${mAr.title} | ${mAr.body}`);
+console.log(`  EN market: ${mEn.title} | ${mEn.body}`);
+ok("market body carries three headline prices", (mAr.body.match(/·/g) || []).length === 2, mAr.body);
+ok("market links to the board", mAr.url.endsWith("/market/"));
+
+const nAr = buildNews([news.items[0]], "ar");
+console.log(`  AR news:   ${nAr.title} | ${nAr.body}`);
+ok("news title is not empty", nAr.title.length > 10);
+
+const nMulti = buildNews(news.items.slice(0, 3), "ar");
+console.log(`  AR multi:  ${nMulti.title} | ${nMulti.body}`);
+ok("three news in one push", nMulti.title.includes("3"));
+
+const prod = products.products.find((p) => p.slug === "livoro");
+const pkg = packages.packages.find((p) => p.slug === "promotan-large");
+const adP = buildAd({ kind: "product", item: prod }, "ar");
+const adK = buildAd({ kind: "package", item: pkg }, "ar");
+console.log(`  AR ad:     ${adP.title} | ${adP.body} | ${adP.url}`);
+console.log(`  AR pack:   ${adK.title} | ${adK.body} | ${adK.url}`);
+ok("product ad has a price", /\d/.test(adP.body), adP.body);
+ok("package ad has a price", /9,900/.test(adK.body), adK.body);
+
+const pkgNoPrice = packages.packages.find((p) => !p.price_egp && !p.variants);
+if (pkgNoPrice) {
+  const a = buildAd({ kind: "package", item: pkgNoPrice }, "ar");
+  console.log(`  AR pack (no price): ${a.title} | ${a.body}`);
+  ok("package without a price still renders", a.title.length > 0 && !/undefined|NaN/.test(a.body), a.body);
+}
+
+const v = { code: "ORIENTCURE20", percent: 20, starts: "2026-12-06", ends: "" };
+const oAr = buildOfferVoucher(v, "ar");
+console.log(`  AR offer:  ${oAr.title} | ${oAr.body}`);
+ok("voucher offer names the code", oAr.body.includes("ORIENTCURE20"));
+
+const offerProd = { ...prod, offer: { type: "percent", value: 15, ends: "2026-12-20" } };
+const oP = buildOfferProduct(offerProd, "ar");
+console.log(`  AR offerp: ${oP.title} | ${oP.body}`);
+ok("product offer mentions the discount", oP.body.includes("15%"));
+
+const t = buildTest("ar");
+console.log(`  AR test:   ${t.title} | ${t.body}`);
+
+console.log("\n== rotation");
+const list = rotationList(products.products, packages.packages);
+ok("rotation covers every product and package", list.length === products.products.length + packages.packages.length, String(list.length));
+ok("rotation alternates kinds", list[0].kind === "product" && list[1].kind === "package");
+const firstCycle = new Set(list.slice(0, list.length).map((e) => e.item.slug));
+ok("no repeats inside one cycle", firstCycle.size === list.length);
+
+console.log("\n== slots");
+const at = (h, m) => ({ day: "2026-12-08", hh: h, mm: m, minutes: h * 60 + m, iso: "" });
+ok("12:30 fires", dueSlot(at(12, 30), []) === "12:30");
+ok("13:29 still fires the 12:30 slot", dueSlot(at(13, 29), []) === "12:30");
+ok("13:31 fires nothing", dueSlot(at(13, 31), []) === null);
+ok("20:45 fires the 20:30 slot", dueSlot(at(20, 45), []) === "20:30");
+ok("a slot already sent does not fire again", dueSlot(at(12, 40), ["12:30"]) === null);
+
+console.log("\n== policy");
+const baseState = {
+  version: 1,
+  day: "2026-12-08",
+  count: 0,
+  lastSentAt: null,
+  slots: [],
+  marketHash: "old",
+  news: [],
+  offers: [],
+  rotation: 0,
+};
+const mk = (hash) => ({ type: "market", hash, factory: (l) => buildMarket(market, l) });
+
+let r = planSends({ state: baseState, now: at(6, 5), candidates: [mk("new")] });
+ok("market sends when the prices changed", r.messages.length === 1);
+
+r = planSends({ state: baseState, now: at(6, 5), candidates: [mk("old")] });
+ok("market is skipped when nothing changed", r.messages.length === 0, r.notes.join("; "));
+
+r = planSends({
+  state: { ...baseState, count: 4 },
+  now: at(12, 30),
+  candidates: [{ type: "ad", slot: "12:30", rotationIndex: 0, factory: (l) => buildAd({ kind: "product", item: prod }, l) }],
+});
+ok("ad is skipped once the day is full", r.messages.length === 0, r.notes.join("; "));
+
+r = planSends({
+  state: { ...baseState, count: 2 },
+  now: at(12, 30),
+  candidates: [{ type: "ad", slot: "12:30", rotationIndex: 0, factory: (l) => buildAd({ kind: "product", item: prod }, l) }],
+});
+ok("ad sends inside its slot", r.messages.length === 1);
+
+r = planSends({
+  state: { ...baseState, count: 1 },
+  now: at(23, 0),
+  candidates: [{ type: "ad", slot: "manual", rotationIndex: 0, factory: (l) => buildAd({ kind: "product", item: prod }, l) }],
+});
+ok("no ads during quiet hours", r.messages.length === 0);
+
+r = planSends({
+  state: { ...baseState, count: 1, lastSentAt: new Date("2026-12-08T10:20:00Z").toISOString() },
+  now: at(12, 40), // 12:40 Cairo = 10:40Z, twenty minutes later
+  candidates: [{ type: "ad", slot: "12:30", rotationIndex: 0, factory: (l) => buildAd({ kind: "product", item: prod }, l) }],
+});
+ok("ad respects the two hour gap", r.messages.length === 0, r.notes.join("; "));
+
+r = planSends({
+  state: { ...baseState, count: 4, day: "2026-12-08" },
+  now: at(6, 5),
+  candidates: [mk("new"), { type: "news", items: [news.items[0]], keys: ["k"], factory: (l) => buildNews([news.items[0]], l) }],
+});
+ok("market and news still send on a full day", r.messages.length === 2);
+
+r = planSends({ state: { ...baseState, day: "2026-12-07", count: 4, slots: ["12:30"] }, now: at(6, 5), candidates: [mk("new")] });
+ok("a new day resets the counters", r.state.count === 0 && r.state.slots.length === 0);
+
+console.log("\n== end to end (dry, mock Firebase)");
+const { publicKey, privateKey } = webpush.generateVAPIDKeys();
+
+const mockSrc = `
+import http from "node:http";
+import fs from "node:fs";
+const subs = [
+  { id: "a".repeat(40), endpoint: "https://fcm.googleapis.com/fcm/send/one", p256dh: "p1", auth: "a1", lang: "ar", test: false },
+  { id: "b".repeat(40), endpoint: "https://web.push.apple.com/two", p256dh: "p2", auth: "a2", lang: "en", test: true },
+];
+const server = http.createServer((req, res) => {
+  if (req.url.startsWith("/v1/accounts:signInWithPassword")) {
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ idToken: "test-token", localId: "uid1" }));
+    return;
+  }
+  if (req.method === "GET" && req.url.startsWith("/fs/subs")) {
+    if (req.headers.authorization !== "Bearer test-token") {
+      res.writeHead(401); res.end("no token"); return;
+    }
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({
+      documents: subs.map((s) => ({
+        name: "projects/p1/databases/(default)/documents/subs/" + s.id,
+        fields: {
+          endpoint: { stringValue: s.endpoint },
+          p256dh: { stringValue: s.p256dh },
+          auth: { stringValue: s.auth },
+          lang: { stringValue: s.lang },
+          test: { booleanValue: s.test },
+        },
+      })),
+    }));
+    return;
+  }
+  if (req.method === "DELETE") {
+    fs.appendFileSync(process.argv[3], "x");
+    res.writeHead(200); res.end("{}"); return;
+  }
+  res.writeHead(404); res.end("no");
+});
+server.listen(Number(process.argv[2]), "127.0.0.1", () => console.log("ready"));
+`;
+
+const mockPath = path.join(os.tmpdir(), `ocpush-mock-${process.pid}.mjs`);
+const delLog = path.join(os.tmpdir(), `ocpush-del-${process.pid}.log`);
+fs.writeFileSync(mockPath, mockSrc);
+fs.writeFileSync(delLog, "");
+const port = 18000 + (process.pid % 1000);
+const mock = spawn(process.execPath, [mockPath, String(port), delLog], { stdio: ["ignore", "pipe", "inherit"] });
+await new Promise((resolve, reject) => {
+  const t = setTimeout(() => reject(new Error("mock server did not start")), 5000);
+  mock.stdout.on("data", (b) => {
+    if (b.toString().includes("ready")) {
+      clearTimeout(t);
+      resolve();
+    }
+  });
+});
+
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ocpush-"));
+fs.mkdirSync(path.join(tmp, "data"), { recursive: true });
+fs.mkdirSync(path.join(tmp, "tools/push"), { recursive: true });
+for (const f of ["products.json", "packages.json", "market-prices.json", "news.json", "vouchers.json"]) {
+  fs.copyFileSync(path.join(ROOT, "data", f), path.join(tmp, "data", f));
+}
+for (const f of ["send.mjs", "lib.mjs"]) {
+  fs.copyFileSync(path.join(ROOT, "tools/push", f), path.join(tmp, "tools/push", f));
+}
+fs.writeFileSync(
+  path.join(tmp, "data/push-state.json"),
+  JSON.stringify({ ...baseState, marketHash: "", news: [], day: "" }, null, 2),
+);
+fs.symlinkSync(path.join(ROOT, "node_modules"), path.join(tmp, "node_modules"));
+
+function run(env) {
+  const out = path.join(tmp, "gh_out");
+  fs.writeFileSync(out, "");
+  const r = spawnSync(process.execPath, [path.join(tmp, "tools/push/send.mjs")], {
+    cwd: tmp,
+    env: {
+      ...process.env,
+      OC_FIREBASE: JSON.stringify({
+        projectId: "p1",
+        apiKey: "k1",
+        senderEmail: "push-bot-7f3a91c2@orientcure.site",
+        senderPassword: "pw",
+      }),
+      OC_FIRESTORE_BASE: `http://127.0.0.1:${port}/fs`,
+      OC_IDENTITY_BASE: `http://127.0.0.1:${port}/v1`,
+      VAPID_PUBLIC_KEY: publicKey,
+      VAPID_PRIVATE_KEY: privateKey,
+      VAPID_SUBJECT: "mailto:test@example.com",
+      OC_DRY: "1",
+      GITHUB_OUTPUT: out,
+      ...env,
+    },
+    encoding: "utf8",
+  });
+  return { code: r.status, out: (r.stdout || "") + (r.stderr || ""), gh: fs.readFileSync(out, "utf8") };
+}
+
+let e = run({ MODE: "market", CHANGED: "" });
+console.log(e.out.split("\n").filter(Boolean).map((l) => "  | " + l).join("\n"));
+ok("market run exits clean", e.code === 0, e.out.slice(0, 400));
+ok("market run reaches both languages", (e.out.match(/\[dry\]/g) || []).length === 2, e.out);
+ok("state written", e.gh.includes("changed=true"), e.gh);
+
+const st = JSON.parse(fs.readFileSync(path.join(tmp, "data/push-state.json"), "utf8"));
+ok("state remembers the market hash", st.marketHash === hashPrices(market), st.marketHash);
+ok("state counts one push", st.count === 1, String(st.count));
+
+e = run({ MODE: "market", CHANGED: "" });
+ok("a second market run with no change sends nothing", !e.out.includes("[dry]") && e.out.includes("unchanged"), e.out);
+
+e = run({ MODE: "test", CHANGED: "" });
+ok("test mode only reaches the test device", (e.out.match(/\[dry\]/g) || []).length === 1, e.out);
+ok("test mode does not move the counters", JSON.parse(fs.readFileSync(path.join(tmp, "data/push-state.json"), "utf8")).count === 1);
+
+e = run({ MODE: "news", CHANGED: "" });
+ok("news run sends once per language", (e.out.match(/\[dry\]/g) || []).length === 2, e.out);
+
+e = run({ MODE: "offers", CHANGED: "" });
+ok("offers run is quiet with no active voucher", e.out.includes("nothing to send"), e.out);
+
+fs.writeFileSync(
+  path.join(tmp, "data/push-state.json"),
+  JSON.stringify({ ...baseState, marketHash: "", news: [], day: "" }, null, 2),
+);
+e = run({ MODE: "auto", CHANGED: "data/market-prices.json data/news.json" });
+ok("a publish that changes both sends both", (e.out.match(/\[dry\]/g) || []).length === 4, e.out);
+
+mock.kill();
+fs.rmSync(tmp, { recursive: true, force: true });
+fs.rmSync(mockPath, { force: true });
+fs.rmSync(delLog, { force: true });
+
+console.log(`\n${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);
