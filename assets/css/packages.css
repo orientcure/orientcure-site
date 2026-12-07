@@ -158,3 +158,23 @@
   .oc-pkgtable th, .oc-pkgtable td { padding: 10px 8px; font-size: 13.5px; }
   .oc-pkgtable__water { font-size: 12px; }
 }
+
+/* ---------- best-seller tag: same gold pill the product cards use ---------- */
+.oc-pkg__media { position: relative; display: block; }
+.oc-pkg__tag {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-start: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  z-index: 3;
+}
+.oc-pkg__tag--best {
+  background: linear-gradient(180deg, #f7d477 0%, #dfa522 100%);
+  color: #2b1d00;
+  border: 1px solid rgba(43, 29, 0, 0.16);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+}
+.oc-pagehead__in .oc-badge--best { justify-self: start; }

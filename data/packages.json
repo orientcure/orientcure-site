@@ -3,6 +3,7 @@
  "packages": [
   {
    "slug": "complete-mixed",
+   "best": true,
    "name_ar": "الدورة الكاملة (مشترك، 35 يوم)",
    "name_en": "The Complete Cycle (mixed, 35 days)",
    "days_ar": "35 يوم",
@@ -328,6 +329,7 @@
   },
   {
    "slug": "promotan-large",
+   "best": true,
    "name_ar": "باكج زيادة الوزن",
    "name_en": "Weight Gain Package",
    "days_ar": "من يوم 20 لآخر الدورة، 16 يوم تغطية",
