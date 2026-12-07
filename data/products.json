@@ -375,8 +375,8 @@
    "pack_brochure": "1 Liter",
    "prices": [
     {
-     "pack_ar": "كيلو",
-     "pack_en": "1 kg",
+     "pack_ar": "لتر",
+     "pack_en": "1 L",
      "egp": 800
     }
    ],

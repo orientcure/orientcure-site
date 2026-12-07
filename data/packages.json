@@ -9,21 +9,21 @@
    "days_ar": "35 يوم",
    "days_en": "35 days",
    "price_egp": 13800,
-   "packs_ar": "مالتي فيت كيلو + في سي إنزيمكس نصف لتر + إنترو جارد بلس لتر + أوروديار لتر + بروموتان بلس كيلو + توكسانو لتر + ليفورو لتر + اورونيل كيلو",
-   "packs_en": "Multi Vit 1 kg + VC Enzymax 0.5 L + Entero Guard Plus 1 L + Oro Diare 1 L + Promotan Plus 1 kg + Tuxano 1 L + Livoro 1 L + Orio Nil 1 kg",
+   "packs_ar": "مالتي فيت لتر + في سي إنزيمكس نصف لتر + إنترو جارد بلس لتر + أوروديار لتر + بروموتان بلس كيلو + توكسانو لتر + ليفورو لتر + اورونيل كيلو",
+   "packs_en": "Multi Vit 1 L + VC Enzymax 0.5 L + Entero Guard Plus 1 L + Oro Diare 1 L + Promotan Plus 1 kg + Tuxano 1 L + Livoro 1 L + Orio Nil 1 kg",
    "contents": [
     {
      "product_slug": "multi-vit",
-     "pack_ar": "كيلو",
-     "pack_en": "1 kg",
+     "pack_ar": "لتر",
+     "pack_en": "1 L",
      "days_ar": "يوم 1-3",
      "days_en": "Day 1-3",
      "role_ar": "فيتامينات لاستقبال الكتاكيت وإجهاد النقل",
      "role_en": "Vitamins for chick arrival and transport stress",
      "dose_ar": "0.5-1 مل/لتر",
      "dose_en": "0.5-1 ml/L",
-     "water_ar": "",
-     "water_en": ""
+     "water_ar": "1,000-2,000",
+     "water_en": "1,000-2,000"
     },
     {
      "product_slug": "vc-enzymax",
@@ -126,21 +126,21 @@
    "days_ar": "35 يوم",
    "days_en": "35 days",
    "price_egp": 8700,
-   "packs_ar": "مالتي فيت كيلو + في سي إنزيمكس نصف لتر + إنترو جارد بلس لتر + كينا ليكتين نصف لتر + او كرينت بلس لتر + ليفورو لتر + اورونيل كيلو",
-   "packs_en": "Multi Vit 1 kg + VC Enzymax 0.5 L + Entero Guard Plus 1 L + Kena Lectin 0.5 L + Ocrint Plus 1 L + Livoro 1 L + Orio Nil 1 kg",
+   "packs_ar": "مالتي فيت لتر + في سي إنزيمكس نصف لتر + إنترو جارد بلس لتر + كينا ليكتين نصف لتر + او كرينت بلس لتر + ليفورو لتر + اورونيل كيلو",
+   "packs_en": "Multi Vit 1 L + VC Enzymax 0.5 L + Entero Guard Plus 1 L + Kena Lectin 0.5 L + Ocrint Plus 1 L + Livoro 1 L + Orio Nil 1 kg",
    "contents": [
     {
      "product_slug": "multi-vit",
-     "pack_ar": "كيلو",
-     "pack_en": "1 kg",
+     "pack_ar": "لتر",
+     "pack_en": "1 L",
      "days_ar": "يوم 1-3",
      "days_en": "Day 1-3",
      "role_ar": "فيتامينات لاستقبال الكتاكيت",
      "role_en": "Vitamins for chick arrival",
      "dose_ar": "0.5-1 مل/لتر",
      "dose_en": "0.5-1 ml/L",
-     "water_ar": "",
-     "water_en": ""
+     "water_ar": "1,000-2,000",
+     "water_en": "1,000-2,000"
     },
     {
      "product_slug": "vc-enzymax",
@@ -230,21 +230,21 @@
    "days_ar": "35 يوم",
    "days_en": "35 days",
    "price_egp": 15100,
-   "packs_ar": "مالتي فيت كيلو + بروموتان بلس كيلو + إنترو جارد بلس لتر + سيراميون نصف لتر × 2 + توكسانو لتر + ليفورو لتر + اورونيل كيلو",
-   "packs_en": "Multi Vit 1 kg + Promotan Plus 1 kg + Entero Guard Plus 1 L + Seramune 0.5 L × 2 + Tuxano 1 L + Livoro 1 L + Orio Nil 1 kg",
+   "packs_ar": "مالتي فيت لتر + بروموتان بلس كيلو + إنترو جارد بلس لتر + سيراميون نصف لتر × 2 + توكسانو لتر + ليفورو لتر + اورونيل كيلو",
+   "packs_en": "Multi Vit 1 L + Promotan Plus 1 kg + Entero Guard Plus 1 L + Seramune 0.5 L × 2 + Tuxano 1 L + Livoro 1 L + Orio Nil 1 kg",
    "contents": [
     {
      "product_slug": "multi-vit",
-     "pack_ar": "كيلو",
-     "pack_en": "1 kg",
+     "pack_ar": "لتر",
+     "pack_en": "1 L",
      "days_ar": "يوم 1-3",
      "days_en": "Day 1-3",
      "role_ar": "فيتامينات لاستقبال الكتاكيت",
      "role_en": "Vitamins for chick arrival",
      "dose_ar": "0.5-1 مل/لتر",
      "dose_en": "0.5-1 ml/L",
-     "water_ar": "",
-     "water_en": ""
+     "water_ar": "1,000-2,000",
+     "water_en": "1,000-2,000"
     },
     {
      "product_slug": "promotan-plus",
