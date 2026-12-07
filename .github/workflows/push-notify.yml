@@ -14,7 +14,7 @@ on:
       - "articles/**"
       - "en/articles/**"
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "*/10 * * * *"
   workflow_dispatch:
     inputs:
       mode:
