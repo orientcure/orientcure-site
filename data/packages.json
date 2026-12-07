@@ -244,50 +244,74 @@
    "slug": "promotan-large",
    "name_ar": "باكج زيادة الوزن",
    "name_en": "Weight Gain Package",
-   "days_ar": "من يوم 20 لآخر الدورة",
-   "days_en": "From day 20 to the end of the cycle",
-   "price_egp": 7100,
-   "packs_ar": "بروموتان بلس كيلو + توكسانو لتر + ليفورو لتر + اورونيل كيلو",
-   "packs_en": "Promotan Plus 1 kg + Tuxano 1 L + Livoro 1 L + Orio Nil 1 kg",
+   "days_ar": "من يوم 20 لآخر الدورة، 16 يوم تغطية",
+   "days_en": "From day 20 to the end of the cycle, 16 days of cover",
+   "price_egp": 9900,
+   "packs_ar": "بروموتان بلس كيلو + إنترو جارد بلس لتر + في سي إنزيمكس لتر + توكسانو لتر + ليفورو لتر",
+   "packs_en": "Promotan Plus 1 kg + Entero Guard Plus 1 L + VC Enzymax 1 L + Tuxano 1 L + Livoro 1 L",
    "contents": [
     {
      "product_slug": "promotan-plus",
      "pack_ar": "كيلو",
      "pack_en": "1 kg",
-     "days_ar": "يوم 21-25",
-     "days_en": "Day 21-25",
+     "days_ar": "يوم 20-24",
+     "days_en": "Day 20-24",
      "role_ar": "وزن واستفادة علف",
-     "role_en": "Weight and feed utilisation"
+     "role_en": "Weight and feed conversion",
+     "price_egp": 3200,
+     "phase_ar": "النمو",
+     "phase_en": "Growth"
+    },
+    {
+     "product_slug": "entero-guard-plus",
+     "pack_ar": "لتر",
+     "pack_en": "1 L",
+     "days_ar": "يوم 25-29",
+     "days_en": "Day 25-29",
+     "role_ar": "كلوستريديا وتنظيف الأمعاء وهضم كامل للعلف",
+     "role_en": "Clostridium, gut cleaning and full digestion of the feed",
+     "price_egp": 2400,
+     "phase_ar": "الهضم",
+     "phase_en": "Digestion"
+    },
+    {
+     "product_slug": "vc-enzymax",
+     "pack_ar": "لتر",
+     "pack_en": "1 L",
+     "days_ar": "يوم 25-29",
+     "days_en": "Day 25-29",
+     "role_ar": "إنزيمات وأحماض أمينية",
+     "role_en": "Enzymes and amino acids",
+     "price_egp": 1300,
+     "phase_ar": "الهضم",
+     "phase_en": "Digestion"
     },
     {
      "product_slug": "tuxano",
      "pack_ar": "لتر",
      "pack_en": "1 L",
-     "days_ar": "يوم 26-29",
-     "days_en": "Day 26-29",
-     "role_ar": "سموم العلف في أقصى استهلاك",
-     "role_en": "Feed toxins at peak intake"
+     "days_ar": "يوم 29-32",
+     "days_en": "Day 29-32",
+     "role_ar": "سموم العلف في آخر الدورة",
+     "role_en": "Feed toxins at the end of the cycle",
+     "price_egp": 2100,
+     "phase_ar": "التشطيب",
+     "phase_en": "Finish"
     },
     {
      "product_slug": "livoro",
      "pack_ar": "لتر",
      "pack_en": "1 L",
-     "days_ar": "يوم 29-33",
-     "days_en": "Day 29-33",
-     "role_ar": "كبد دهني",
-     "role_en": "Fatty liver"
-    },
-    {
-     "product_slug": "orio-nil",
-     "pack_ar": "كيلو",
-     "pack_en": "1 kg",
-     "days_ar": "يوم 33-35",
-     "days_en": "Day 33-35",
-     "role_ar": "كلى وحمض يوريك",
-     "role_en": "Kidneys and uric acid"
+     "days_ar": "يوم 31-35",
+     "days_en": "Day 31-35",
+     "role_ar": "الكبد والإجهاد الأيضي عند أقصى استهلاك",
+     "role_en": "Liver and metabolic stress at peak intake",
+     "price_egp": 900,
+     "phase_ar": "التشطيب",
+     "phase_en": "Finish"
     }
    ],
-   "cover": "assets/img/packages/cover-promotan-large.jpg"
+   "cover": "assets/img/packages/cover-promotan-large-v2.jpg"
   },
   {
    "slug": "immunity-1",

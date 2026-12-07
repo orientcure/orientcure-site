@@ -139,3 +139,13 @@
   margin-block-end: 4px;
 }
 .oc-pkg--detail .oc-pkg__cover { max-width: 560px; }
+
+.oc-pkgtable__phase th {
+  text-align: start;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--oc-green-800);
+  background: var(--oc-sand);
+  padding-block: 6px;
+}
