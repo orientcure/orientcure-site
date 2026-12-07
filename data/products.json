@@ -1694,8 +1694,8 @@
    "pack_brochure": "1 Liter",
    "prices": [
     {
-     "pack_ar": "",
-     "pack_en": "",
+     "pack_ar": "لتر",
+     "pack_en": "1 L",
      "egp": 2400
     }
    ],
