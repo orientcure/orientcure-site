@@ -284,6 +284,178 @@
      "role_en": "Kidneys and uric acid"
     }
    ]
+  },
+  {
+   "slug": "immunity-1",
+   "name_ar": "باكج رفع مناعة ١",
+   "name_en": "Immunity Package 1",
+   "days_ar": "",
+   "days_en": "",
+   "price_egp": 4400,
+   "packs_ar": "كينا ليكتين نصف لتر + أوروديار لتر",
+   "packs_en": "Kena Lectin 0.5 L + Oro Diare 1 L",
+   "contents": [
+    {
+     "product_slug": "kena-lectin",
+     "pack_ar": "نصف لتر",
+     "pack_en": "0.5 L",
+     "days_ar": "يوم 10-14",
+     "days_en": "Day 10-14",
+     "role_ar": "مناعة وأمعاء في أول تحدٍّ",
+     "role_en": "Immunity and gut health at the first challenge"
+    },
+    {
+     "product_slug": "oro-diare",
+     "pack_ar": "لتر",
+     "pack_en": "1 L",
+     "days_ar": "يوم 18-22",
+     "days_en": "Day 18-22",
+     "role_ar": "مناعة وإسهالات بعد التحصين الثاني",
+     "role_en": "Immunity and diarrhoea after the second vaccination"
+    }
+   ]
+  },
+  {
+   "slug": "immunity-2",
+   "name_ar": "باكج رفع مناعة ٢",
+   "name_en": "Immunity Package 2",
+   "days_ar": "",
+   "days_en": "",
+   "price_egp": 6400,
+   "packs_ar": "كينا ليكتين نصف لتر + سيراميون نصف لتر × 2",
+   "packs_en": "Kena Lectin 0.5 L + Seramune 0.5 L × 2",
+   "contents": [
+    {
+     "product_slug": "kena-lectin",
+     "pack_ar": "نصف لتر",
+     "pack_en": "0.5 L",
+     "days_ar": "يوم 10-14",
+     "days_en": "Day 10-14",
+     "role_ar": "مناعة وأمعاء في أول تحدٍّ",
+     "role_en": "Immunity and gut health at the first challenge"
+    },
+    {
+     "product_slug": "seramune",
+     "pack_ar": "نصف لتر × 2",
+     "pack_en": "0.5 L × 2",
+     "days_ar": "يوم 26-30",
+     "days_en": "Day 26-30",
+     "role_ar": "مناعة تنفسية وخلطية",
+     "role_en": "Respiratory and humoral immunity"
+    }
+   ]
+  },
+  {
+   "slug": "toxins",
+   "name_ar": "باكج السموم",
+   "name_en": "Toxins Package",
+   "days_ar": "",
+   "days_en": "",
+   "packs_ar": "باند السموم لتر + ليفورو لتر",
+   "packs_en": "Toxin binder 1 L + Livoro 1 L",
+   "variants": [
+    {
+     "id": "tuxano",
+     "product_slug": "tuxano",
+     "price_egp": 3000,
+     "label_ar": "توكسانو",
+     "label_en": "Tuxano"
+    },
+    {
+     "id": "ocrint-plus",
+     "product_slug": "ocrint-plus",
+     "price_egp": 2300,
+     "label_ar": "او كرينت بلس",
+     "label_en": "Ocrint Plus"
+    }
+   ],
+   "contents": [
+    {
+     "slot": "binder",
+     "name_ar": "باند السموم",
+     "name_en": "Toxin binder",
+     "pack_ar": "لتر",
+     "pack_en": "1 L",
+     "days_ar": "يوم 22-26",
+     "days_en": "Day 22-26",
+     "role_ar": "ربط السموم الفطرية في علف النمو",
+     "role_en": "Mycotoxin binding in the grower feed"
+    },
+    {
+     "product_slug": "livoro",
+     "pack_ar": "لتر",
+     "pack_en": "1 L",
+     "days_ar": "يوم 27-31",
+     "days_en": "Day 27-31",
+     "role_ar": "كبد بعد حمل السموم",
+     "role_en": "Liver after the toxin load"
+    }
+   ]
+  },
+  {
+   "slug": "gut",
+   "name_ar": "باكج الأمعاء",
+   "name_en": "Gut Package",
+   "days_ar": "",
+   "days_en": "",
+   "packs_ar": "إنترو جارد بلس لتر + باند السموم لتر + ليفورو لتر + اورونيل كيلو",
+   "packs_en": "Entero Guard Plus 1 L + Toxin binder 1 L + Livoro 1 L + Orio Nil 1 kg",
+   "variants": [
+    {
+     "id": "tuxano",
+     "product_slug": "tuxano",
+     "price_egp": 6300,
+     "label_ar": "توكسانو",
+     "label_en": "Tuxano"
+    },
+    {
+     "id": "ocrint-plus",
+     "product_slug": "ocrint-plus",
+     "price_egp": 5600,
+     "label_ar": "او كرينت بلس",
+     "label_en": "Ocrint Plus"
+    }
+   ],
+   "contents": [
+    {
+     "product_slug": "entero-guard-plus",
+     "pack_ar": "لتر",
+     "pack_en": "1 L",
+     "days_ar": "يوم 14-18",
+     "days_en": "Day 14-18",
+     "role_ar": "كوكسيديا وكلوستريديا وسلامة جدار الأمعاء",
+     "role_en": "Coccidia, clostridia and gut wall integrity"
+    },
+    {
+     "slot": "binder",
+     "name_ar": "باند السموم",
+     "name_en": "Toxin binder",
+     "pack_ar": "لتر",
+     "pack_en": "1 L",
+     "days_ar": "يوم 19-23",
+     "days_en": "Day 19-23",
+     "role_ar": "سموم بعد تلف الأمعاء",
+     "role_en": "Toxins after gut damage"
+    },
+    {
+     "product_slug": "livoro",
+     "pack_ar": "لتر",
+     "pack_en": "1 L",
+     "days_ar": "يوم 20-24",
+     "days_en": "Day 20-24",
+     "role_ar": "كبد مع الحمل الميكروبي",
+     "role_en": "Liver under microbial load"
+    },
+    {
+     "product_slug": "orio-nil",
+     "pack_ar": "كيلو",
+     "pack_en": "1 kg",
+     "days_ar": "يوم 25-29",
+     "days_en": "Day 25-29",
+     "role_ar": "كلى وحمض يوريك",
+     "role_en": "Kidneys and uric acid"
+    }
+   ]
   }
  ]
 }

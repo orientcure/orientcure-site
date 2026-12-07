@@ -389,11 +389,28 @@
       .then(function (d) {
         if (!d || !Array.isArray(d.packages)) return;
         PRICES = PRICES || {};
+        var rowsFor = function (price) {
+          return [{ ar: d.unit_ar || "", en: d.unit_en || "", egp: price, base: price, off: false, oos: false }];
+        };
         d.packages.forEach(function (g) {
-          var id = "pkg-" + g.slug;
-          var price = Number(g.price_egp) || 0;
-          PRICES[id] = [{ ar: d.unit_ar || "", en: d.unit_en || "", egp: price, base: price, off: false, oos: false }];
-          META[id] = { ar: g.name_ar || g.slug, en: g.name_en || g.slug, latin: "" };
+          var vars = Array.isArray(g.variants) ? g.variants : null;
+          if (vars && vars.length) {
+            vars.forEach(function (v) {
+              var id = "pkg-" + g.slug + "--" + v.id;
+              var price = Number(v.price_egp) || 0;
+              PRICES[id] = rowsFor(price);
+              META[id] = {
+                ar: (g.name_ar || g.slug) + " — " + (v.label_ar || v.id),
+                en: (g.name_en || g.slug) + " — " + (v.label_en || v.id),
+                latin: ""
+              };
+            });
+          } else {
+            var id = "pkg-" + g.slug;
+            var price = Number(g.price_egp) || 0;
+            PRICES[id] = rowsFor(price);
+            META[id] = { ar: g.name_ar || g.slug, en: g.name_en || g.slug, latin: "" };
+          }
         });
         render();
       })
