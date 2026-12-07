@@ -407,6 +407,11 @@ export function planSends({ state, now, candidates }) {
 
     chosen.push(c);
     used += weight;
+    /* This push is now the newest push, so the gap applies to the candidates
+       after it too. Without this a run that finds several kinds at once sends
+       them all in one burst, and the 90 minute rule only ever holds between
+       runs. A run carries at most one; the rest are held for the next run. */
+    lastMin = now.minutes;
   }
 
   return { messages: chosen, state: st, notes };
