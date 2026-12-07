@@ -120,3 +120,12 @@
   box-shadow: inset 0 0 0 1px var(--oc-green-800);
 }
 .oc-pkg__opt:focus-visible { outline: 2px solid var(--oc-green-800); outline-offset: 2px; }
+.oc-pkg__covers {
+  flex-basis: 100%;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--oc-green-800);
+  background: var(--oc-mint, #eaf3ee);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
