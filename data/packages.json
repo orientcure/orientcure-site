@@ -20,7 +20,11 @@
      "days_ar": "يوم 1-3",
      "days_en": "Day 1-3",
      "role_ar": "فيتامينات لاستقبال الكتاكيت وإجهاد النقل",
-     "role_en": "Vitamins for chick arrival and transport stress"
+     "role_en": "Vitamins for chick arrival and transport stress",
+     "dose_ar": "0.5-1 مل/لتر",
+     "dose_en": "0.5-1 ml/L",
+     "water_ar": "",
+     "water_en": ""
     },
     {
      "product_slug": "vc-enzymax",
@@ -29,7 +33,11 @@
      "days_ar": "يوم 4-8",
      "days_en": "Day 4-8",
      "role_ar": "إنزيمات وتأسيس أمعاء وعلاج الفرشة الرطبة",
-     "role_en": "Enzymes, gut establishment and wet litter control"
+     "role_en": "Enzymes, gut establishment and wet litter control",
+     "dose_ar": "0.5-1 مل/لتر",
+     "dose_en": "0.5-1 ml/L",
+     "water_ar": "500-1,000",
+     "water_en": "500-1,000"
     },
     {
      "product_slug": "entero-guard-plus",
@@ -38,7 +46,11 @@
      "days_ar": "يوم 14-18",
      "days_en": "Day 14-18",
      "role_ar": "أمعاء وكوكسيديا وكلوستريديا",
-     "role_en": "Gut health, coccidia and clostridia"
+     "role_en": "Gut health, coccidia and clostridia",
+     "dose_ar": "0.5-1 مل/لتر",
+     "dose_en": "0.5-1 ml/L",
+     "water_ar": "1,000-2,000",
+     "water_en": "1,000-2,000"
     },
     {
      "product_slug": "oro-diare",
@@ -47,7 +59,11 @@
      "days_ar": "يوم 19-23",
      "days_en": "Day 19-23",
      "role_ar": "رافع مناعة بعد التحصين وإسهالات",
-     "role_en": "Immunity booster after vaccination and diarrhoea"
+     "role_en": "Immunity booster after vaccination and diarrhoea",
+     "dose_ar": "0.5-1 مل/لتر",
+     "dose_en": "0.5-1 ml/L",
+     "water_ar": "1,000-2,000",
+     "water_en": "1,000-2,000"
     },
     {
      "product_slug": "promotan-plus",
@@ -56,7 +72,11 @@
      "days_ar": "يوم 24-28",
      "days_en": "Day 24-28",
      "role_ar": "وزن ومعامل تحويل",
-     "role_en": "Weight and feed conversion"
+     "role_en": "Weight and feed conversion",
+     "dose_ar": "0.5-1 جم/لتر",
+     "dose_en": "0.5-1 g/L",
+     "water_ar": "1,000-2,000",
+     "water_en": "1,000-2,000"
     },
     {
      "product_slug": "tuxano",
@@ -65,7 +85,11 @@
      "days_ar": "يوم 29-32",
      "days_en": "Day 29-32",
      "role_ar": "سموم العلف",
-     "role_en": "Feed toxins"
+     "role_en": "Feed toxins",
+     "dose_ar": "0.5-1 مل/لتر",
+     "dose_en": "0.5-1 ml/L",
+     "water_ar": "1,000-2,000",
+     "water_en": "1,000-2,000"
     },
     {
      "product_slug": "livoro",
@@ -74,7 +98,11 @@
      "days_ar": "يوم 32-35",
      "days_en": "Day 32-35",
      "role_ar": "كبد دهني",
-     "role_en": "Fatty liver"
+     "role_en": "Fatty liver",
+     "dose_ar": "0.5 مل/لتر",
+     "dose_en": "0.5 ml/L",
+     "water_ar": "2,000",
+     "water_en": "2,000"
     },
     {
      "product_slug": "orio-nil",
@@ -83,7 +111,11 @@
      "days_ar": "يوم 33-35",
      "days_en": "Day 33-35",
      "role_ar": "كلى وحمض يوريك",
-     "role_en": "Kidneys and uric acid"
+     "role_en": "Kidneys and uric acid",
+     "dose_ar": "0.5-1 جم/لتر",
+     "dose_en": "0.5-1 g/L",
+     "water_ar": "1,000-2,000",
+     "water_en": "1,000-2,000"
     }
    ],
    "cover": "assets/img/packages/cover-complete-mixed-v2.jpg"
@@ -105,7 +137,11 @@
      "days_ar": "يوم 1-3",
      "days_en": "Day 1-3",
      "role_ar": "فيتامينات لاستقبال الكتاكيت",
-     "role_en": "Vitamins for chick arrival"
+     "role_en": "Vitamins for chick arrival",
+     "dose_ar": "0.5-1 مل/لتر",
+     "dose_en": "0.5-1 ml/L",
+     "water_ar": "",
+     "water_en": ""
     },
     {
      "product_slug": "vc-enzymax",
@@ -114,7 +150,11 @@
      "days_ar": "يوم 4-8",
      "days_en": "Day 4-8",
      "role_ar": "إنزيمات وتأسيس أمعاء",
-     "role_en": "Enzymes and gut establishment"
+     "role_en": "Enzymes and gut establishment",
+     "dose_ar": "0.5-1 مل/لتر",
+     "dose_en": "0.5-1 ml/L",
+     "water_ar": "500-1,000",
+     "water_en": "500-1,000"
     },
     {
      "product_slug": "entero-guard-plus",
@@ -123,7 +163,11 @@
      "days_ar": "يوم 14-18",
      "days_en": "Day 14-18",
      "role_ar": "أمعاء وكوكسيديا وكلوستريديا",
-     "role_en": "Gut health, coccidia and clostridia"
+     "role_en": "Gut health, coccidia and clostridia",
+     "dose_ar": "0.5-1 مل/لتر",
+     "dose_en": "0.5-1 ml/L",
+     "water_ar": "1,000-2,000",
+     "water_en": "1,000-2,000"
     },
     {
      "product_slug": "kena-lectin",
@@ -132,7 +176,11 @@
      "days_ar": "يوم 19-23",
      "days_en": "Day 19-23",
      "role_ar": "رافع مناعة بعد التحصين",
-     "role_en": "Immunity booster after vaccination"
+     "role_en": "Immunity booster after vaccination",
+     "dose_ar": "1 مل لكل 4 لتر",
+     "dose_en": "1 ml per 4 L",
+     "water_ar": "2,000",
+     "water_en": "2,000"
     },
     {
      "product_slug": "ocrint-plus",
@@ -141,7 +189,11 @@
      "days_ar": "يوم 29-32",
      "days_en": "Day 29-32",
      "role_ar": "سموم العلف",
-     "role_en": "Feed toxins"
+     "role_en": "Feed toxins",
+     "dose_ar": "0.5-1 مل/لتر",
+     "dose_en": "0.5-1 ml/L",
+     "water_ar": "1,000-2,000",
+     "water_en": "1,000-2,000"
     },
     {
      "product_slug": "livoro",
@@ -150,7 +202,11 @@
      "days_ar": "يوم 32-35",
      "days_en": "Day 32-35",
      "role_ar": "كبد دهني",
-     "role_en": "Fatty liver"
+     "role_en": "Fatty liver",
+     "dose_ar": "0.5 مل/لتر",
+     "dose_en": "0.5 ml/L",
+     "water_ar": "2,000",
+     "water_en": "2,000"
     },
     {
      "product_slug": "orio-nil",
@@ -159,7 +215,11 @@
      "days_ar": "يوم 33-35",
      "days_en": "Day 33-35",
      "role_ar": "كلى وحمض يوريك",
-     "role_en": "Kidneys and uric acid"
+     "role_en": "Kidneys and uric acid",
+     "dose_ar": "0.5-1 جم/لتر",
+     "dose_en": "0.5-1 g/L",
+     "water_ar": "1,000-2,000",
+     "water_en": "1,000-2,000"
     }
    ],
    "cover": "assets/img/packages/cover-complete-economy.jpg"
@@ -181,7 +241,11 @@
      "days_ar": "يوم 1-3",
      "days_en": "Day 1-3",
      "role_ar": "فيتامينات لاستقبال الكتاكيت",
-     "role_en": "Vitamins for chick arrival"
+     "role_en": "Vitamins for chick arrival",
+     "dose_ar": "0.5-1 مل/لتر",
+     "dose_en": "0.5-1 ml/L",
+     "water_ar": "",
+     "water_en": ""
     },
     {
      "product_slug": "promotan-plus",
@@ -190,7 +254,11 @@
      "days_ar": "يوم 3-7",
      "days_en": "Day 3-7",
      "role_ar": "تأسيس أمعاء وفيتامينات",
-     "role_en": "Gut establishment and vitamins"
+     "role_en": "Gut establishment and vitamins",
+     "dose_ar": "0.5-1 جم/لتر",
+     "dose_en": "0.5-1 g/L",
+     "water_ar": "1,000-2,000",
+     "water_en": "1,000-2,000"
     },
     {
      "product_slug": "entero-guard-plus",
@@ -199,7 +267,11 @@
      "days_ar": "يوم 14-18",
      "days_en": "Day 14-18",
      "role_ar": "أمعاء وكوكسيديا وكلوستريديا",
-     "role_en": "Gut health, coccidia and clostridia"
+     "role_en": "Gut health, coccidia and clostridia",
+     "dose_ar": "0.5-1 مل/لتر",
+     "dose_en": "0.5-1 ml/L",
+     "water_ar": "1,000-2,000",
+     "water_en": "1,000-2,000"
     },
     {
      "product_slug": "seramune",
@@ -208,7 +280,11 @@
      "days_ar": "يوم 19-23",
      "days_en": "Day 19-23",
      "role_ar": "مناعة خلطية وخلوية وتنفسية",
-     "role_en": "Humoral, cellular and respiratory immunity"
+     "role_en": "Humoral, cellular and respiratory immunity",
+     "dose_ar": "0.5-1 مل/لتر",
+     "dose_en": "0.5-1 ml/L",
+     "water_ar": "1,000-2,000",
+     "water_en": "1,000-2,000"
     },
     {
      "product_slug": "tuxano",
@@ -217,7 +293,11 @@
      "days_ar": "يوم 29-32",
      "days_en": "Day 29-32",
      "role_ar": "سموم العلف",
-     "role_en": "Feed toxins"
+     "role_en": "Feed toxins",
+     "dose_ar": "0.5-1 مل/لتر",
+     "dose_en": "0.5-1 ml/L",
+     "water_ar": "1,000-2,000",
+     "water_en": "1,000-2,000"
     },
     {
      "product_slug": "livoro",
@@ -226,7 +306,11 @@
      "days_ar": "يوم 32-35",
      "days_en": "Day 32-35",
      "role_ar": "كبد دهني",
-     "role_en": "Fatty liver"
+     "role_en": "Fatty liver",
+     "dose_ar": "0.5 مل/لتر",
+     "dose_en": "0.5 ml/L",
+     "water_ar": "2,000",
+     "water_en": "2,000"
     },
     {
      "product_slug": "orio-nil",
@@ -235,7 +319,11 @@
      "days_ar": "يوم 33-35",
      "days_en": "Day 33-35",
      "role_ar": "كلى وحمض يوريك",
-     "role_en": "Kidneys and uric acid"
+     "role_en": "Kidneys and uric acid",
+     "dose_ar": "0.5-1 جم/لتر",
+     "dose_en": "0.5-1 g/L",
+     "water_ar": "1,000-2,000",
+     "water_en": "1,000-2,000"
     }
    ],
    "cover": "assets/img/packages/cover-complete-imported.jpg"
@@ -260,7 +348,11 @@
      "role_en": "Weight and feed conversion",
      "price_egp": 3200,
      "phase_ar": "النمو",
-     "phase_en": "Growth"
+     "phase_en": "Growth",
+     "dose_ar": "0.5-1 جم/لتر",
+     "dose_en": "0.5-1 g/L",
+     "water_ar": "1,000-2,000",
+     "water_en": "1,000-2,000"
     },
     {
      "product_slug": "entero-guard-plus",
@@ -272,7 +364,11 @@
      "role_en": "Clostridium, gut cleaning and full digestion of the feed",
      "price_egp": 2400,
      "phase_ar": "الهضم",
-     "phase_en": "Digestion"
+     "phase_en": "Digestion",
+     "dose_ar": "0.5-1 مل/لتر",
+     "dose_en": "0.5-1 ml/L",
+     "water_ar": "1,000-2,000",
+     "water_en": "1,000-2,000"
     },
     {
      "product_slug": "vc-enzymax",
@@ -284,7 +380,11 @@
      "role_en": "Enzymes and amino acids",
      "price_egp": 1300,
      "phase_ar": "الهضم",
-     "phase_en": "Digestion"
+     "phase_en": "Digestion",
+     "dose_ar": "0.5-1 مل/لتر",
+     "dose_en": "0.5-1 ml/L",
+     "water_ar": "500-1,000",
+     "water_en": "500-1,000"
     },
     {
      "product_slug": "tuxano",
@@ -296,7 +396,11 @@
      "role_en": "Feed toxins at the end of the cycle",
      "price_egp": 2100,
      "phase_ar": "التشطيب",
-     "phase_en": "Finish"
+     "phase_en": "Finish",
+     "dose_ar": "0.5-1 مل/لتر",
+     "dose_en": "0.5-1 ml/L",
+     "water_ar": "1,000-2,000",
+     "water_en": "1,000-2,000"
     },
     {
      "product_slug": "livoro",
@@ -308,7 +412,11 @@
      "role_en": "Liver and metabolic stress at peak intake",
      "price_egp": 900,
      "phase_ar": "التشطيب",
-     "phase_en": "Finish"
+     "phase_en": "Finish",
+     "dose_ar": "0.5 مل/لتر",
+     "dose_en": "0.5 ml/L",
+     "water_ar": "2,000",
+     "water_en": "2,000"
     }
    ],
    "cover": "assets/img/packages/cover-promotan-large-v2.jpg"
@@ -330,7 +438,11 @@
      "days_ar": "يوم 10-14",
      "days_en": "Day 10-14",
      "role_ar": "مناعة وأمعاء في أول تحدٍّ",
-     "role_en": "Immunity and gut health at the first challenge"
+     "role_en": "Immunity and gut health at the first challenge",
+     "dose_ar": "1 مل لكل 4 لتر",
+     "dose_en": "1 ml per 4 L",
+     "water_ar": "2,000",
+     "water_en": "2,000"
     },
     {
      "product_slug": "oro-diare",
@@ -339,7 +451,11 @@
      "days_ar": "يوم 18-22",
      "days_en": "Day 18-22",
      "role_ar": "مناعة وإسهالات بعد التحصين الثاني",
-     "role_en": "Immunity and diarrhoea after the second vaccination"
+     "role_en": "Immunity and diarrhoea after the second vaccination",
+     "dose_ar": "0.5-1 مل/لتر",
+     "dose_en": "0.5-1 ml/L",
+     "water_ar": "1,000-2,000",
+     "water_en": "1,000-2,000"
     }
    ],
    "cover": "assets/img/packages/cover-immunity-1-v2.jpg"
@@ -361,7 +477,11 @@
      "days_ar": "يوم 10-14",
      "days_en": "Day 10-14",
      "role_ar": "مناعة وأمعاء في أول تحدٍّ",
-     "role_en": "Immunity and gut health at the first challenge"
+     "role_en": "Immunity and gut health at the first challenge",
+     "dose_ar": "1 مل لكل 4 لتر",
+     "dose_en": "1 ml per 4 L",
+     "water_ar": "2,000",
+     "water_en": "2,000"
     },
     {
      "product_slug": "seramune",
@@ -370,7 +490,11 @@
      "days_ar": "يوم 26-30",
      "days_en": "Day 26-30",
      "role_ar": "مناعة تنفسية وخلطية",
-     "role_en": "Respiratory and humoral immunity"
+     "role_en": "Respiratory and humoral immunity",
+     "dose_ar": "0.5-1 مل/لتر",
+     "dose_en": "0.5-1 ml/L",
+     "water_ar": "1,000-2,000",
+     "water_en": "1,000-2,000"
     }
    ],
    "cover": "assets/img/packages/cover-immunity-2-v2.jpg"
@@ -409,7 +533,11 @@
      "days_ar": "يوم 22-26",
      "days_en": "Day 22-26",
      "role_ar": "ربط السموم الفطرية في علف النمو",
-     "role_en": "Mycotoxin binding in the grower feed"
+     "role_en": "Mycotoxin binding in the grower feed",
+     "dose_ar": "0.5-1 مل/لتر",
+     "dose_en": "0.5-1 ml/L",
+     "water_ar": "1,000-2,000",
+     "water_en": "1,000-2,000"
     },
     {
      "product_slug": "livoro",
@@ -418,7 +546,11 @@
      "days_ar": "يوم 27-31",
      "days_en": "Day 27-31",
      "role_ar": "كبد بعد حمل السموم",
-     "role_en": "Liver after the toxin load"
+     "role_en": "Liver after the toxin load",
+     "dose_ar": "0.5 مل/لتر",
+     "dose_en": "0.5 ml/L",
+     "water_ar": "2,000",
+     "water_en": "2,000"
     }
    ],
    "cover": "assets/img/packages/cover-toxins-v2.jpg"
@@ -455,7 +587,11 @@
      "days_ar": "يوم 14-18",
      "days_en": "Day 14-18",
      "role_ar": "كوكسيديا وكلوستريديا وسلامة جدار الأمعاء",
-     "role_en": "Coccidia, clostridia and gut wall integrity"
+     "role_en": "Coccidia, clostridia and gut wall integrity",
+     "dose_ar": "0.5-1 مل/لتر",
+     "dose_en": "0.5-1 ml/L",
+     "water_ar": "1,000-2,000",
+     "water_en": "1,000-2,000"
     },
     {
      "slot": "binder",
@@ -466,7 +602,11 @@
      "days_ar": "يوم 19-23",
      "days_en": "Day 19-23",
      "role_ar": "سموم بعد تلف الأمعاء",
-     "role_en": "Toxins after gut damage"
+     "role_en": "Toxins after gut damage",
+     "dose_ar": "0.5-1 مل/لتر",
+     "dose_en": "0.5-1 ml/L",
+     "water_ar": "1,000-2,000",
+     "water_en": "1,000-2,000"
     },
     {
      "product_slug": "livoro",
@@ -475,7 +615,11 @@
      "days_ar": "يوم 20-24",
      "days_en": "Day 20-24",
      "role_ar": "كبد مع الحمل الميكروبي",
-     "role_en": "Liver under microbial load"
+     "role_en": "Liver under microbial load",
+     "dose_ar": "0.5 مل/لتر",
+     "dose_en": "0.5 ml/L",
+     "water_ar": "2,000",
+     "water_en": "2,000"
     },
     {
      "product_slug": "orio-nil",
@@ -484,7 +628,11 @@
      "days_ar": "يوم 25-29",
      "days_en": "Day 25-29",
      "role_ar": "كلى وحمض يوريك",
-     "role_en": "Kidneys and uric acid"
+     "role_en": "Kidneys and uric acid",
+     "dose_ar": "0.5-1 جم/لتر",
+     "dose_en": "0.5-1 g/L",
+     "water_ar": "1,000-2,000",
+     "water_en": "1,000-2,000"
     }
    ],
    "cover": "assets/img/packages/cover-gut.jpg"

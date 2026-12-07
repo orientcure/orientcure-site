@@ -149,3 +149,9 @@
   background: var(--oc-sand);
   padding-block: 6px;
 }
+
+.oc-pkgtable__dose { display: block; font-weight: 600; color: var(--oc-green-900); }
+.oc-pkgtable__water { display: block; font-size: 13px; color: var(--oc-muted); margin-block-start: 2px; }
+.oc-pkgtable__na { color: var(--oc-muted); }
+.oc-pkgtable td, .oc-pkgtable th { white-space: nowrap; }
+.oc-pkgtable td:nth-child(5), .oc-pkgtable th:nth-child(5) { white-space: normal; min-width: 16ch; }
