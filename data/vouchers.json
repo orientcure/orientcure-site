@@ -5,7 +5,7 @@
     {
       "code": "ORIENTCURE20",
       "percent": 20,
-      "active": true,
+      "active": false,
       "starts": "2026-12-06",
       "ends": "",
       "note_ar": "كود تجريبي — خصم ٢٠٪ على إجمالي الطلب",
