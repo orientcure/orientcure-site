@@ -25,6 +25,11 @@ const IDENTITY =
 const FS = `https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/(default)/documents`;
 const COLLECTION = process.env.OC_INSTALLS || "installs";
 
+/* Not every document is a device. This one was created on 2026-12-07 to prove
+   the Firestore rules accept the shape the site sends; it can never be deleted,
+   so it is subtracted here and the raw count is printed beside it. */
+const PROBE_IDS = new Set(["0000000000000000000000000000beef"]);
+
 async function signIn() {
   const r = await fetch(
     `${IDENTITY}/accounts:signInWithPassword?key=${cfg.apiKey}`,
@@ -73,19 +78,39 @@ async function count(token, platform) {
   return Number((field && field.n && field.n.integerValue) || 0);
 }
 
+/* How many of those documents are probes rather than devices. */
+async function probes(token) {
+  let n = 0;
+  const byPlatform = {};
+  for (const id of PROBE_IDS) {
+    const r = await fetch(`${FS}/${COLLECTION}/${id}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (!r.ok) continue;
+    n++;
+    const j = await r.json();
+    const p = (j.fields && j.fields.platform && j.fields.platform.stringValue) || "other";
+    byPlatform[p] = (byPlatform[p] || 0) + 1;
+  }
+  return { n, byPlatform };
+}
+
 const token = await signIn();
-const total = await count(token);
+const raw = await count(token);
+const skip = await probes(token);
+const total = raw - skip.n;
 const platforms = {};
 for (const p of ["android", "ios", "other"]) {
-  const n = await count(token, p);
+  const n = (await count(token, p)) - (skip.byPlatform[p] || 0);
   if (n) platforms[p] = n;
 }
 
 if (process.argv.includes("--json")) {
-  console.log(JSON.stringify({ installs: total, platforms }, null, 2));
+  console.log(JSON.stringify({ installs: total, platforms, raw, probes: skip.n }, null, 2));
 } else {
   const split = Object.entries(platforms)
     .map(([p, n]) => `${p} ${n}`)
     .join(", ");
-  console.log(`${total} installed${split ? ` (${split})` : ""}`);
+  const note = skip.n ? `  [raw ${raw}, ${skip.n} rules probe excluded]` : "";
+  console.log(`${total} installed${split ? ` (${split})` : ""}${note}`);
 }
