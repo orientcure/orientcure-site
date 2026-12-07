@@ -121,7 +121,7 @@
 }
 .oc-pkg__opt:focus-visible { outline: 2px solid var(--oc-green-800); outline-offset: 2px; }
 .oc-pkg__covers {
-  flex-basis: 100%;
+  flex: 0 0 100%;
   font-size: 14px;
   font-weight: 700;
   color: var(--oc-green-800);
