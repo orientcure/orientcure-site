@@ -352,46 +352,55 @@ export function planSends({ state, now, candidates }) {
   }
 
   const chosen = [];
+  let used = 0;
+  const left = () => MAX_PER_DAY - (Number(st.count) || 0) - used;
+  const tooSoon = () => {
+    if (lastMin == null) return false;
+    const diff = now.minutes - lastMin;
+    return diff >= 0 && diff < MIN_GAP_MIN;
+  };
+  const weightOf = (c) => (c.type === "offers" ? (c.items || []).length : 1);
+  const hold = (c, why) => {
+    notes.push(`${c.type}: ${why}, held for a later run`);
+  };
+
   for (const c of candidates) {
     if (c.type === "market") {
       if (c.hash && c.hash === st.marketHash) {
         notes.push("market: prices unchanged since last push, skipped");
         continue;
       }
-      chosen.push(c);
-      continue;
-    }
-    if (c.type === "news") {
+    } else if (c.type === "news") {
       if (!c.items || !c.items.length) {
         notes.push("news: nothing new, skipped");
         continue;
       }
-      chosen.push(c);
-      continue;
-    }
-    if (c.type === "offers") {
+    } else if (c.type === "offers") {
       if (!c.items || !c.items.length) {
         notes.push("offers: nothing new, skipped");
         continue;
       }
-      chosen.push(c);
+    }
+
+    /* The ceiling is the same for every kind: quiet hours, the gap since the
+       last push, and the daily cap. A held message is not marked as sent, so
+       the next run picks it up again instead of losing it. */
+    if (isQuiet(now.minutes)) {
+      hold(c, "quiet hours");
       continue;
     }
-    if (c.type === "ad") {
-      if (isQuiet(now.minutes)) {
-        notes.push("ad: quiet hours, skipped");
-        continue;
-      }
-      if (st.count >= MAX_PER_DAY) {
-        notes.push(`ad: daily cap ${MAX_PER_DAY} already reached, skipped`);
-        continue;
-      }
-      if (lastMin != null && now.minutes - lastMin < MIN_GAP_MIN) {
-        notes.push("ad: less than 90 minutes since the last push, skipped");
-        continue;
-      }
-      chosen.push(c);
+    if (tooSoon()) {
+      hold(c, `under ${MIN_GAP_MIN} minutes since the last push`);
+      continue;
     }
+    const weight = weightOf(c);
+    if (weight > left()) {
+      hold(c, `daily cap ${MAX_PER_DAY} reached`);
+      continue;
+    }
+
+    chosen.push(c);
+    used += weight;
   }
 
   return { messages: chosen, state: st, notes };

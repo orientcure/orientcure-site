@@ -297,7 +297,9 @@ if (wantOffers) {
     keys.push(key);
     items.push({ factory: (lang) => buildOfferProduct(p, lang) });
   }
-  candidates.push({ type: "offers", items, keys });
+  /* One offer per run at most: several offers going live together must not
+     arrive as a burst. The rest stay unseen and go out on later runs. */
+  if (items.length) candidates.push({ type: "offers", items: [items[0]], keys: [keys[0]] });
 }
 
 /* The ad is the only thing that can be skipped, so it is added last. */

@@ -154,12 +154,49 @@ r = planSends({
 });
 ok("ad respects the two hour gap", r.messages.length === 0, r.notes.join("; "));
 
+const newsCand = { type: "news", items: [news.items[0]], keys: ["k"], factory: (l) => buildNews([news.items[0]], l) };
+
 r = planSends({
   state: { ...baseState, count: 4, day: "2026-12-08" },
   now: at(6, 5),
-  candidates: [mk("new"), { type: "news", items: [news.items[0]], keys: ["k"], factory: (l) => buildNews([news.items[0]], l) }],
+  candidates: [mk("new"), newsCand],
 });
-ok("market and news still send on a full day", r.messages.length === 2);
+ok("a full day holds market and news too", r.messages.length === 0, r.notes.join("; "));
+
+r = planSends({
+  state: { ...baseState, count: 2, day: "2026-12-08" },
+  now: at(6, 5),
+  candidates: [mk("new"), newsCand],
+});
+ok("market and news send while the day has room", r.messages.length === 2, r.notes.join("; "));
+
+r = planSends({
+  state: { ...baseState, count: 3, day: "2026-12-08" },
+  now: at(6, 5),
+  candidates: [mk("new"), newsCand],
+});
+ok("only one more fits when the day has one slot left", r.messages.length === 1, r.notes.join("; "));
+
+r = planSends({
+  state: { ...baseState, count: 0, day: "2026-12-08" },
+  now: at(23, 10),
+  candidates: [mk("new"), newsCand],
+});
+ok("quiet hours hold market and news too", r.messages.length === 0, r.notes.join("; "));
+
+r = planSends({
+  state: { ...baseState, count: 1, day: "2026-12-08", lastSentAt: new Date("2026-12-08T04:20:00Z").toISOString() },
+  now: at(6, 50), // 06:50 Cairo, thirty minutes after the 06:20 push
+  candidates: [mk("new"), newsCand],
+});
+ok("the gap holds market and news too", r.messages.length === 0, r.notes.join("; "));
+
+r = planSends({
+  state: { ...baseState, count: 3, day: "2026-12-07", lastSentAt: new Date("2026-12-07T18:00:00Z").toISOString() },
+  now: at(6, 5),
+  candidates: [mk("new")],
+});
+ok("yesterday's last push does not block this morning", r.messages.length === 1 && r.state.count === 0, r.notes.join("; "));
 
 r = planSends({ state: { ...baseState, day: "2026-12-07", count: 4, slots: ["12:30"] }, now: at(6, 5), candidates: [mk("new")] });
 ok("a new day resets the counters", r.state.count === 0 && r.state.slots.length === 0);
@@ -283,6 +320,13 @@ e = run({ MODE: "test", CHANGED: "" });
 ok("test mode only reaches the test device", (e.out.match(/\[dry\]/g) || []).length === 1, e.out);
 ok("test mode does not move the counters", JSON.parse(fs.readFileSync(path.join(tmp, "data/push-state.json"), "utf8")).count === 1);
 
+/* Two hours on, so the ninety minute gap has cleared. */
+{
+  const f = path.join(tmp, "data/push-state.json");
+  const s2 = JSON.parse(fs.readFileSync(f, "utf8"));
+  s2.lastSentAt = new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString();
+  fs.writeFileSync(f, JSON.stringify(s2, null, 2) + "\n");
+}
 e = run({ MODE: "news", CHANGED: "" });
 ok("news run sends once per language", (e.out.match(/\[dry\]/g) || []).length === 2, e.out);
 
