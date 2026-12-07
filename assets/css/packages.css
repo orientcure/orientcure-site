@@ -150,6 +150,11 @@
   padding-block: 6px;
 }
 
-.oc-pkgtable__dose { display: block; font-weight: 600; color: var(--oc-green-900); }
+.oc-pkgtable__dose { display: block; font-weight: 600; color: var(--oc-green-900); white-space: nowrap; }
 .oc-pkgtable__water { display: block; font-size: 13px; color: var(--oc-muted); margin-block-start: 2px; white-space: normal; }
 .oc-pkgtable__na { color: var(--oc-muted); }
+
+@media (max-width: 640px) {
+  .oc-pkgtable th, .oc-pkgtable td { padding: 10px 8px; font-size: 13.5px; }
+  .oc-pkgtable__water { font-size: 12px; }
+}
