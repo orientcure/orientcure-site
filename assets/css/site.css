@@ -1445,8 +1445,8 @@ html[lang="en"] .oc-foot h2 { letter-spacing: 0.1em; text-transform: uppercase; 
   object-fit: contain;
   mix-blend-mode: normal;
 }
-/* entero-guard-plus: its old photo is not background-matched, so it keeps multiply */
-.oc-prod__photo img[src*="entero-guard-plus"] { mix-blend-mode: multiply; }
+/* entero-guard-plus: the retired v3 cut-out is not background-matched, so it keeps multiply; the new -photo is levelled to the card */
+.oc-prod__photo img[src*="entero-guard-plus-v3"] { mix-blend-mode: multiply; }
 .oc-prod__tag {
   position: absolute;
   inset-block-start: 12px;

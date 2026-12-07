@@ -45,7 +45,7 @@
   }
   function injectCss() {
     if ($("link[data-lp]")) return;
-    var l = el("link"); l.rel = "stylesheet"; l.href = ROOT + "assets/css/live-products.css?v=3"; l.setAttribute("data-lp", "1");
+    var l = el("link"); l.rel = "stylesheet"; l.href = ROOT + "assets/css/live-products.css?v=4"; l.setAttribute("data-lp", "1");
     document.head.appendChild(l);
   }
 

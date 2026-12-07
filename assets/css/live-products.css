@@ -20,5 +20,5 @@
 
 /* photo slide: hero master is painted #F7F5F0 to match the card, so no multiply */
 .oc-gallery__slide--photo img{mix-blend-mode:normal}
-/* entero-guard-plus keeps multiply on its photo slide: its photo is not background-matched */
-.oc-gallery__slide--photo img[src*="entero-guard-plus"]{mix-blend-mode:multiply}
+/* the retired entero-guard-plus v3 cut-out keeps multiply on its photo slide: not background-matched */
+.oc-gallery__slide--photo img[src*="entero-guard-plus-v3"]{mix-blend-mode:multiply}
