@@ -1,5 +1,6 @@
 /* Renders the customer reviews block on product pages from data/reviews.json.
-   A product with no reviews renders nothing: no box, no empty state, only the invite button. */
+   The section ships hidden and is only revealed for a product with at least one review,
+   so a product with no reviews shows nothing at all, invite button included. */
 (function () {
   var secs = document.querySelectorAll('.oc-rev[data-rev-slug]');
   if (!secs.length) return;
@@ -34,11 +35,7 @@
     var panel = sec.querySelector('.oc-rev__panel');
     var ul = sec.querySelector('.oc-rev__list');
     if (!panel || !ul) return;
-    if (!Array.isArray(list) || !list.length) {
-      sec.classList.add('oc-rev--empty');
-      panel.hidden = true;
-      return;
-    }
+    if (!Array.isArray(list) || !list.length) return;
     var sum = 0;
     list.forEach(function (r) { sum += Number(r.rating) || 0; });
     var avg = Math.round((sum / list.length) * 10) / 10;
@@ -97,6 +94,7 @@
       ul.appendChild(li);
     });
     panel.hidden = false;
+    sec.hidden = false;
   }
 
   secs.forEach(function (sec) {
