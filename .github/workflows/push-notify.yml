@@ -1,0 +1,78 @@
+name: Push notifications
+
+# Sends the notifications customers opted into. Nothing here touches the site
+# itself: if this workflow fails, every page keeps working exactly as before.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/market-prices.json"
+      - "data/news.json"
+      - "data/vouchers.json"
+      - "data/products.json"
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "auto | test | market | news | offers | ad"
+        required: false
+        default: "auto"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: push-notify
+  cancel-in-progress: false
+
+jobs:
+  send:
+    if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, '[push-state]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install the web push client
+        run: npm install --no-save --no-package-lock web-push@3.6.7
+
+      - name: Which data files changed
+        id: changed
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            echo "files=$(git diff --name-only HEAD^ HEAD | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+          else
+            echo "files=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Send
+        id: send
+        env:
+          OC_FIREBASE: ${{ secrets.OC_FIREBASE }}
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          VAPID_SUBJECT: ${{ secrets.VAPID_SUBJECT }}
+          MODE: ${{ github.event.inputs.mode || 'auto' }}
+          CHANGED: ${{ steps.changed.outputs.files }}
+        run: node tools/push/send.mjs
+
+      - name: Save the counters
+        if: steps.send.outputs.changed == 'true'
+        run: |
+          git config user.name "orientcure-push-bot"
+          git config user.email "push-bot@users.noreply.github.com"
+          git add data/push-state.json
+          git commit -m "[push-state] $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          for i in 1 2 3; do
+            if git push; then break; fi
+            git pull --rebase --autostash
+            sleep 3
+          done
