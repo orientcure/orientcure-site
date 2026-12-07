@@ -129,3 +129,12 @@
   border-radius: 8px;
   padding: 6px 10px;
 }
+.oc-pkg__cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1200 / 900;
+  object-fit: cover;
+  border-radius: calc(var(--oc-radius) - 4px);
+  background: var(--oc-mint, #eaf3ee);
+  margin-block-end: 4px;
+}
