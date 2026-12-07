@@ -24,5 +24,26 @@ service cloud.firestore {
 
       allow update: if false;
     }
+
+    // Devices that opened the site as an installed app. One document per
+    // device, written once, never updated: the id is random and stays the same
+    // on that device, so a repeat open lands on the same document and changes
+    // nothing. The only things stored are the first time and a coarse platform
+    // word. No IP, no user agent, nothing that identifies a person.
+    match /installs/{docId} {
+
+      allow create: if request.auth == null
+        && docId.matches('^[0-9a-f]{32}$')
+        && request.resource.data.keys().hasOnly(['first', 'platform'])
+        && request.resource.data.platform is string
+        && request.resource.data.platform in ['android', 'ios', 'other']
+        && request.resource.data.first is timestamp;
+
+      // Only the sender account can read or count them. The site never can.
+      allow read: if request.auth != null
+        && request.auth.token.email == 'push-bot-7f3a91c2@orientcure.site';
+
+      allow update, delete: if false;
+    }
   }
 }

@@ -22,6 +22,62 @@
 
   function run() {
     var CFG = window.OC_PUSH_CONFIG || {};
+
+    /* ------------------------------------------------------- install count */
+    /* Counted only when the site is opened as an installed app, which is the
+       honest meaning of "installed and used": a browser tab never counts, and a
+       repeat open cannot count twice because the document id is fixed per
+       device. Nothing personal is sent: a random id, one coarse platform word
+       and the first time. Deferred, silent, and never on the render path. */
+    function countInstall() {
+      try {
+        if (!CFG.projectId) return;
+        var standalone =
+          (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+          navigator.standalone === true;
+        if (!standalone) return;
+        var id = null;
+        try { id = localStorage.getItem("oc_dev"); } catch (e) { return; }
+        if (!id) {
+          try {
+            var buf = new Uint8Array(16);
+            (window.crypto || window.msCrypto).getRandomValues(buf);
+            id = Array.prototype.map
+              .call(buf, function (n) { return ("0" + n.toString(16)).slice(-2); })
+              .join("");
+            localStorage.setItem("oc_dev", id);
+          } catch (e2) { return; }
+        }
+        var ua = navigator.userAgent || "";
+        var platform = /Android/i.test(ua) ? "android" : /iPad|iPhone|iPod/.test(ua) ? "ios" : "other";
+        var url =
+          "https://firestore.googleapis.com/v1/projects/" + CFG.projectId +
+          "/databases/(default)/documents/" + (CFG.installs || "installs") +
+          "?documentId=" + id + "&key=" + CFG.apiKey;
+        fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          keepalive: true,
+          body: JSON.stringify({
+            fields: {
+              first: { timestampValue: new Date().toISOString() },
+              platform: { stringValue: platform }
+            }
+          })
+        }).catch(function () {});
+      } catch (e) {
+        /* counting is never allowed to affect the page */
+      }
+    }
+
+    try {
+      if (window.requestIdleCallback) {
+        window.requestIdleCallback(function () { countInstall(); }, { timeout: 4000 });
+      } else {
+        setTimeout(countInstall, 1500);
+      }
+    } catch (e) {}
+
     if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return;
     if (!window.isSecureContext) return;
     if (!CFG.projectId || !CFG.vapid) return;
