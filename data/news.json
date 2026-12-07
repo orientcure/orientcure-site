@@ -1,6 +1,33 @@
 {
-  "updated_at": "2026-12-07T06:05:00+02:00",
+  "updated_at": "2026-12-07T18:07:00+02:00",
   "items": [
+    {
+      "title_ar": "شعبة الدواجن: تحركات لفتح أسواق إفريقية وعراقية أمام البيض المخصب ومنتجات الدواجن",
+      "title_en": "Poultry division: talks under way to open African and Iraqi markets for hatched eggs and poultry products",
+      "body_ar": "قال راضي أحمد، عضو شعبة الدواجن، إن المباحثات مستمرة للتعاقد مع عدد من الدول الإفريقية والعراق لفتح أسواق تصديرية جديدة أمام البيض المخصب ومنتجات الدواجن المصرية. وأوضح أن التحركات تأتي في إطار التوسع في تصدير منتجات القطاع وفتح أسواق خارجية جديدة أمام المنتج المصري، بما يدعم زيادة الصادرات وفرص نمو القطاع خلال الفترة المقبلة.",
+      "body_en": "Rady Ahmed, a member of the poultry division, said talks are continuing to conclude deals with several African countries and Iraq to open new export markets for hatched eggs and Egyptian poultry products. He said the moves aim to widen poultry exports and open new foreign markets to Egyptian product, supporting export growth and the sector's expansion.",
+      "source": "القاهرة 24",
+      "source_url": "https://www.cairo24.com/2542564",
+      "date": "2026-12-07"
+    },
+    {
+      "title_ar": "اتحاد منتجي الدواجن يقترب من قروض تشغيلية بفائدة ميسرة من البنك الزراعي",
+      "title_en": "Poultry producers' union nears soft-interest operating loans from the Agricultural Bank",
+      "body_ar": "كشف المهندس محمود العناني، رئيس مجلس إدارة الاتحاد العام لمنتجي الدواجن، عن تحركات مع وزارة الزراعة والبنك الزراعي المصري لتوفير قروض تشغيلية بفائدة ميسرة لمساندة أنشطة الإنتاج الداجني بدلًا من القروض التجارية، في ظل خسائر يتعرض لها المربون لأن أسعار البيع أقل من تكلفة الإنتاج، ونقص السيولة اللازمة لتمويل دورات التربية الجديدة. وقال إن الخسائر تصل إلى 14 جنيهًا للكيلو.",
+      "body_en": "Mahmoud El-Anani, chairman of the general union of poultry producers, said the union is working with the agriculture ministry and the Agricultural Bank of Egypt to arrange operating loans at soft interest to support poultry production instead of commercial loans. Farmers are losing money because selling prices sit below production cost, and they lack the cash to fund new rearing cycles; he put the loss at up to EGP 14 per kilo.",
+      "source": "جريدة المال",
+      "source_url": "https://almalnews.com/2152093/%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF-%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%AC%D9%86-%D9%8A%D9%82%D8%AA%D8%B1%D8%A8-%D9%85%D9%86-%D8%AA%D9%88%D9%81%D9%8A%D8%B1-%D9%82%D8%B1%D9%88%D8%B6-%D8%AA%D8%B4%D8%BA%D9%8A%D9%84%D9%8A%D8%A9/",
+      "date": "2026-12-07"
+    },
+    {
+      "title_ar": "شعبة الدواجن: الفحص البيطري قبل نقل الطيور شرط لمنع انتشار إنفلونزا الطيور",
+      "title_en": "Poultry division: veterinary testing before moving birds is essential to curb bird flu",
+      "body_ar": "أكد راضي أحمد، عضو شعبة الدواجن، أهمية الالتزام بالاشتراطات البيطرية المنظمة لنقل الدواجن الحية من المزارع إلى المجازر والمحلات، مشيرًا إلى أن المنظومة تتطلب إجراءات الفحص البيطري والمعملي والحصول على التصاريح اللازمة قبل النقل، للتأكد من خلو الطيور من الأمراض الوبائية وعلى رأسها إنفلونزا الطيور H5 وH9، مع استمرار التنسيق بين المزارع والهيئة العامة للخدمات البيطرية لحماية الثروة الداجنة والصحة العامة.",
+      "body_en": "Rady Ahmed, a member of the poultry division, stressed that live poultry must move from farms to slaughterhouses and shops under veterinary rules: laboratory and veterinary testing plus the required permits before transport, to confirm birds are free of epidemic disease, above all H5 and H9 bird flu. He called for continued coordination between farms and the General Authority for Veterinary Services to protect the national flock and public health.",
+      "source": "القاهرة 24",
+      "source_url": "https://www.cairo24.com/2542594",
+      "date": "2026-12-07"
+    },
     {
       "title_ar": "طلب إحاطة بالبرلمان لتسريع إنتاج بدائل محلية للأعلاف ووضع استراتيجية وطنية",
       "title_en": "Parliament interpellation urges faster work on local feed alternatives and a national strategy",
