@@ -8,7 +8,6 @@
      VAPID_PRIVATE_KEY
      VAPID_SUBJECT      mailto:...
      MODE               auto | test | market | news | offers | ad | articles
-     CHANGED            space separated list of files changed by the push (auto mode)
 */
 
 import fs from "node:fs";
@@ -83,7 +82,6 @@ function readArticles() {
 
 const cfg = JSON.parse(process.env.OC_FIREBASE || "{}");
 const MODE = (process.env.MODE || "auto").trim();
-const CHANGED = (process.env.CHANGED || "").split(/\s+/).filter(Boolean);
 const state = fs.existsSync(STATE_PATH) ? JSON.parse(fs.readFileSync(STATE_PATH, "utf8")) : {};
 
 const summary = [];
@@ -278,7 +276,10 @@ function activeOffer(p) {
   return true;
 }
 
-const now = cairoNow();
+/* OC_NOW exists for the tests: they freeze the clock to a normal sending hour
+   instead of depending on the time of day the suite happens to run. Actions
+   never sets it. */
+const now = cairoNow(process.env.OC_NOW ? new Date(process.env.OC_NOW) : undefined);
 const today = state.day === now.day ? state : { ...state, day: now.day, count: 0, slots: [] };
 
 /* ------------------------------------------------------------- main flow */
@@ -322,15 +323,15 @@ if (MODE === "articles-baseline") {
   finish();
 }
 
-const wantMarket = MODE === "market" || (MODE === "auto" && CHANGED.some((f) => f.endsWith("market-prices.json")));
-const wantNews = MODE === "news" || (MODE === "auto" && CHANGED.some((f) => f.endsWith("news.json")));
-const wantOffers =
-  MODE === "offers" ||
-  (MODE === "auto" && CHANGED.some((f) => f.endsWith("vouchers.json") || f.endsWith("products.json")));
-const wantArticles =
-  MODE === "articles" ||
-  (MODE === "auto" &&
-    CHANGED.some((f) => f.startsWith("articles/") || f.startsWith("en/articles/")));
+/* Every kind is considered on every automatic run. What decides whether one
+   actually goes is the state file: the price hash, the news keys, the offer
+   keys, the article slugs. Gating the kinds on the changed files instead meant
+   a message held for the gap could only be picked up by another push to that
+   same file, so with a push and no later push it was lost. */
+const wantMarket = MODE === "market" || MODE === "auto";
+const wantNews = MODE === "news" || MODE === "auto";
+const wantOffers = MODE === "offers" || MODE === "auto";
+const wantArticles = MODE === "articles" || MODE === "auto";
 
 const candidates = [];
 
