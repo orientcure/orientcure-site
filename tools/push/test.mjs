@@ -171,7 +171,39 @@ r = planSends({
   now: at(6, 5),
   candidates: [mk("new"), newsCand],
 });
-ok("market and news send while the day has room", r.messages.length === 2, r.notes.join("; "));
+ok("one send per run: market goes, news is held even with room in the day", r.messages.length === 1 && r.messages[0].type === "market", r.notes.join("; "));
+
+r = planSends({
+  state: { ...baseState, count: 1, day: "2026-12-08", lastSentAt: new Date("2026-12-08T04:05:00Z").toISOString() },
+  now: at(9, 0), // 09:00 Cairo, nearly three hours after the 06:05 push
+  candidates: [mk("new"), newsCand],
+});
+ok("the market still wins when it is the only thing changed", r.messages.length === 1 && r.messages[0].type === "market", r.notes.join("; "));
+
+r = planSends({
+  state: { ...baseState, count: 1, day: "2026-12-08", lastSentAt: new Date("2026-12-08T04:05:00Z").toISOString() },
+  now: at(9, 0), // 09:00 Cairo, nearly three hours after the 06:05 push
+  candidates: [mk("old"), newsCand], // the prices are unchanged this time
+});
+ok("the held news goes out on a later run with nothing else pending", r.messages.length === 1 && r.messages[0].type === "news", r.notes.join("; "));
+
+r = planSends({
+  state: { ...baseState, count: 0, day: "2026-12-08" },
+  now: at(6, 5),
+  candidates: [
+    mk("new"),
+    newsCand,
+    { type: "ad", slot: "manual", rotationIndex: 0, factory: (l) => buildAd({ kind: "product", item: prod }, l) },
+  ],
+});
+ok("three kinds waiting at once still sends exactly one", r.messages.length === 1 && r.messages[0].type === "market", r.notes.join("; "));
+
+r = planSends({
+  state: { ...baseState, count: 1, day: "2026-12-08", lastSentAt: new Date("2026-12-08T04:05:00Z").toISOString() },
+  now: at(6, 20), // 06:20 Cairo, fifteen minutes after the market push
+  candidates: [mk("new"), newsCand],
+});
+ok("the gap between two pushes in one morning still holds", r.messages.length === 0, r.notes.join("; "));
 
 r = planSends({
   state: { ...baseState, count: 3, day: "2026-12-08" },
@@ -385,6 +417,12 @@ fs.writeFileSync(
 );
 fs.symlinkSync(path.join(ROOT, "node_modules"), path.join(tmp, "node_modules"));
 
+/* The sender reads the clock, so the tests freeze it to a normal sending hour:
+   09:00 Cairo today. Without this the suite passes in the afternoon and fails
+   at night on quiet hours, which says nothing about the code. */
+const TEST_NOW = new Date(Date.now() - (cairoNow().minutes - 9 * 60) * 60000);
+ok("the frozen clock reads 09:00 Cairo", cairoNow(TEST_NOW).minutes === 9 * 60, cairoNow(TEST_NOW).minutes);
+
 function run(env) {
   const out = path.join(tmp, "gh_out");
   fs.writeFileSync(out, "");
@@ -404,6 +442,7 @@ function run(env) {
       VAPID_PRIVATE_KEY: privateKey,
       VAPID_SUBJECT: "mailto:test@example.com",
       OC_DRY: "1",
+      OC_NOW: TEST_NOW.toISOString(),
       GITHUB_OUTPUT: out,
       ...env,
     },
@@ -433,7 +472,7 @@ ok("test mode does not move the counters", JSON.parse(fs.readFileSync(path.join(
 {
   const f = path.join(tmp, "data/push-state.json");
   const s2 = JSON.parse(fs.readFileSync(f, "utf8"));
-  s2.lastSentAt = new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString();
+  s2.lastSentAt = new Date(TEST_NOW.getTime() - 2 * 60 * 60 * 1000).toISOString();
   fs.writeFileSync(f, JSON.stringify(s2, null, 2) + "\n");
 }
 e = run({ MODE: "news", CHANGED: "" });
@@ -447,7 +486,8 @@ fs.writeFileSync(
   JSON.stringify({ ...baseState, marketHash: "", news: [], day: "" }, null, 2),
 );
 e = run({ MODE: "auto", CHANGED: "data/market-prices.json data/news.json" });
-ok("a publish that changes both sends both", (e.out.match(/\[dry\]/g) || []).length === 4, e.out);
+ok("a publish that changes two kinds sends only the first", (e.out.match(/\[dry\]/g) || []).length === 2, e.out);
+ok("and holds the second for the next run", e.out.includes("news: under 90 minutes since the last push, held"), e.out);
 
 /* --- articles, end to end, through the real sender --- */
 const statePath = path.join(tmp, "data/push-state.json");
@@ -456,8 +496,8 @@ const writeSt = (patch) => {
   fs.writeFileSync(statePath, JSON.stringify({ ...cur, ...patch }, null, 2) + "\n");
 };
 const clearGap = () =>
-  writeSt({ lastSentAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString() });
-const today = cairoNow().day;
+  writeSt({ lastSentAt: new Date(TEST_NOW.getTime() - 2 * 60 * 60 * 1000).toISOString() });
+const today = cairoNow(TEST_NOW).day;
 
 const dated = articleSlugs
   .map((slug) => ({ slug, date: parseArticlePage(pageOf(slug, "ar"), slug, "ar").date }))
