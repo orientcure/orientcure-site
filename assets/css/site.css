@@ -1707,3 +1707,20 @@ html[lang="en"] .oc-foot h2 { letter-spacing: 0.1em; text-transform: uppercase; 
 .oc-job__benefits strong { color: var(--oc-ink); font-weight: 600; }
 .oc-jobs__cvnote { background: #fbf7ee; border-color: var(--oc-bronze-200); color: var(--oc-ink); }
 .oc-jobs .oc-empty .oc-btn { justify-self: center; }
+
+/* ---------- best-seller badge (sales label, distinct from the origin pill) ---------- */
+.oc-prod__tag--best {
+  inset-block-start: 38px;
+  background: linear-gradient(180deg, #f7d477 0%, #dfa522 100%);
+  color: #2b1d00;
+  border: 1px solid rgba(43, 29, 0, 0.16);
+  font-weight: 700;
+  z-index: 3;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+}
+.oc-badge--best {
+  background: linear-gradient(180deg, #f7d477 0%, #dfa522 100%);
+  color: #2b1d00;
+  border-color: rgba(43, 29, 0, 0.16);
+  font-weight: 700;
+}
