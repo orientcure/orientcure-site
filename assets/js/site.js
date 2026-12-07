@@ -905,6 +905,81 @@
   $$("[data-add]").forEach(function (b) {
     b.addEventListener("click", function () { addItem(b.getAttribute("data-add")); });
   });
+
+  /* ---------------------------------------------------------- ?add= link
+     An article's order button links here with the product already chosen:
+     /products/?add=tuxano,ocrint-plus. Every slug the products file knows goes
+     into the order at quantity 1 and the order drawer opens over the page, so
+     the reader lands on their order instead of an empty page they have to
+     search. A slug that is not a live product is dropped without a word, and an
+     item the order already holds keeps its own quantity. The parameter comes
+     off the address bar before anything else runs, so a refresh cannot add the
+     same product twice. */
+  function decodeSlug(v) {
+    try { return decodeURIComponent(String(v || "").replace(/\+/g, " ")); }
+    catch (e) { return ""; }
+  }
+  function takeAddParam() {
+    var parts = location.search.replace(/^\?/, "").split("&");
+    var slugs = [], kept = [];
+    parts.forEach(function (p) {
+      if (!p) return;
+      var i = p.indexOf("=");
+      var k = i < 0 ? p : p.slice(0, i);
+      if (k !== "add") { kept.push(p); return; }
+      decodeSlug(p.slice(i + 1)).split(",").forEach(function (s) {
+        s = s.trim().toLowerCase();
+        if (s) slugs.push(s);
+      });
+    });
+    if (!slugs.length) return [];
+    if (window.history && history.replaceState) {
+      try {
+        history.replaceState(null, "", location.pathname +
+          (kept.length ? "?" + kept.join("&") : "") + location.hash);
+      } catch (e) {}
+    }
+    return slugs;
+  }
+  function applyAdds(slugs) {
+    if (!drawer || !slugs.length) return;
+    var list = read();
+    slugs.forEach(function (id) {
+      var found = list.filter(function (i) { return i.id === id; })[0];
+      if (!found) list.push({ id: id, qty: 1, pack: 0 });
+    });
+    write(list);
+    refreshCount();
+    render();
+    openDrawer();
+    var body = $("[data-cart-body]", drawer);
+    if (body) body.scrollTop = 0;
+    try { drawer.scrollIntoView({ block: "nearest" }); }
+    catch (e) { try { drawer.scrollIntoView(); } catch (e2) {} }
+  }
+  function addKnown(slugs, live) {
+    var ok = {};
+    if (live && live.length) {
+      live.forEach(function (p) {
+        if (p && typeof p.slug === "string" && !p.hidden) ok[p.slug] = true;
+      });
+    } else {
+      Object.keys(META).forEach(function (k) { ok[k] = true; });
+    }
+    applyAdds(slugs.filter(function (s) { return ok[s] === true; }));
+  }
+  var WANTED = takeAddParam();
+  if (WANTED.length && drawer) {
+    if (window.fetch) {
+      fetch(ROOT + "data/products.json", { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { addKnown(WANTED, d && d.products); })
+        .catch(function () { addKnown(WANTED, null); });
+    } else {
+      addKnown(WANTED, null);
+    }
+  }
+
   refreshCount();
   render();
 
