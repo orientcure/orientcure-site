@@ -1,0 +1,23 @@
+/* Customer reviews on product pages. Rendered at load time by reviews.js from data/reviews.json.
+   Nothing here shows unless the product has at least one review; only the invite button always shows. */
+.oc-rev{padding-block:clamp(30px,4vw,52px)}
+.oc-rev--empty{padding-block:clamp(20px,2.6vw,30px)}
+.oc-rev__panel{display:block}
+.oc-rev__panel[hidden]{display:none}
+.oc-rev__top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;margin-block-end:18px}
+.oc-rev__title{margin:0;font-size:clamp(1.2rem,1.05rem + .55vw,1.45rem);color:var(--oc-green-900,#072b25)}
+.oc-rev__score{display:inline-flex;align-items:center;gap:10px;padding:7px 15px;background:var(--oc-white,#fff);border:1px solid var(--oc-line,#e3dfd5);border-radius:999px}
+.oc-rev__stars{position:relative;display:inline-block;direction:ltr;font-size:17px;line-height:1;letter-spacing:2px;color:#dcd6c8;white-space:nowrap}
+.oc-rev__stars-fill{position:absolute;inset-block-start:0;inset-inline-start:0;overflow:hidden;white-space:nowrap;color:var(--oc-bronze,#a9762f)}
+.oc-rev__avg{font-size:16px;font-weight:700;color:var(--oc-green-900,#072b25)}
+.oc-rev__count{font-size:13.5px;color:var(--oc-muted,#5a6b65)}
+.oc-rev__list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0;padding:0;list-style:none}
+@media (min-width:820px){.oc-rev__list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.oc-rev__item{display:flex;flex-direction:column;gap:8px;padding:16px 18px;background:var(--oc-white,#fff);border:1px solid var(--oc-line,#e3dfd5);border-radius:var(--oc-radius,16px);box-shadow:var(--oc-shadow)}
+.oc-rev__itemhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.oc-rev__itemstars{direction:ltr;font-size:15px;line-height:1;letter-spacing:2px;color:var(--oc-bronze,#a9762f)}
+.oc-rev__date{font-size:13px;color:var(--oc-muted,#5a6b65)}
+.oc-rev__text{margin:0;font-size:15.5px;line-height:1.9;color:var(--oc-ink-2,#3b4f49)}
+.oc-rev__name{margin:0;font-size:14px;font-weight:600;color:var(--oc-green-900,#072b25)}
+.oc-rev__cta{display:flex;justify-content:center;margin-block-start:18px}
+.oc-rev--empty .oc-rev__cta{margin-block-start:0}
