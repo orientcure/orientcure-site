@@ -34,7 +34,7 @@
       var base = Number(r.egp), now = base, off = false;
       if (o && o.type === "percent" && o.value > 0 && o.value < 100) { now = Math.round(base * (100 - o.value) / 100); off = true; }
       if (o && o.type === "price" && o.packs && Number(o.packs[i]) > 0 && Number(o.packs[i]) < base) { now = Number(o.packs[i]); off = true; }
-      return { pack: AR ? r.pack_ar : r.pack_en, base: base, now: now, off: off };
+      return { pack: AR ? r.pack_ar : r.pack_en, base: base, now: now, off: off, oos: !!r.out_of_stock };
     });
   }
   function offerLabel(p) {
@@ -43,9 +43,11 @@
     if (o.type === "percent") l += " " + (AR ? "−" : "-") + o.value + "%";
     return l;
   }
+  function oosText() { return AR ? "نفذت الكمية" : "Out of stock"; }
+
   function injectCss() {
     if ($("link[data-lp]")) return;
-    var l = el("link"); l.rel = "stylesheet"; l.href = ROOT + "assets/css/live-products.css?v=4"; l.setAttribute("data-lp", "1");
+    var l = el("link"); l.rel = "stylesheet"; l.href = ROOT + "assets/css/live-products.css?v=5"; l.setAttribute("data-lp", "1");
     document.head.appendChild(l);
   }
 
@@ -65,23 +67,29 @@
     var lt = $(".oc-prod__latin-line", card); if (lt) lt.textContent = p.latin || lat;
     var tag = $(".oc-prod__tag", card); if (tag) tag.textContent = txt(p, "origin") || tag.textContent;
     var rows = priceRows(p);
+    var avail = rows.filter(function (r) { return !r.oos; });
     var pr = $(".oc-prod__price", card);
     if (pr && rows.length) {
       var from = $(".oc-prod__from", pr), cur = $(".oc-prod__cur", pr);
-      var min = rows.reduce(function (m, r) { return r.now < m.now ? r : m; }, rows[0]);
       pr.textContent = "";
-      if (from) pr.appendChild(from);
-      pr.appendChild(document.createTextNode(" "));
-      if (min.off) { var old = el("s", "oc-lp-old", fmt(Math.min.apply(null, rows.map(function (r) { return r.base; })))); pr.appendChild(old); pr.appendChild(document.createTextNode(" ")); }
-      pr.appendChild(document.createTextNode(fmt(min.now) + " "));
-      if (cur) pr.appendChild(cur);
+      if (!avail.length) {
+        /* every pack is out of stock: the card says so instead of a price */
+        pr.appendChild(el("span", "oc-lp-oos oc-lp-oos--card", oosText()));
+      } else {
+        var min = avail.reduce(function (m, r) { return r.now < m.now ? r : m; }, avail[0]);
+        if (from) pr.appendChild(from);
+        pr.appendChild(document.createTextNode(" "));
+        if (min.off) { var old = el("s", "oc-lp-old", fmt(Math.min.apply(null, avail.map(function (r) { return r.base; })))); pr.appendChild(old); pr.appendChild(document.createTextNode(" ")); }
+        pr.appendChild(document.createTextNode(fmt(min.now) + " "));
+        if (cur) pr.appendChild(cur);
+      }
     }
     var pk = $(".oc-prod__packs", card);
-    if (pk && rows.length) pk.textContent = rows.map(function (r) { return r.pack; }).join(" · ");
+    if (pk && rows.length) pk.textContent = (avail.length ? avail : rows).map(function (r) { return r.pack; }).join(" · ");
     $$(".oc-lp-badge", card).forEach(function (b) { b.remove(); });
     var lab = offerLabel(p);
     if (lab && pa) { var b = el("span", "oc-lp-badge", lab); pa.appendChild(b); }
-    $$("[data-add]", card).forEach(function (b) { b.setAttribute("data-add", p.slug); });
+    $$("[data-add]", card).forEach(function (b) { b.setAttribute("data-add", p.slug); if (!avail.length) { b.disabled = true; b.setAttribute("aria-disabled", "true"); } });
   }
 
   function cardsPage(products) {
@@ -134,8 +142,10 @@
       tb.textContent = "";
       priceRows(p).forEach(function (r) {
         var tr = el("tr"), a = el("td", null, r.pack), b = el("td");
+        if (r.oos) tr.className = "oc-lp-oos-row";
         if (r.off) { b.appendChild(el("s", "oc-lp-old", fmt(r.base))); b.appendChild(document.createTextNode(" ")); }
         b.appendChild(el("strong", null, fmt(r.now))); b.appendChild(document.createTextNode(" ")); b.appendChild(el("span", null, cur));
+        if (r.oos) b.appendChild(el("span", "oc-lp-oos", oosText()));
         tr.appendChild(a); tr.appendChild(b); tb.appendChild(tr);
       });
     }
@@ -149,7 +159,8 @@
       if (offerActive(p.offer) && p.offer.ends) box.textContent += (AR ? " — حتى " : " - until ") + p.offer.ends;
       var tbl = $(".oc-prices"); if (tbl) tbl.parentNode.insertBefore(box, tbl);
     }
-    $$(".oc-pd [data-add]").forEach(function (b) { b.setAttribute("data-add", p.slug); });
+    var anyAvail = priceRows(p).some(function (r) { return !r.oos; });
+    $$(".oc-pd [data-add]").forEach(function (b) { b.setAttribute("data-add", p.slug); if (!anyAvail) { b.disabled = true; b.setAttribute("aria-disabled", "true"); } });
     var ph = $(".oc-pd__photo");
     if (ph && !$(".oc-lp-badge", ph) && lab) ph.appendChild(el("span", "oc-lp-badge", lab));
     buildGallery(p);

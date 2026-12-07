@@ -334,7 +334,7 @@
     var list = read();
     var found = list.filter(function (i) { return i.id === id; })[0];
     if (found) { found.qty = Math.min(999, (found.qty || 1) + 1); }
-    else { list.push({ id: id, qty: 1, pack: 0 }); }
+    else { var rows0 = rowsOf(id); list.push({ id: id, qty: 1, pack: pickIndex(rows0, 0) }); }
     write(list);
     refreshCount();
     render();
@@ -370,7 +370,7 @@
               if (o && o.type === "price" && o.packs && Number(o.packs[i]) > 0 && Number(o.packs[i]) < base) {
                 now = Number(o.packs[i]); off = true;
               }
-              return { ar: r.pack_ar || "", en: r.pack_en || "", egp: now, base: base, off: off };
+              return { ar: r.pack_ar || "", en: r.pack_en || "", egp: now, base: base, off: off, oos: !!r.out_of_stock };
             });
           });
         }
@@ -380,12 +380,18 @@
       .catch(function () { PRICES = {}; });
   }
   function rowsOf(id) { return (PRICES && PRICES[id]) || []; }
+  function pickIndex(rows, want) {
+    var i = Number(want) || 0;
+    if (rows[i] && !rows[i].oos) return i;
+    for (var k = 0; k < rows.length; k++) { if (!rows[k].oos) return k; }
+    return 0;
+  }
   function rowOf(item) {
     var rows = rowsOf(item.id);
     if (!rows.length) return null;
-    var i = Number(item.pack) || 0;
-    return rows[i] || rows[0] || null;
+    return rows[pickIndex(rows, item.pack)] || rows[0] || null;
   }
+  function oosText() { return AR ? "نفذت الكمية" : "Out of stock"; }
   function packLabel(row) {
     if (!row) return "";
     var l = AR ? row.ar : row.en;
@@ -677,20 +683,21 @@
         itemsEl.innerHTML = list.map(function (item) {
           var m = META[item.id] || {};
           var rows = rowsOf(item.id);
-          var row = rowOf(item);
+          var pick = pickIndex(rows, item.pack);
+          var row = rows.length ? rows[pick] || null : null;
           var qty = item.qty || 1;
           var packHtml = "";
           if (rows.length > 1) {
             packHtml = '<label class="oc-cart__pack"><span>' + esc(T.packLabel) + "</span>" +
               '<select class="oc-select" data-pack="' + esc(item.id) + '">' +
               rows.map(function (r, i) {
-                return '<option value="' + i + '"' + (i === (Number(item.pack) || 0) ? " selected" : "") + ">" +
-                  esc(packLabel(r) + " — " + money(r.egp)) + "</option>";
+                return '<option value="' + i + '"' + (i === pick ? " selected" : "") + (r.oos ? " disabled" : "") + ">" +
+                  esc(packLabel(r) + " — " + money(r.egp) + (r.oos ? " — " + oosText() : "")) + "</option>";
               }).join("") + "</select></label>";
           } else if (row) {
-            packHtml = '<div class="oc-cart__packlabel">' + esc(packLabel(row) + " · " + money(row.egp)) + "</div>";
+            packHtml = '<div class="oc-cart__packlabel">' + esc(packLabel(row) + (row.oos ? " — " + oosText() : " · " + money(row.egp))) + "</div>";
           }
-          var sumHtml = row && row.egp
+          var sumHtml = row && row.egp && !row.oos
             ? '<div class="oc-cart__linesum">' + esc(money(qty * row.egp)) + "</div>" : "";
           return '<div class="oc-cart__item"><div class="oc-cart__item-head"><div>' +
             '<div class="oc-cart__item-name">' + esc(AR ? m.ar || item.id : m.en || item.id) +

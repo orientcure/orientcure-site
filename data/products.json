@@ -619,7 +619,8 @@
     {
      "pack_ar": "لتر",
      "pack_en": "1 L",
-     "egp": 4700
+     "egp": 4700,
+     "out_of_stock": true
     }
    ],
    "image": "../products-2000/seramune-photo.webp",
@@ -1065,7 +1066,8 @@
     {
      "pack_ar": "لتر",
      "pack_en": "1 L",
-     "egp": 3000
+     "egp": 3000,
+     "out_of_stock": true
     }
    ],
    "image": "../products-2000/kena-lectin-photo.webp",
@@ -1558,7 +1560,8 @@
     {
      "pack_ar": "نصف كيلو",
      "pack_en": "0.5 kg",
-     "egp": 1700
+     "egp": 1700,
+     "out_of_stock": true
     },
     {
      "pack_ar": "كيلو",

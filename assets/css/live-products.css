@@ -22,3 +22,10 @@
 .oc-gallery__slide--photo img{mix-blend-mode:normal}
 /* the retired entero-guard-plus v3 cut-out keeps multiply on its photo slide: not background-matched */
 .oc-gallery__slide--photo img[src*="entero-guard-plus-v3"]{mix-blend-mode:multiply}
+
+/* Out-of-stock packs (state comes from data/products.json: "out_of_stock": true) */
+.oc-lp-oos{display:inline-block;font-size:12px;font-weight:600;color:#8a2f2f;background:#f7e4e4;border:1px solid #e9c9c9;border-radius:999px;padding:2px 8px;margin-inline-start:6px;white-space:nowrap;vertical-align:middle}
+.oc-prices tr.oc-lp-oos-row td{color:var(--oc-muted)}
+.oc-prices tr.oc-lp-oos-row td strong{color:var(--oc-muted)}
+.oc-prod__price .oc-lp-oos{margin-inline-start:0}
+.oc-btn[disabled],.oc-btn:disabled{opacity:.55;cursor:not-allowed;pointer-events:none}
