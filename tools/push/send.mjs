@@ -383,9 +383,20 @@ if (wantArticles) {
   const fresh = readArticles()
     .filter((a) => !seen.has(articleKey(a)))
     .sort((x, y) => String(x.date).localeCompare(String(y.date)) || x.slug.localeCompare(y.slug));
+  /* A page without a hook is held, not sent: a bare title is exactly what these
+     notifications are not for. It stays unseen, so it goes out once a hook
+     lands on the page instead of being lost. */
+  const ready = fresh.filter((a) => (a.hook_ar || "").trim() && (a.hook_en || "").trim());
+  const blocked = fresh.filter((a) => !ready.includes(a));
+  if (blocked.length) {
+    note(
+      `article: ${blocked.length} page(s) with no hook, held: ` +
+        blocked.map((a) => a.slug).join(", "),
+    );
+  }
   /* One article per run, oldest first, so a batch of new pages arrives in the
      order it was published and the rest wait for the next run. */
-  const next = fresh[0];
+  const next = ready[0];
   candidates.push({
     type: "article",
     items: next ? [next] : [],

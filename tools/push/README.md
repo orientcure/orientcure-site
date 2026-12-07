@@ -40,9 +40,11 @@ only ever writes `data/push-state.json`.
   alone, so a rebuild, a rewritten title or a corrected date never sends again.
 - The article message body is the article's hook, not its description: one
   short line written for the notification, read from
-  `<meta name="oc-push-hook" content="...">` in the page head, in the same
-  language as the page. Nothing is appended to it. A page without the tag
-  shows the title alone, and the description is never used as the body.
+  `<meta name="push-hook" content="...">` in the page head, in the same
+  language as the page. Nothing is appended to it, and the description is
+  never used as the body. A page without a hook is held rather than sent as a
+  bare title: it stays unseen and goes out once a hook lands, and the run
+  summary names it.
 - A cron every 30 minutes checks the two ad slots, 12:30 and 20:30 Cairo time.
   The ad is the only thing the cron can send: market, news and articles are
   decided from the files a push changed, and a cron run changes nothing.

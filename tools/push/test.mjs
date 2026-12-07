@@ -251,6 +251,18 @@ ok("an article is identified by its slug alone",
     articleKey({ slug: firstSlug, date: "2027-01-01", title_ar: "rewritten" }));
 
 /* The hook: one line written for the notification, and nothing else. */
+ok(
+  "every committed page carries a hook the sender can actually read",
+  articleSlugs.every((slug) => {
+    const a = parseArticlePage(pageOf(slug, "ar"), slug, "ar");
+    const b = parseArticlePage(pageOf(slug, "en"), slug, "en");
+    return a.hook.length > 5 && b.hook.length > 5;
+  }),
+  articleSlugs
+    .filter((slug) => !parseArticlePage(pageOf(slug, "ar"), slug, "ar").hook)
+    .join(", "),
+);
+
 const hooked = { ...rec, hook_ar: "عندك جمبورو في العنبر؟ المقال ده ليك", hook_en: "Gumboro in your house? This one is for you" };
 const hookedAr = buildArticle(hooked, "ar");
 const hookedEn = buildArticle(hooked, "en");
@@ -262,10 +274,12 @@ const bare = buildArticle({ ...rec, hook_ar: "", hook_en: "" }, "ar");
 ok("a page without a hook shows the title alone, not the description", bare.body === "", JSON.stringify(bare.body));
 ok("the description is never used as the body", !bare.body.includes(rec.desc_ar.slice(0, 20)));
 
-const hookPage = `<html><head><meta property="og:title" content="عنوان"><meta name="oc-push-hook" content="عندك مشكلة؟ المقال ده ليك"></head></html>`;
+const hookPage = `<html><head><meta property="og:title" content="عنوان"><meta name="push-hook" content="عندك مشكلة؟ المقال ده ليك"></head></html>`;
 const parsedHook = parseArticlePage(hookPage, "x", "ar");
 ok("the page carries the hook in its own meta tag", parsedHook.hook === "عندك مشكلة؟ المقال ده ليك", parsedHook.hook);
 ok("a page with no hook tag yields an empty hook", parseArticlePage("<html><head><title>t</title></head></html>", "y", "ar").hook === "");
+
+const noHook = { ...rec, hook_ar: "", hook_en: "" };
 
 const artCand = (list) => ({
   type: "article",
@@ -504,6 +518,27 @@ ok("a full day holds an article instead of dropping it", !e.out.includes("[dry]"
 ok("a held article is not marked sent",
   JSON.parse(fs.readFileSync(statePath, "utf8")).articles.length === fresh.length,
   JSON.stringify(JSON.parse(fs.readFileSync(statePath, "utf8")).articles.length));
+
+/* A page with no hook is held, not sent as a bare title. */
+{
+  const victim = "heat-stress-egypt-summer";
+  const vPage = path.join(tmp, "articles", victim, "index.html");
+  const vEn = path.join(tmp, "en/articles", victim, "index.html");
+  const keepAr = fs.readFileSync(vPage, "utf8");
+  const keepEn = fs.readFileSync(vEn, "utf8");
+  fs.writeFileSync(vPage, keepAr.replace(/<meta name="push-hook"[^>]*>/, ""));
+  fs.writeFileSync(vEn, keepEn.replace(/<meta name="push-hook"[^>]*>/, ""));
+  writeSt({ articles: articleSlugs.filter((x) => x !== victim), count: 1, day: today });
+  clearGap();
+  e = run({ MODE: "articles", CHANGED: "" });
+  ok("a page with no hook is held, not sent", (e.out.match(/\[dry\]/g) || []).length === 0, e.out);
+  ok("the run says which page it held", e.out.includes("no hook, held") && e.out.includes(victim), e.out);
+  ok("the held page is not marked sent",
+    !JSON.parse(fs.readFileSync(statePath, "utf8")).articles.includes(victim),
+    JSON.stringify(JSON.parse(fs.readFileSync(statePath, "utf8")).articles));
+  fs.writeFileSync(vPage, keepAr);
+  fs.writeFileSync(vEn, keepEn);
+}
 
 /* --- the two one-off article modes --- */
 writeSt({ articles: undefined, count: 0, slots: [], day: today });

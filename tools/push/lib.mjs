@@ -447,8 +447,10 @@ export function parseArticlePage(html, slug, lang) {
       metaContent(s, "property", "og:title") || decodeEntities(titleTag).replace(/\s+/g, " ").trim(),
     description:
       metaContent(s, "property", "og:description") || metaContent(s, "name", "description"),
-    /* The line written for the notification itself, when the page carries one. */
-    hook: metaContent(s, "name", "oc-push-hook"),
+    /* The line written for the notification itself, when the page carries one.
+       The pages write it as <meta name="push-hook">; the oc- prefix is accepted
+       too so a rename on either side does not silently empty every body. */
+    hook: metaContent(s, "name", "push-hook") || metaContent(s, "name", "oc-push-hook"),
     url: href,
     date: metaContent(s, "property", "article:published_time"),
   };
