@@ -21,19 +21,55 @@ const pad2 = (n) => (n < 10 ? "0" + n : String(n));
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g,
   (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+/* Dates arrive as a calendar date ("2026-12-07"), a Cairo wall time with no
+   offset ("2026-12-07T18:07:00") or a full instant ("2026-12-07T18:07:00+02:00").
+   Format them in Africa/Cairo explicitly, never with the machine's own clock, so a
+   CI runner in UTC writes exactly the same bytes as a laptop in Cairo. */
+const CAIRO_TZ = "Africa/Cairo";
+const ISO_RE = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::\d{2})?(?:\.\d+)?(Z|[+-]\d{2}:?\d{2})?)?$/;
+const CAIRO_PARTS = new Intl.DateTimeFormat("en-GB", {
+  timeZone: CAIRO_TZ, year: "numeric", month: "numeric", day: "numeric",
+  hour: "2-digit", minute: "2-digit", hour12: false,
+});
+
+function cairoParts(value) {
+  const raw = String(value || "").trim();
+  if (!raw) return null;
+  const m = ISO_RE.exec(raw);
+  if (!m) return { text: raw };
+  const [, y, mo, d, h, mi, off] = m;
+  if (h == null) return { y: Number(y), mo: Number(mo), d: Number(d), hasTime: false };
+  if (!off) {
+    /* Cairo wall time as written: read the digits, involve no clock at all. */
+    return { y: Number(y), mo: Number(mo), d: Number(d), h: Number(h), mi: Number(mi), hasTime: true };
+  }
+  const inst = new Date(raw);
+  if (isNaN(inst.getTime())) return { text: raw };
+  const parts = {};
+  for (const part of CAIRO_PARTS.formatToParts(inst)) parts[part.type] = part.value;
+  return {
+    y: Number(parts.year), mo: Number(parts.month), d: Number(parts.day),
+    h: Number(parts.hour) % 24, mi: Number(parts.minute), hasTime: true,
+  };
+}
+
 /* Same shape the browser prints: "٧ ديسمبر ٢٠٢٦" for a date,
    "٧ ديسمبر ٢٠٢٦، ٠٦:٠٧ م" when the value carries a time. */
 function formatWhen(value) {
-  const raw = String(value || "").trim();
-  if (!raw) return "";
-  const withTime = raw.indexOf("T") > -1 || /\d:\d/.test(raw);
-  const d = new Date(withTime ? raw : raw + "T00:00:00");
-  if (isNaN(d.getTime())) return raw;
-  const date = `${ar(d.getDate())} ${AR_MONTHS[d.getMonth()]} ${ar(d.getFullYear())}`;
-  if (!withTime) return date;
-  const h24 = d.getHours();
-  const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
-  return `${date}، ${ar(pad2(h12))}:${ar(pad2(d.getMinutes()))} ${h24 < 12 ? "ص" : "م"}`;
+  const p = cairoParts(value);
+  if (!p) return "";
+  if (p.text != null) return p.text;
+  const date = `${ar(p.d)} ${AR_MONTHS[p.mo - 1]} ${ar(p.y)}`;
+  if (!p.hasTime) return date;
+  const h12 = p.h % 12 === 0 ? 12 : p.h % 12;
+  return `${date}، ${ar(pad2(h12))}:${ar(pad2(p.mi))} ${p.h < 12 ? "ص" : "م"}`;
+}
+
+function formatDay(value) {
+  const p = cairoParts(value);
+  if (!p) return "";
+  if (p.text != null) return p.text;
+  return `${ar(p.d)} ${AR_MONTHS[p.mo - 1]} ${ar(p.y)}`;
 }
 
 /* Tab icons come from site.js so the snapshot and the live repaint stay identical. */
@@ -46,14 +82,6 @@ function tabIcons() {
 const tabIcon = (icons, id) => icons[id]
   ? '<svg class="oc-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + icons[id] + "</svg>"
   : "";
-
-function formatDay(value) {
-  const raw = String(value || "").trim();
-  if (!raw) return "";
-  const d = new Date(raw.indexOf("T") > -1 ? raw : raw + "T00:00:00");
-  if (isNaN(d.getTime())) return raw;
-  return `${ar(d.getDate())} ${AR_MONTHS[d.getMonth()]} ${ar(d.getFullYear())}`;
-}
 
 function rowHtml(row, unit) {
   const price = row.price
