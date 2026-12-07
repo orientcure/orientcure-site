@@ -11,6 +11,8 @@ on:
       - "data/news.json"
       - "data/vouchers.json"
       - "data/products.json"
+      - "articles/**"
+      - "en/articles/**"
   schedule:
     - cron: "*/30 * * * *"
   workflow_dispatch:
