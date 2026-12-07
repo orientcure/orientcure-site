@@ -335,6 +335,7 @@ export function planSends({ state, now, candidates }) {
     marketHash: "",
     news: [],
     offers: [],
+    articles: [],
     rotation: 0,
     ...(state || {}),
   };
@@ -380,6 +381,11 @@ export function planSends({ state, now, candidates }) {
         notes.push("offers: nothing new, skipped");
         continue;
       }
+    } else if (c.type === "article") {
+      if (!c.items || !c.items.length) {
+        notes.push("article: nothing new, skipped");
+        continue;
+      }
     }
 
     /* The ceiling is the same for every kind: quiet hours, the gap since the
@@ -404,4 +410,67 @@ export function planSends({ state, now, candidates }) {
   }
 
   return { messages: chosen, state: st, notes };
+}
+
+/* ---------------------------------------------------------------- articles */
+
+/* The site's own articles are plain committed pages, so the feed is read from
+   the pages themselves: every one carries a title, a one-line description, a
+   canonical url and a published date in its head, in both languages. */
+
+function decodeEntities(str) {
+  return String(str)
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#0?39;|&#x27;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&nbsp;/g, " ");
+}
+
+function metaContent(html, attr, value) {
+  const tag = (html.match(new RegExp(`<meta[^>]*${attr}="${value}"[^>]*>`, "i")) || [])[0];
+  if (!tag) return "";
+  const c = tag.match(/content="([^"]*)"/i);
+  return c ? decodeEntities(c[1]).replace(/\s+/g, " ").trim() : "";
+}
+
+export function parseArticlePage(html, slug, lang) {
+  const s = String(html || "");
+  const titleTag = (s.match(/<title>([^<]*)<\/title>/i) || [])[1] || "";
+  const canonical = (s.match(/<link[^>]*rel="canonical"[^>]*>/i) || [])[0] || "";
+  const href = (canonical.match(/href="([^"]*)"/i) || [])[1] || "";
+  return {
+    slug,
+    lang: lang === "en" ? "en" : "ar",
+    title:
+      metaContent(s, "property", "og:title") || decodeEntities(titleTag).replace(/\s+/g, " ").trim(),
+    description:
+      metaContent(s, "property", "og:description") || metaContent(s, "name", "description"),
+    url: href,
+    date: metaContent(s, "property", "article:published_time"),
+  };
+}
+
+/* An article is identified by its slug alone. Its published date is carried
+   along for ordering, but it is not part of the identity: a corrected date or a
+   rewritten title on the same page is the same article and must never send
+   again. */
+export function articleKey(a) {
+  return String((a && a.slug) || "");
+}
+
+export function buildArticle(a, lang) {
+  const ar = lang !== "en";
+  const title = (ar ? a.title_ar : a.title_en) || a.title_ar || a.title_en || "";
+  const body = (ar ? a.desc_ar : a.desc_en) || a.desc_ar || a.desc_en || "";
+  const url = (ar ? a.url_ar : a.url_en) || a.url_ar || a.url_en || BASE;
+  return {
+    title: trunc(title, 90),
+    body: trunc(body, 130),
+    url,
+    tag: "article",
+    topic: "article",
+    ttl: 24 * 3600,
+  };
 }

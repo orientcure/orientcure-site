@@ -7,7 +7,7 @@
      VAPID_PUBLIC_KEY   key pair generated once with `web-push generate-vapid-keys`
      VAPID_PRIVATE_KEY
      VAPID_SUBJECT      mailto:...
-     MODE               auto | test | market | news | offers | ad
+     MODE               auto | test | market | news | offers | ad | articles
      CHANGED            space separated list of files changed by the push (auto mode)
 */
 
@@ -27,6 +27,9 @@ import {
   buildAd,
   buildOfferVoucher,
   buildOfferProduct,
+  buildArticle,
+  articleKey,
+  parseArticlePage,
   buildTest,
 } from "./lib.mjs";
 
@@ -36,6 +39,45 @@ const webpush = require("web-push");
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const STATE_PATH = path.join(ROOT, "data/push-state.json");
 const readJson = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
+
+/* The site's articles, read from the committed pages in both languages. */
+function readArticles() {
+  const out = [];
+  let slugs = [];
+  try {
+    slugs = fs
+      .readdirSync(path.join(ROOT, "articles"), { withFileTypes: true })
+      .filter((d) => d.isDirectory())
+      .map((d) => d.name);
+  } catch (e) {
+    return out;
+  }
+  const read = (rel) => {
+    try {
+      return fs.readFileSync(path.join(ROOT, rel), "utf8");
+    } catch (e) {
+      return "";
+    }
+  };
+  for (const slug of slugs) {
+    const arHtml = read(`articles/${slug}/index.html`);
+    if (!arHtml) continue;
+    const ar = parseArticlePage(arHtml, slug, "ar");
+    const enHtml = read(`en/articles/${slug}/index.html`);
+    const en = enHtml ? parseArticlePage(enHtml, slug, "en") : null;
+    out.push({
+      slug,
+      date: ar.date || (en && en.date) || "",
+      title_ar: ar.title,
+      desc_ar: ar.description,
+      url_ar: ar.url,
+      title_en: en ? en.title : "",
+      desc_en: en ? en.description : "",
+      url_en: en ? en.url : "",
+    });
+  }
+  return out;
+}
 
 const cfg = JSON.parse(process.env.OC_FIREBASE || "{}");
 const MODE = (process.env.MODE || "auto").trim();
@@ -250,11 +292,43 @@ if (MODE === "test") {
   finish();
 }
 
+/* One-off: send the newest article now, to every subscriber, without touching
+   the counters. Used once to show a real article notification before the
+   automatic path is switched on. */
+if (MODE === "articles-proof") {
+  const newest = readArticles().sort(
+    (x, y) => String(y.date).localeCompare(String(x.date)) || y.slug.localeCompare(x.slug),
+  )[0];
+  if (!newest) {
+    note("articles proof: no article pages found");
+    finish();
+  }
+  const everyone = await listSubscribers(token);
+  note(`articles proof: "${newest.slug}" to ${everyone.length} subscriber(s)`);
+  const stats = await sendJobs([{ factory: (lang) => buildArticle(newest, lang) }], everyone, token);
+  note(`done: ${stats.sent} sent, ${stats.gone} dropped as gone, ${stats.failed} failed`);
+  finish();
+}
+
+/* One-off: record every article that exists now as already sent, without
+   sending anything, so switching the automatic path on does not push the back
+   catalogue to customers. */
+if (MODE === "articles-baseline") {
+  const keys = readArticles().map(articleKey).sort();
+  note(`articles baseline: ${keys.length} page(s) recorded as already sent`);
+  writeState({ ...today, articles: keys });
+  finish();
+}
+
 const wantMarket = MODE === "market" || (MODE === "auto" && CHANGED.some((f) => f.endsWith("market-prices.json")));
 const wantNews = MODE === "news" || (MODE === "auto" && CHANGED.some((f) => f.endsWith("news.json")));
 const wantOffers =
   MODE === "offers" ||
   (MODE === "auto" && CHANGED.some((f) => f.endsWith("vouchers.json") || f.endsWith("products.json")));
+const wantArticles =
+  MODE === "articles" ||
+  (MODE === "auto" &&
+    CHANGED.some((f) => f.startsWith("articles/") || f.startsWith("en/articles/")));
 
 const candidates = [];
 
@@ -302,6 +376,22 @@ if (wantOffers) {
   if (items.length) candidates.push({ type: "offers", items: [items[0]], keys: [keys[0]] });
 }
 
+if (wantArticles) {
+  const seen = new Set(today.articles || []);
+  const fresh = readArticles()
+    .filter((a) => !seen.has(articleKey(a)))
+    .sort((x, y) => String(x.date).localeCompare(String(y.date)) || x.slug.localeCompare(y.slug));
+  /* One article per run, oldest first, so a batch of new pages arrives in the
+     order it was published and the rest wait for the next run. */
+  const next = fresh[0];
+  candidates.push({
+    type: "article",
+    items: next ? [next] : [],
+    keys: next ? [articleKey(next)] : [],
+    factory: (lang) => buildArticle(next, lang),
+  });
+}
+
 /* The ad is the only thing that can be skipped, so it is added last. */
 if (MODE === "ad" || MODE === "auto") {
   const slot = dueSlot(now, today.slots || []);
@@ -346,6 +436,8 @@ for (const m of messages) {
   if (m.type === "market") nextState.marketHash = m.hash;
   if (m.type === "news") nextState.news = [...(today.news || []), ...(m.keys || [])].slice(-50);
   if (m.type === "offers") nextState.offers = [...(today.offers || []), ...(m.keys || [])].slice(-50);
+  if (m.type === "article")
+    nextState.articles = [...(today.articles || []), ...(m.keys || [])].slice(-200);
   if (m.type === "ad") {
     nextState.rotation = (Number(m.rotationIndex) || 0) + 1;
     if (m.slot && m.slot !== "manual") nextState.slots = [...(nextState.slots || []), m.slot];

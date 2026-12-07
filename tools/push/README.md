@@ -1,8 +1,9 @@
 # Push notifications
 
 Customers who install the site get a notification when the market board is
-published, when a news item is published, when an offer or promo code goes
-live, and a product or package ad at two fixed times a day.
+published, when a news item is published, when one of the site's own articles
+is published, when an offer or promo code goes live, and a product or package
+ad at two fixed times a day.
 
 Nothing here can break the site. The service worker has no fetch handler and
 no cache, the browser code is one file wrapped in try/catch, and the sender
@@ -13,7 +14,7 @@ only ever writes `data/push-state.json`.
 | File | What it is |
 | --- | --- |
 | `sw.js` | Push-only service worker: `push`, `notificationclick`, `pushsubscriptionchange`. No cache, no fetch. |
-| `assets/js/push.js` | The opt-in: a slim bar under the header plus an "الإشعارات" item in the menu. Writes one document to Firestore. |
+| `assets/js/push.js` | The opt-in: a centred card on the first visit, a fixed toast for status, an "الإشعارات" item in the menu. Writes one document to Firestore, and counts an install when the site is opened as an installed app. |
 | `assets/js/push-config.js` | The project values (project id, web API key, VAPID public key). Empty until the project exists; while it is empty the whole ask stays switched off. |
 | `assets/js/site.js` | Loads `push.js` after the page is up (one small block at the end). |
 | `tools/push/lib.mjs` | Content and policy: what a message says, when an ad may go out. Pure functions. |
@@ -21,7 +22,7 @@ only ever writes `data/push-state.json`.
 | `tools/push/test.mjs` | Tests. `node tools/push/test.mjs` (needs `npm i web-push`). |
 | `tools/push/stamp.mjs` | Recomputes the `?v=` cache-busting hashes. Run it after editing `push.js` or `site.js`. |
 | `tools/push/firestore.rules` | Paste into Firestore > Rules. |
-| `data/push-state.json` | Counters: today's count, slots used, last market hash, rotation position, seen news and offers. Committed by the workflow. |
+| `data/push-state.json` | Counters: today's count, slots used, last market hash, rotation position, seen news, offers and article slugs. Committed by the workflow. |
 | `.github/workflows/push-notify.yml` | The schedule and the triggers. |
 
 ## How sending is decided
@@ -31,10 +32,18 @@ only ever writes `data/push-state.json`.
 - A push to `data/news.json` sends the new items, batched into one message.
 - A push to `data/vouchers.json` or `data/products.json` sends any voucher that
   went active or any product offer that appeared, once.
+- A push touching `articles/` or `en/articles/` sends one article, oldest
+  unpublished first, with the article's own title and a link to its page. The
+  feed is read from the committed pages themselves (title, description,
+  canonical url and published date in the page head), because there is no site
+  build in this repo to write a data file. An article is identified by its slug
+  alone, so a rebuild, a rewritten title or a corrected date never sends again.
 - A cron every 30 minutes checks the two ad slots, 12:30 and 20:30 Cairo time.
-  An ad is skipped if the day already has 4 pushes, if the last push was less
-  than 90 minutes ago, or between 22:00 and 06:00. The market board and news
-  are never held back; the ad is what gives way.
+  The ad is the only thing the cron can send: market, news and articles are
+  decided from the files a push changed, and a cron run changes nothing.
+- The ceiling is the same for every kind, articles included: at most 4 pushes a
+  day, at least 90 minutes apart, nothing between 22:00 and 06:00. Anything
+  held is not marked as sent, so the next run picks it up instead of losing it.
 - Rotation alternates product, package, product, package across all 19 items,
   so the same one comes round about every 9-10 days.
 
@@ -64,8 +73,14 @@ Actions > Push notifications > Run workflow, mode `test`. It sends only to
 devices that subscribed with `?ocpush=test` in the URL, and it does not move
 the counters.
 
-Other modes: `market`, `news`, `offers`, `ad` force one kind, `auto` decides
-from the files that changed.
+Other modes: `market`, `news`, `articles`, `offers`, `ad` force one kind,
+`auto` decides from the files that changed.
+
+Two one-off modes belong to the article rollout: `articles-baseline` records
+every page that exists now as already sent and sends nothing (run it once
+before the automatic path is switched on, so the back catalogue never goes
+out), and `articles-proof` sends the newest article to every subscriber
+without touching the counters (run once to see a real article notification).
 
 ## Notes
 

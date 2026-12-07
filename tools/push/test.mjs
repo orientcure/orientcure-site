@@ -20,6 +20,9 @@ import {
   buildAd,
   buildOfferVoucher,
   buildOfferProduct,
+  buildArticle,
+  articleKey,
+  parseArticlePage,
   buildTest,
 } from "./lib.mjs";
 
@@ -201,6 +204,76 @@ ok("yesterday's last push does not block this morning", r.messages.length === 1 
 r = planSends({ state: { ...baseState, day: "2026-12-07", count: 4, slots: ["12:30"] }, now: at(6, 5), candidates: [mk("new")] });
 ok("a new day resets the counters", r.state.count === 0 && r.state.slots.length === 0);
 
+console.log("\n== articles");
+const articleSlugs = fs
+  .readdirSync(path.join(ROOT, "articles"), { withFileTypes: true })
+  .filter((d) => d.isDirectory())
+  .map((d) => d.name)
+  .sort();
+const pageOf = (slug, lang) =>
+  fs.readFileSync(
+    path.join(ROOT, lang === "en" ? "en/articles" : "articles", slug, "index.html"),
+    "utf8",
+  );
+
+function articleRecord(slug) {
+  const ar = parseArticlePage(pageOf(slug, "ar"), slug, "ar");
+  const en = parseArticlePage(pageOf(slug, "en"), slug, "en");
+  return {
+    slug,
+    date: ar.date,
+    title_ar: ar.title,
+    desc_ar: ar.description,
+    url_ar: ar.url,
+    title_en: en.title,
+    desc_en: en.description,
+    url_en: en.url,
+  };
+}
+
+const firstSlug = "avian-influenza-h9n2-egypt";
+const rec = articleRecord(firstSlug);
+const artAr = buildArticle(rec, "ar");
+const artEn = buildArticle(rec, "en");
+console.log(`  AR article: ${artAr.title} | ${artAr.body}`);
+console.log(`  EN article: ${artEn.title} | ${artEn.body}`);
+ok("the page yields a title, a description, a url and a date",
+  rec.title_ar.length > 10 && rec.desc_ar.length > 20 && rec.url_ar.includes(firstSlug) && /^\d{4}-\d{2}-\d{2}$/.test(rec.date),
+  JSON.stringify(rec).slice(0, 200));
+ok("the arabic message carries the article's own arabic title", artAr.title === rec.title_ar.slice(0, artAr.title.length).replace(/…$/, "") || artAr.title.startsWith(rec.title_ar.slice(0, 20)), artAr.title);
+ok("the arabic message opens the arabic page", artAr.url.endsWith(`/articles/${firstSlug}/`), artAr.url);
+ok("the english message carries the english title", artEn.title.startsWith(rec.title_en.slice(0, 20)), artEn.title);
+ok("the english message opens the english page", artEn.url.endsWith(`/en/articles/${firstSlug}/`), artEn.url);
+ok("an article is identified by its slug alone",
+  articleKey({ slug: firstSlug, date: "2026-12-07", title_ar: "x" }) ===
+    articleKey({ slug: firstSlug, date: "2027-01-01", title_ar: "rewritten" }));
+
+const artCand = (list) => ({
+  type: "article",
+  items: list,
+  keys: list.map(articleKey),
+  factory: (l) => buildArticle(list[0], l),
+});
+
+r = planSends({ state: baseState, now: at(9, 0), candidates: [artCand([rec])] });
+ok("an article sends while the day has room", r.messages.length === 1, r.notes.join("; "));
+
+r = planSends({ state: { ...baseState, count: 4 }, now: at(9, 0), candidates: [artCand([rec])] });
+ok("the daily cap holds an article like everything else", r.messages.length === 0, r.notes.join("; "));
+
+r = planSends({ state: { ...baseState, count: 0 }, now: at(23, 30), candidates: [artCand([rec])] });
+ok("quiet hours hold an article", r.messages.length === 0, r.notes.join("; "));
+
+r = planSends({
+  state: { ...baseState, count: 1, lastSentAt: new Date("2026-12-08T04:20:00Z").toISOString() },
+  now: at(7, 0),
+  candidates: [artCand([rec])],
+});
+ok("the ninety minute gap holds an article", r.messages.length === 0, r.notes.join("; "));
+
+r = planSends({ state: { ...baseState, count: 2 }, now: at(9, 0), candidates: [artCand([])] });
+ok("nothing fresh means no article message", r.messages.length === 0, r.notes.join("; "));
+
 console.log("\n== end to end (dry, mock Firebase)");
 const { publicKey, privateKey } = webpush.generateVAPIDKeys();
 
@@ -267,12 +340,15 @@ fs.mkdirSync(path.join(tmp, "tools/push"), { recursive: true });
 for (const f of ["products.json", "packages.json", "market-prices.json", "news.json", "vouchers.json"]) {
   fs.copyFileSync(path.join(ROOT, "data", f), path.join(tmp, "data", f));
 }
+for (const dir of ["articles", "en/articles"]) {
+  fs.cpSync(path.join(ROOT, dir), path.join(tmp, dir), { recursive: true });
+}
 for (const f of ["send.mjs", "lib.mjs"]) {
   fs.copyFileSync(path.join(ROOT, "tools/push", f), path.join(tmp, "tools/push", f));
 }
 fs.writeFileSync(
   path.join(tmp, "data/push-state.json"),
-  JSON.stringify({ ...baseState, marketHash: "", news: [], day: "" }, null, 2),
+  JSON.stringify({ ...baseState, marketHash: "", news: [], articles: [], day: "" }, null, 2),
 );
 fs.symlinkSync(path.join(ROOT, "node_modules"), path.join(tmp, "node_modules"));
 
@@ -339,6 +415,97 @@ fs.writeFileSync(
 );
 e = run({ MODE: "auto", CHANGED: "data/market-prices.json data/news.json" });
 ok("a publish that changes both sends both", (e.out.match(/\[dry\]/g) || []).length === 4, e.out);
+
+/* --- articles, end to end, through the real sender --- */
+const statePath = path.join(tmp, "data/push-state.json");
+const writeSt = (patch) => {
+  const cur = JSON.parse(fs.readFileSync(statePath, "utf8"));
+  fs.writeFileSync(statePath, JSON.stringify({ ...cur, ...patch }, null, 2) + "\n");
+};
+const clearGap = () =>
+  writeSt({ lastSentAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString() });
+const today = cairoNow().day;
+
+const dated = articleSlugs
+  .map((slug) => ({ slug, date: parseArticlePage(pageOf(slug, "ar"), slug, "ar").date }))
+  .sort((x, y) => String(x.date).localeCompare(String(y.date)) || x.slug.localeCompare(y.slug));
+const oldest = dated[0].slug;
+const oldestAr = parseArticlePage(pageOf(oldest, "ar"), oldest, "ar").title;
+const oldestEn = parseArticlePage(pageOf(oldest, "en"), oldest, "en").title;
+
+writeSt({ articles: [], count: 0, slots: [], day: today });
+clearGap();
+e = run({ MODE: "articles", CHANGED: "" });
+ok("an articles run sends one article, to both languages", (e.out.match(/\[dry\]/g) || []).length === 2, e.out);
+ok("it is the oldest unpublished article", e.out.includes(oldestAr.slice(0, 20)) && e.out.includes(oldestEn.slice(0, 20)), e.out);
+ok("the arabic subscriber gets the arabic title", new RegExp(`ar ${oldestAr.slice(0, 15).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).test(e.out) || e.out.includes("ar " + oldestAr.slice(0, 15)), e.out);
+ok("only the article that went out is marked as sent",
+  JSON.parse(fs.readFileSync(statePath, "utf8")).articles.length === 1,
+  JSON.stringify(JSON.parse(fs.readFileSync(statePath, "utf8")).articles));
+
+/* Every page already sent: a rebuild must be silent. */
+writeSt({ articles: articleSlugs.slice(), count: 1, day: today });
+clearGap();
+e = run({ MODE: "articles", CHANGED: "" });
+ok("a rebuild with nothing new sends nothing", !e.out.includes("[dry]") && e.out.includes("nothing new"), e.out);
+
+/* Same page, rewritten title: it is the same article and must not send again. */
+const sentSlug = JSON.parse(fs.readFileSync(statePath, "utf8")).articles[0];
+const sentPage = path.join(tmp, "articles", sentSlug, "index.html");
+const original = fs.readFileSync(sentPage, "utf8");
+fs.writeFileSync(
+  sentPage,
+  original.replace(
+    /<meta property="og:title" content="[^"]*"/,
+    '<meta property="og:title" content="عنوان متغير لاختبار إعادة الإرسال"',
+  ),
+);
+writeSt({ articles: articleSlugs.slice(), count: 1, day: today });
+clearGap();
+e = run({ MODE: "articles", CHANGED: `articles/${sentSlug}/index.html` });
+ok("a rewritten title on an already sent page never re-sends", !e.out.includes("[dry]"), e.out);
+fs.writeFileSync(sentPage, original);
+
+/* A genuinely new page. */
+const fresh = articleSlugs.filter((x) => x !== firstSlug);
+writeSt({ articles: fresh, count: 1, day: today });
+clearGap();
+e = run({ MODE: "articles", CHANGED: `articles/${firstSlug}/index.html` });
+ok("a new article sends once", (e.out.match(/\[dry\]/g) || []).length === 2, e.out);
+ok("the new article is the one that went out", e.out.includes(rec.title_ar.slice(0, 20)), e.out);
+clearGap();
+e = run({ MODE: "articles", CHANGED: "" });
+ok("and it never sends again", !e.out.includes("[dry]"), e.out);
+
+/* The ceiling is not bypassed for articles. */
+writeSt({ articles: fresh, count: 4, day: today });
+clearGap();
+e = run({ MODE: "articles", CHANGED: "" });
+ok("a full day holds an article instead of dropping it", !e.out.includes("[dry]") && e.out.includes("cap"), e.out);
+ok("a held article is not marked sent",
+  JSON.parse(fs.readFileSync(statePath, "utf8")).articles.length === fresh.length,
+  JSON.stringify(JSON.parse(fs.readFileSync(statePath, "utf8")).articles.length));
+
+/* --- the two one-off article modes --- */
+writeSt({ articles: undefined, count: 0, slots: [], day: today });
+clearGap();
+e = run({ MODE: "articles-baseline", CHANGED: "" });
+const afterBaseline = JSON.parse(fs.readFileSync(statePath, "utf8"));
+ok("the baseline run sends nothing", !e.out.includes("[dry]"), e.out);
+ok("the baseline records every page that exists now",
+  Array.isArray(afterBaseline.articles) && afterBaseline.articles.length === articleSlugs.length,
+  JSON.stringify(afterBaseline.articles));
+ok("the baseline is written back", e.gh.includes("changed=true"), e.gh);
+
+const newest = articleSlugs
+  .map((slug) => ({ slug, date: parseArticlePage(pageOf(slug, "ar"), slug, "ar").date }))
+  .sort((x, y) => String(y.date).localeCompare(String(x.date)) || y.slug.localeCompare(x.slug))[0].slug;
+const newestAr = parseArticlePage(pageOf(newest, "ar"), newest, "ar").title;
+const before = fs.readFileSync(statePath, "utf8");
+e = run({ MODE: "articles-proof", CHANGED: "" });
+ok("the proof run sends the newest article to both languages",
+  (e.out.match(/\[dry\]/g) || []).length === 2 && e.out.includes(newestAr.slice(0, 20)), e.out);
+ok("the proof run changes no counters", fs.readFileSync(statePath, "utf8") === before, "state changed");
 
 mock.kill();
 fs.rmSync(tmp, { recursive: true, force: true });
