@@ -190,8 +190,10 @@
         var avg = row.avg === true
           ? '<span class="oc-board__avg">' + (AR ? "متوسط أسعار السوق" : "market average") + "</span>"
           : "";
+        var when = fmtDate(row.published_at);
         return '<div class="oc-board__row"><div><div class="oc-board__name">' + esc(name) +
-          '</div><div class="oc-board__unit">' + esc(unit) + "</div></div>" +
+          '</div><div class="oc-board__unit">' + esc(unit) + "</div>" +
+          (when ? '<div class="oc-board__date">' + esc(when) + "</div>" : "") + "</div>" +
           '<div class="oc-board__val">' + price + avg + "</div></div>";
       }).join("");
       var panel = document.createElement("div");
