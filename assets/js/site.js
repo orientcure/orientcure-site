@@ -1341,7 +1341,7 @@
       if (window.__ocPushLoaded) return;
       window.__ocPushLoaded = true;
       var p = document.createElement("script");
-      p.src = ROOT + "assets/js/push.js?v=bc73e53d";
+      p.src = ROOT + "assets/js/push.js?v=89fe6984";
       p.defer = true;
       p.onerror = function () {};
       (document.head || document.documentElement).appendChild(p);
