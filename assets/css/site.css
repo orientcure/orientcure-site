@@ -1724,3 +1724,29 @@ html[lang="en"] .oc-foot h2 { letter-spacing: 0.1em; text-transform: uppercase; 
   border-color: rgba(43, 29, 0, 0.16);
   font-weight: 700;
 }
+
+/* ---------- installable app: header install button + iOS hint ---------- */
+.oc-install {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font: inherit; font-size: 13px; font-weight: 600; line-height: 1;
+  padding: 9px 11px; border-radius: 999px;
+  border: 1px solid var(--oc-line); background: #fff; color: var(--oc-green-800);
+  cursor: pointer;
+}
+.oc-install:hover { border-color: var(--oc-green-800); }
+.oc-install[hidden] { display: none; }
+.oc-install__label { display: none; }
+@media (min-width: 1000px) { .oc-install__label { display: inline; } }
+.oc-ios-hint {
+  position: fixed; inset-inline: 10px;
+  inset-block-end: calc(10px + env(safe-area-inset-bottom, 0px));
+  z-index: 70; display: flex; align-items: flex-start; gap: 8px;
+  padding: 10px 12px; border-radius: 14px;
+  background: #072b25; color: #f4f8f6;
+  box-shadow: 0 10px 30px rgba(7, 43, 37, 0.28);
+  font-size: 13px; line-height: 1.7;
+}
+.oc-ios-hint__ico { flex: 0 0 auto; margin-block-start: 2px; color: #f7d477; }
+.oc-ios-hint__txt { flex: 1 1 auto; }
+.oc-ios-hint__x { flex: 0 0 auto; background: none; border: 0; color: #f4f8f6; font-size: 20px; line-height: 1; padding: 0 2px; cursor: pointer; opacity: .75; }
+.oc-ios-hint__x:hover { opacity: 1; }
