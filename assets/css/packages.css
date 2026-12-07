@@ -1,0 +1,93 @@
+/* Cycle packages (data/packages.json). Loaded only by the package pages and the
+   products-page entry point, so the rest of the site keeps its current CSS. */
+
+.oc-pkgpromo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid var(--oc-line);
+  border-radius: var(--oc-radius);
+  background: var(--oc-sand);
+}
+.oc-pkgpromo p { margin: 0; }
+.oc-pkgpromo .oc-lead { margin-block-start: 6px; max-width: 62ch; }
+
+.oc-grid--2 { display: grid; gap: clamp(16px, 2vw, 24px); grid-template-columns: 1fr; }
+@media (min-width: 780px) { .oc-grid--2 { grid-template-columns: 1fr 1fr; } }
+
+.oc-pkg {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(20px, 2.4vw, 28px);
+  background: #fff;
+  border: 1px solid var(--oc-line);
+  border-radius: var(--oc-radius);
+  box-shadow: 0 1px 0 rgba(7, 43, 37, 0.04);
+}
+.oc-pkg__days {
+  align-self: flex-start;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--oc-green-800);
+  background: var(--oc-mint, #eaf3ee);
+  border: 1px solid var(--oc-line);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.oc-pkg h3 { margin: 0; }
+.oc-pkg__packs {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--oc-ink-2);
+}
+.oc-pkg__buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  margin-block-start: auto;
+  padding-block-start: 14px;
+  border-block-start: 1px dashed var(--oc-line);
+}
+.oc-pkg__price {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--oc-green-900);
+  font-variant-numeric: tabular-nums;
+}
+.oc-pkg__price span { font-size: 14px; font-weight: 500; color: var(--oc-muted); }
+.oc-pkg__unit { font-size: 13px; color: var(--oc-muted); }
+.oc-pkg__actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+.oc-pkgtable { width: 100%; border-collapse: collapse; margin-block-start: 14px; }
+.oc-pkgtable th,
+.oc-pkgtable td {
+  text-align: start;
+  padding: 12px 14px;
+  border-block-end: 1px solid var(--oc-line);
+  font-size: 14.5px;
+  vertical-align: top;
+}
+.oc-pkgtable thead th {
+  background: var(--oc-sand);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--oc-ink-2);
+}
+.oc-pkgtable tbody tr:last-child td { border-block-end: 0; }
+.oc-pkgtable a { color: var(--oc-green-800); text-decoration: none; font-weight: 600; }
+.oc-pkgtable a:hover { text-decoration: underline; }
+.oc-pkgtable__wrap {
+  border: 1px solid var(--oc-line);
+  border-radius: var(--oc-radius);
+  overflow-x: auto;
+  background: #fff;
+}
+.oc-pkgtable__role { color: var(--oc-ink-2); }
+.oc-pkg__note { font-size: 13px; color: var(--oc-muted); margin-block-start: 12px; }

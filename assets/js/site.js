@@ -355,6 +355,7 @@
   function loadPrices() {
     if (PRICES || priceAsked || !window.fetch) return;
     priceAsked = true;
+    loadPackages();
     fetch(ROOT + "data/products.json", { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
@@ -378,6 +379,25 @@
         render();
       })
       .catch(function () { PRICES = {}; });
+  }
+  /* Cycle packages are quoted through the same cart: each one becomes a single
+     price row (priced per 1,000 birds) with its name for the drawer. */
+  function loadPackages() {
+    if (!window.fetch) return;
+    fetch(ROOT + "data/packages.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !Array.isArray(d.packages)) return;
+        PRICES = PRICES || {};
+        d.packages.forEach(function (g) {
+          var id = "pkg-" + g.slug;
+          var price = Number(g.price_egp) || 0;
+          PRICES[id] = [{ ar: d.unit_ar || "", en: d.unit_en || "", egp: price, base: price, off: false, oos: false }];
+          META[id] = { ar: g.name_ar || g.slug, en: g.name_en || g.slug, latin: "" };
+        });
+        render();
+      })
+      .catch(function () {});
   }
   function rowsOf(id) { return (PRICES && PRICES[id]) || []; }
   function pickIndex(rows, want) {
