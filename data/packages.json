@@ -318,7 +318,7 @@
      "role_en": "Immunity and diarrhoea after the second vaccination"
     }
    ],
-   "cover": "assets/img/packages/cover-immunity-1.jpg"
+   "cover": "assets/img/packages/cover-immunity-1-v2.jpg"
   },
   {
    "slug": "immunity-2",
@@ -349,7 +349,7 @@
      "role_en": "Respiratory and humoral immunity"
     }
    ],
-   "cover": "assets/img/packages/cover-immunity-2.jpg"
+   "cover": "assets/img/packages/cover-immunity-2-v2.jpg"
   },
   {
    "slug": "toxins",
@@ -397,7 +397,7 @@
      "role_en": "Liver after the toxin load"
     }
    ],
-   "cover": "assets/img/packages/cover-toxins.jpg"
+   "cover": "assets/img/packages/cover-toxins-v2.jpg"
   },
   {
    "slug": "gut",
