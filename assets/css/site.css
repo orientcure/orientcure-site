@@ -1710,7 +1710,7 @@ html[lang="en"] .oc-foot h2 { letter-spacing: 0.1em; text-transform: uppercase; 
 
 /* ---------- best-seller badge (sales label, distinct from the origin pill) ---------- */
 .oc-prod__tag--best {
-  inset-block-start: 38px;
+  inset-block-start: 46px;
   background: linear-gradient(180deg, #f7d477 0%, #dfa522 100%);
   color: #2b1d00;
   border: 1px solid rgba(43, 29, 0, 0.16);
