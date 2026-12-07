@@ -18,6 +18,11 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    env:
+      # The board prints Cairo wall clock and the snapshot is written that way.
+      # A UTC runner would format the same data differently and fail a board that
+      # is actually correct.
+      TZ: Africa/Cairo
     steps:
       - uses: actions/checkout@v4
 
