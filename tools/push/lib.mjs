@@ -404,6 +404,15 @@ export function planSends({ state, now, candidates }) {
       hold(c, `daily cap ${MAX_PER_DAY} reached`);
       continue;
     }
+    /* The midday ad never takes the last slot of the day. The board publishes
+       again at 18:00 and matters more to the shop than the midday ad; a board
+       held by the cap is a board that never goes out, while an ad held by the
+       cap is only a missed ad. The evening ad comes after the board, so it is
+       free to take the last slot. */
+    if (c.type === "ad" && c.slot === "12:30" && weight >= left()) {
+      hold(c, "keeping the last slot for the evening board");
+      continue;
+    }
 
     chosen.push(c);
     used += weight;
