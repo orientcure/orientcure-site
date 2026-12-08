@@ -73,7 +73,11 @@ const adK = buildAd({ kind: "package", item: pkg }, "ar");
 console.log(`  AR ad:     ${adP.title} | ${adP.body} | ${adP.url}`);
 console.log(`  AR pack:   ${adK.title} | ${adK.body} | ${adK.url}`);
 ok("product ad has a price", /\d/.test(adP.body), adP.body);
-ok("package ad has a price", /9,900/.test(adK.body), adK.body);
+/* The price is quoted from data/packages.json, never baked into the test: when
+   the shop took 10% off the packages this literal failed for the right reason,
+   so the assertion asks the data what the number should be. */
+const pkgPrice = Number(pkg.price_egp).toLocaleString("en-US");
+ok("package ad quotes the package's own price", adK.body.includes(pkgPrice), adK.body);
 
 const pkgNoPrice = packages.packages.find((p) => !p.price_egp && !p.variants);
 if (pkgNoPrice) {
