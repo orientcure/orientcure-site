@@ -551,6 +551,7 @@ writeSt({
 e = run({ MODE: "ad", CHANGED: "" });
 ok("an ad run sends the ad", (e.out.match(/\[dry\]/g) || []).length === 2, e.out);
 ok("and moves the ad counter by one", JSON.parse(fs.readFileSync(statePath, "utf8")).adCount === 1, fs.readFileSync(statePath, "utf8"));
+ok("the run summary prints the two counters", e.out.includes("counters: 1 pushes today, 1 ads or offers among them, this run spent 1"), e.out);
 
 const dated = articleSlugs
   .map((slug) => ({ slug, date: parseArticlePage(pageOf(slug, "ar"), slug, "ar").date }))
