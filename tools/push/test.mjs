@@ -157,6 +157,31 @@ r = planSends({
 });
 ok("ad respects the two hour gap", r.messages.length === 0, r.notes.join("; "));
 
+r = planSends({
+  state: { ...baseState, count: 3 },
+  now: at(12, 31),
+  candidates: [{ type: "ad", slot: "12:30", rotationIndex: 0, factory: (l) => buildAd({ kind: "product", item: prod }, l) }],
+});
+ok(
+  "the midday ad leaves the last slot for the evening board",
+  r.messages.length === 0 && r.notes.join("; ").includes("keeping the last slot for the evening board"),
+  r.notes.join("; "),
+);
+
+r = planSends({
+  state: { ...baseState, count: 2 },
+  now: at(12, 31),
+  candidates: [{ type: "ad", slot: "12:30", rotationIndex: 0, factory: (l) => buildAd({ kind: "product", item: prod }, l) }],
+});
+ok("the midday ad still sends while two slots are left", r.messages.length === 1, r.notes.join("; "));
+
+r = planSends({
+  state: { ...baseState, count: 3 },
+  now: at(20, 31),
+  candidates: [{ type: "ad", slot: "20:30", rotationIndex: 0, factory: (l) => buildAd({ kind: "product", item: prod }, l) }],
+});
+ok("the evening ad may take the last slot", r.messages.length === 1, r.notes.join("; "));
+
 const newsCand = { type: "news", items: [news.items[0]], keys: ["k"], factory: (l) => buildNews([news.items[0]], l) };
 
 r = planSends({
