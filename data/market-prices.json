@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T06:06:00+02:00",
+  "updated_at": "2026-12-08T12:05:00+02:00",
   "currency": "EGP",
   "note_ar": "الأسعار استرشادية. وكل رقم إما متوسط أسعار منشورة من أكثر من مصدر سوق، وإما نطاق سعري كما نشره المصدر. تُقرأ المصادر وتُحدَّث الأسعار مرتين يوميًا، والوقت أعلى الجدول هو وقت آخر قراءة. وتظهر عبارة «لم يتم التحديث» إذا لم يتوفر سعر من المصادر.",
   "note_en": "Prices are indicative. Each figure is either a market average of published prices from more than one source, or a price range as the source published it. The sources are read and the board is updated twice a day, and the time above the table is when they were last read. \"Not updated\" appears where no price is available from the sources.",
@@ -60,44 +60,44 @@
           "id": "meat-white",
           "ar": "لحم أبيض",
           "en": "White broiler meat",
-          "price": "65",
+          "price": "65 - 66",
           "basis": "farm-gate, per kg",
-          "source": "المصري اليوم + القاهرة مباشر + جريدة المال + الوطن + صدى البلد + مصر تايمز",
-          "source_url": "https://www.almasryalyoum.com/news/details/4431868 ; https://www.cairomubasher.com/263295 ; https://www.alwatannews.com/news/details/8411613",
-          "published_at": "2026-12-08T00:41:00+02:00",
-          "avg": true,
+          "source": "المصري اليوم + الوطن + القاهرة 24 + آفاق + جريدة المال + القاهرة مباشر",
+          "source_url": "https://www.almasryalyoum.com/news/details/4431868 ; https://www.elwatannews.com/news/details/8412445 ; https://www.cairo24.com/2542624 ; https://afaq.news/72586/ ; https://www.cairomubasher.com/263922",
+          "published_at": "2026-12-08T09:54:00+02:00",
+          "avg": false,
           "figures_averaged": [
-            "المصري اليوم 8 ديسمبر 00:41: 65-66 (mid 65.5)",
-            "القاهرة مباشر 7 ديسمبر: 65-66 (mid 65.5)",
-            "جريدة المال 7 ديسمبر: 65-66 (mid 65.5)",
-            "الوطن 7 ديسمبر: 65-66 (mid 65.5)",
-            "صدى البلد 7 ديسمبر: 65",
-            "المصري اليوم 7 ديسمبر: 64",
-            "مصر تايمز 7 ديسمبر: 63-65 (mid 64)"
+            "الوطن 8 ديسمبر 09:54: 65-66 (بالمزرعة)",
+            "المصري اليوم 8 ديسمبر 00:41: 65-66",
+            "القاهرة مباشر 8 ديسمبر 06:57: 65-66",
+            "آفاق 8 ديسمبر 09:07: 66 معلن / 65 تنفيذ",
+            "القاهرة 24 8 ديسمبر 08:16: 66 معلن",
+            "جريدة المال 8 ديسمبر: 65-66 (بورصة 65)"
           ],
-          "calc": "average 65.0 -> 65",
-          "spread": "63-66",
-          "corroboration": "المصري اليوم 8 ديسمبر: استقرار الفراخ البيضاء؛ ساسو التسمين نزل إلى 80-81 في البورصة (تراجع 4 جنيهات) وهو غير مدرج على اللوحة"
+          "calc": "range kept; not averaged",
+          "spread": "65-66",
+          "corroboration": "أدنى سعر منشور اليوم 65 (سعر التنفيذ عند آفاق والقاهرة مباشر والمال، وأدنى نطاق المصري اليوم والوطن)، وأعلاه 66 (السعر المعلن عند القاهرة 24 وآفاق وعالم المال)"
         },
         {
           "id": "meat-baladi",
           "ar": "لحم بلدي",
           "en": "Baladi chicken meat",
-          "price": "100 - 110",
+          "price": "100 - 111",
           "avg": false,
           "figures_averaged": [
-            "القاهرة مباشر 7 ديسمبر: 100-101",
-            "المصري اليوم 7 ديسمبر: 100-110 (مزرعة)",
-            "مصر تايمز 7 ديسمبر: 100-110",
-            "صدى البلد 7 ديسمبر: 110"
+            "الوطن 8 ديسمبر 09:54: 100-111 (بالمزرعة)",
+            "آفاق 8 ديسمبر 09:07: 101 معلن / 100 تنفيذ",
+            "القاهرة 24 8 ديسمبر 08:16: 101 معلن / 100 تنفيذ",
+            "جريدة المال 8 ديسمبر: 100-110",
+            "القاهرة مباشر 8 ديسمبر 06:57: 111"
           ],
           "calc": "range kept; not averaged",
-          "spread": "100-110",
+          "spread": "100-111",
           "basis": "farm-gate, per kg",
-          "source": "القاهرة مباشر + المصري اليوم + مصر تايمز + صدى البلد",
-          "source_url": "https://www.cairomubasher.com/263295 ; https://www.almasryalyoum.com/news/details/4430860 ; https://www.masrtimes.com/786009 ; https://www.elbalad.news/7208007",
-          "published_at": "2026-12-07T17:03:00+02:00",
-          "corroboration": "لا رقم بلدي جديد صادر اليوم حتى هذه الساعة؛ آخر قراءة 7 ديسمبر"
+          "source": "الوطن + آفاق + القاهرة 24 + جريدة المال + القاهرة مباشر",
+          "source_url": "https://www.elwatannews.com/news/details/8412445 ; https://afaq.news/72586/ ; https://www.cairo24.com/2542624 ; https://almalnews.com/2152321/ ; https://www.cairomubasher.com/263922",
+          "published_at": "2026-12-08T09:54:00+02:00",
+          "corroboration": "أدنى سعر منشور اليوم 100 (سعر التنفيذ عند آفاق والقاهرة 24 والمال)، وأعلاه 111 (الوطن والقاهرة مباشر بالمزرعة)"
         }
       ]
     },

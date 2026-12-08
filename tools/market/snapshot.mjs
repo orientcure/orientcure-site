@@ -9,12 +9,18 @@ import { dirname, join } from "node:path";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const PAGE = join(ROOT, "market", "index.html");
+const EN_PAGE = join(ROOT, "en", "market", "index.html");
 const DATA = join(ROOT, "data", "market-prices.json");
 const SITE_JS = join(ROOT, "assets", "js", "site.js");
 
 const AR_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
 const AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
   "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+/* English spellings, so the /en/ page needs no locale data at build time. */
+const EN_MONTHS = ["January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December"];
+const EN_MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 const ar = (n) => String(n).replace(/[0-9]/g, (d) => AR_DIGITS[Number(d)]);
 const pad2 = (n) => (n < 10 ? "0" + n : String(n));
@@ -72,6 +78,22 @@ function formatDay(value) {
   return `${ar(p.d)} ${AR_MONTHS[p.mo - 1]} ${ar(p.y)}`;
 }
 
+/* Same strings the live board paints on /en/ (en-GB, long date and short stamp). */
+function formatDayEn(value) {
+  const p = cairoParts(value);
+  if (!p) return "";
+  if (p.text != null) return p.text;
+  return `${p.d} ${EN_MONTHS[p.mo - 1]} ${p.y}`;
+}
+function formatWhenEn(value) {
+  const p = cairoParts(value);
+  if (!p) return "";
+  if (p.text != null) return p.text;
+  const date = `${p.d} ${EN_MONTHS_SHORT[p.mo - 1]} ${p.y}`;
+  if (!p.hasTime) return date;
+  return `${date}, ${pad2(p.h)}:${pad2(p.mi)}`;
+}
+
 /* Tab icons come from site.js so the snapshot and the live repaint stay identical. */
 function tabIcons() {
   const src = readFileSync(SITE_JS, "utf8");
@@ -118,10 +140,46 @@ function boardHtml(data, icons) {
     "</div>";
 }
 
+/* ---- the /en/ board: same data, same shape the live repaint builds ---- */
+function rowHtmlEn(row, unit) {
+  const price = row.price
+    ? '<span class="oc-board__price"><bdi dir="ltr">' + esc(row.price) + "</bdi></span>"
+    : '<span class="oc-board__price oc-board__price--none">Not updated</span>';
+  const avg = row.avg === true ? '<span class="oc-board__avg">market average</span>' : "";
+  const when = formatDayEn(row.published_at);
+  const date = when ? '<div class="oc-board__date">' + esc(when) + "</div>" : "";
+  return '<div class="oc-board__row"><div><div class="oc-board__name">' + esc(row.en) +
+    '</div><div class="oc-board__unit">' + esc(unit) + "</div>" + date + "</div>" +
+    '<div class="oc-board__val">' + price + avg + "</div></div>";
+}
+
+function boardHtmlEn(data, icons) {
+  const tabs = data.tabs.map((tab, i) =>
+    '<button class="oc-tab" type="button" role="tab" id="oc-tab-' + tab.id +
+    '" aria-controls="oc-panel-' + tab.id + '" aria-selected="' + (i === 0) +
+    '" tabindex="' + (i === 0 ? 0 : -1) + '">' + tabIcon(icons, tab.id) + esc(tab.label_en) + "</button>"
+  ).join("");
+  const stamp = '<span class="oc-board__stamp"><span class="oc-board__dot' +
+    (data.updated_at ? "" : " oc-board__dot--stale") + '" aria-hidden="true"></span>Last update: ' +
+    '<span dir="auto">' + esc(formatWhenEn(data.updated_at)) + "</span></span>";
+  const panels = data.tabs.map((tab, i) =>
+    '<div class="oc-board__panel' + (i === 0 ? " is-active" : "") + '" role="tabpanel" id="oc-panel-' +
+    tab.id + '" aria-labelledby="oc-tab-' + tab.id + '"' + (i === 0 ? "" : " hidden") + ">" +
+    tab.rows.map((r) => rowHtmlEn(r, tab.unit_en)).join("") + "</div>"
+  ).join("");
+  return '<div class="oc-board" data-board>\n' +
+    '  <div class="oc-board__bar">\n' +
+    '    <div class="oc-tabs" role="tablist" aria-label="Market categories">' + tabs + "</div>\n" +
+    "    " + stamp + "\n" +
+    "  </div>\n" +
+    "  " + panels + "\n" +
+    "</div>";
+}
+
 /* Replace the board element (and only it) with freshly generated markup. */
-function rebuild(html, data, icons) {
+function rebuild(html, build, label) {
   const start = html.indexOf('<div class="oc-board" data-board>');
-  if (start === -1) throw new Error("market board not found in market/index.html");
+  if (start === -1) throw new Error("market board not found in " + label);
   let i = start, depth = 0, end = -1;
   const re = /<div\b|<\/div>/g;
   re.lastIndex = start;
@@ -130,22 +188,39 @@ function rebuild(html, data, icons) {
     depth += m[0] === "</div>" ? -1 : 1;
     if (depth === 0) { end = m.index + m[0].length; break; }
   }
-  if (end === -1) throw new Error("market board end not found");
-  return html.slice(0, start) + boardHtml(data, icons) + html.slice(end);
+  if (end === -1) throw new Error("market board end not found in " + label);
+  return html.slice(0, start) + build(data, icons) + html.slice(end);
 }
 
 const data = JSON.parse(readFileSync(DATA, "utf8"));
 const icons = tabIcons();
-const before = readFileSync(PAGE, "utf8");
-const after = rebuild(before, data, icons);
+const check = process.argv.includes("--check");
+const PAGES = [
+  { file: PAGE, label: "market/index.html", build: boardHtml },
+  { file: EN_PAGE, label: "en/market/index.html", build: boardHtmlEn },
+];
 
-if (process.argv.includes("--check")) {
-  if (after !== before) {
-    console.error("market/index.html snapshot is out of date — run: node tools/market/snapshot.mjs");
+let stale = [];
+for (const page of PAGES) {
+  const before = readFileSync(page.file, "utf8");
+  const after = rebuild(before, page.build, page.label);
+  if (after === before) {
+    if (!check) console.log("unchanged — " + page.label);
+    continue;
+  }
+  if (check) stale.push(page.label);
+  else {
+    writeFileSync(page.file, after);
+    console.log("written — " + page.label);
+  }
+}
+
+if (check) {
+  if (stale.length) {
+    console.error(stale.join(", ") + " out of date — run: node tools/market/snapshot.mjs");
     process.exit(1);
   }
   console.log("market snapshot up to date (" + data.updated_at + ")");
 } else {
-  if (after !== before) writeFileSync(PAGE, after);
-  console.log((after === before ? "unchanged" : "written") + " — market snapshot " + data.updated_at);
+  console.log("market snapshot " + data.updated_at);
 }
