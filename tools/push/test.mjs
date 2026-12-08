@@ -114,6 +114,7 @@ const baseState = {
   version: 1,
   day: "2026-12-08",
   count: 0,
+  adCount: 0,
   lastSentAt: null,
   slots: [],
   marketHash: "old",
@@ -130,69 +131,84 @@ r = planSends({ state: baseState, now: at(6, 5), candidates: [mk("old")] });
 ok("market is skipped when nothing changed", r.messages.length === 0, r.notes.join("; "));
 
 r = planSends({
-  state: { ...baseState, count: 4 },
+  state: { ...baseState, count: 4, adCount: 4 },
   now: at(12, 30),
   candidates: [{ type: "ad", slot: "12:30", rotationIndex: 0, factory: (l) => buildAd({ kind: "product", item: prod }, l) }],
 });
 ok("ad is skipped once the day is full", r.messages.length === 0, r.notes.join("; "));
 
 r = planSends({
-  state: { ...baseState, count: 2 },
+  state: { ...baseState, count: 2, adCount: 2 },
   now: at(12, 30),
   candidates: [{ type: "ad", slot: "12:30", rotationIndex: 0, factory: (l) => buildAd({ kind: "product", item: prod }, l) }],
 });
 ok("ad sends inside its slot", r.messages.length === 1);
 
 r = planSends({
-  state: { ...baseState, count: 1 },
+  state: { ...baseState, count: 1, adCount: 1 },
   now: at(23, 0),
   candidates: [{ type: "ad", slot: "manual", rotationIndex: 0, factory: (l) => buildAd({ kind: "product", item: prod }, l) }],
 });
 ok("no ads during quiet hours", r.messages.length === 0);
 
 r = planSends({
-  state: { ...baseState, count: 1, lastSentAt: new Date("2026-12-08T10:20:00Z").toISOString() },
+  state: { ...baseState, count: 1, adCount: 1, lastSentAt: new Date("2026-12-08T10:20:00Z").toISOString() },
   now: at(12, 40), // 12:40 Cairo = 10:40Z, twenty minutes later
   candidates: [{ type: "ad", slot: "12:30", rotationIndex: 0, factory: (l) => buildAd({ kind: "product", item: prod }, l) }],
 });
 ok("ad respects the two hour gap", r.messages.length === 0, r.notes.join("; "));
 
 r = planSends({
-  state: { ...baseState, count: 3 },
+  state: { ...baseState, count: 3, adCount: 3 },
   now: at(12, 31),
   candidates: [{ type: "ad", slot: "12:30", rotationIndex: 0, factory: (l) => buildAd({ kind: "product", item: prod }, l) }],
 });
-ok(
-  "the midday ad leaves the last slot for the evening board",
-  r.messages.length === 0 && r.notes.join("; ").includes("keeping the last slot for the evening board"),
-  r.notes.join("; "),
-);
+ok("the midday ad no longer competes with the evening board", r.messages.length === 1, r.notes.join("; "));
 
 r = planSends({
-  state: { ...baseState, count: 2 },
+  state: { ...baseState, count: 2, adCount: 2 },
   now: at(12, 31),
   candidates: [{ type: "ad", slot: "12:30", rotationIndex: 0, factory: (l) => buildAd({ kind: "product", item: prod }, l) }],
 });
 ok("the midday ad still sends while two slots are left", r.messages.length === 1, r.notes.join("; "));
 
 r = planSends({
-  state: { ...baseState, count: 3 },
+  state: { ...baseState, count: 3, adCount: 3 },
   now: at(20, 31),
   candidates: [{ type: "ad", slot: "20:30", rotationIndex: 0, factory: (l) => buildAd({ kind: "product", item: prod }, l) }],
 });
 ok("the evening ad may take the last slot", r.messages.length === 1, r.notes.join("; "));
 
+/* Offers spend ad slots, one per offer in the bundle. */
+r = planSends({
+  state: { ...baseState, adCount: 3 },
+  now: at(12, 31),
+  candidates: [
+    {
+      type: "offers",
+      items: [{ factory: (l) => buildOfferVoucher(v, l) }, { factory: (l) => buildOfferVoucher(v, l) }],
+      keys: ["a", "b"],
+    },
+  ],
+});
+ok(
+  "two offers at once need two ad slots and do not fit in one",
+  r.messages.length === 0 && r.notes.join("; ").includes("ads and offers"),
+  r.notes.join("; "),
+);
+
 const newsCand = { type: "news", items: [news.items[0]], keys: ["k"], factory: (l) => buildNews([news.items[0]], l) };
 
 r = planSends({
-  state: { ...baseState, count: 4, day: "2026-12-08" },
+  state: { ...baseState, count: 4, adCount: 4, day: "2026-12-08" },
   now: at(6, 5),
   candidates: [mk("new"), newsCand],
 });
-ok("a full day holds market and news too", r.messages.length === 0, r.notes.join("; "));
+ok("a day full of ads still sends the market board", r.messages.length === 1 && r.messages[0].type === "market", r.notes.join("; "));
+ok("and the news is held by the gap, not by the ads", r.notes.join("; ").includes("90 minutes"), r.notes.join("; "));
 
 r = planSends({
-  state: { ...baseState, count: 2, day: "2026-12-08" },
+  state: { ...baseState, count: 2, adCount: 2, day: "2026-12-08" },
   now: at(6, 5),
   candidates: [mk("new"), newsCand],
 });
@@ -231,11 +247,11 @@ r = planSends({
 ok("the gap between two pushes in one morning still holds", r.messages.length === 0, r.notes.join("; "));
 
 r = planSends({
-  state: { ...baseState, count: 3, day: "2026-12-08" },
+  state: { ...baseState, count: 3, adCount: 3, day: "2026-12-08" },
   now: at(6, 5),
   candidates: [mk("new"), newsCand],
 });
-ok("only one more fits when the day has one slot left", r.messages.length === 1, r.notes.join("; "));
+ok("three ads down, the board still goes and the news still waits", r.messages.length === 1 && r.messages[0].type === "market", r.notes.join("; "));
 
 r = planSends({
   state: { ...baseState, count: 0, day: "2026-12-08" },
@@ -256,10 +272,10 @@ r = planSends({
   now: at(6, 5),
   candidates: [mk("new")],
 });
-ok("yesterday's last push does not block this morning", r.messages.length === 1 && r.state.count === 0, r.notes.join("; "));
+ok("yesterday's last push does not block this morning", r.messages.length === 1 && r.state.count === 0 && r.state.adCount === 0, r.notes.join("; "));
 
-r = planSends({ state: { ...baseState, day: "2026-12-07", count: 4, slots: ["12:30"] }, now: at(6, 5), candidates: [mk("new")] });
-ok("a new day resets the counters", r.state.count === 0 && r.state.slots.length === 0);
+r = planSends({ state: { ...baseState, day: "2026-12-07", count: 4, adCount: 4, slots: ["12:30"] }, now: at(6, 5), candidates: [mk("new")] });
+ok("a new day resets the counters", r.state.count === 0 && r.state.adCount === 0 && r.state.slots.length === 0);
 
 console.log("\n== articles");
 const articleSlugs = fs
@@ -348,8 +364,8 @@ const artCand = (list) => ({
 r = planSends({ state: baseState, now: at(9, 0), candidates: [artCand([rec])] });
 ok("an article sends while the day has room", r.messages.length === 1, r.notes.join("; "));
 
-r = planSends({ state: { ...baseState, count: 4 }, now: at(9, 0), candidates: [artCand([rec])] });
-ok("the daily cap holds an article like everything else", r.messages.length === 0, r.notes.join("; "));
+r = planSends({ state: { ...baseState, count: 4, adCount: 4 }, now: at(9, 0), candidates: [artCand([rec])] });
+ok("a full day of ads does not hold an article", r.messages.length === 1, r.notes.join("; "));
 
 r = planSends({ state: { ...baseState, count: 0 }, now: at(23, 30), candidates: [artCand([rec])] });
 ok("quiet hours hold an article", r.messages.length === 0, r.notes.join("; "));
@@ -506,6 +522,7 @@ ok("news run sends once per language", (e.out.match(/\[dry\]/g) || []).length ==
 e = run({ MODE: "offers", CHANGED: "" });
 ok("offers run is quiet with no active voucher", e.out.includes("nothing to send"), e.out);
 
+
 fs.writeFileSync(
   path.join(tmp, "data/push-state.json"),
   JSON.stringify({ ...baseState, marketHash: "", news: [], day: "" }, null, 2),
@@ -523,6 +540,17 @@ const writeSt = (patch) => {
 const clearGap = () =>
   writeSt({ lastSentAt: new Date(TEST_NOW.getTime() - 2 * 60 * 60 * 1000).toISOString() });
 const today = cairoNow(TEST_NOW).day;
+
+/* An ad run spends one ad slot and leaves the total alone otherwise. */
+writeSt({
+  adCount: 0,
+  count: 0,
+  slots: [],
+  lastSentAt: new Date(TEST_NOW.getTime() - 2 * 60 * 60 * 1000).toISOString(),
+});
+e = run({ MODE: "ad", CHANGED: "" });
+ok("an ad run sends the ad", (e.out.match(/\[dry\]/g) || []).length === 2, e.out);
+ok("and moves the ad counter by one", JSON.parse(fs.readFileSync(statePath, "utf8")).adCount === 1, fs.readFileSync(statePath, "utf8"));
 
 const dated = articleSlugs
   .map((slug) => ({ slug, date: parseArticlePage(pageOf(slug, "ar"), slug, "ar").date }))
@@ -575,11 +603,16 @@ clearGap();
 e = run({ MODE: "articles", CHANGED: "" });
 ok("and it never sends again", !e.out.includes("[dry]"), e.out);
 
-/* The ceiling is not bypassed for articles. */
-writeSt({ articles: fresh, count: 4, day: today });
+/* Ads filling the day must not hold an article: the ceiling is ads only. */
+writeSt({ articles: fresh, count: 4, adCount: 4, day: today });
 clearGap();
 e = run({ MODE: "articles", CHANGED: "" });
-ok("a full day holds an article instead of dropping it", !e.out.includes("[dry]") && e.out.includes("cap"), e.out);
+ok("a day full of ads still sends the article", (e.out.match(/\[dry\]/g) || []).length === 2, e.out);
+
+/* The gap still holds it, and a held article is not marked sent. */
+writeSt({ articles: fresh, lastSentAt: TEST_NOW.toISOString() });
+e = run({ MODE: "articles", CHANGED: "" });
+ok("the gap holds an article instead of dropping it", !e.out.includes("[dry]") && e.out.includes("90 minutes"), e.out);
 ok("a held article is not marked sent",
   JSON.parse(fs.readFileSync(statePath, "utf8")).articles.length === fresh.length,
   JSON.stringify(JSON.parse(fs.readFileSync(statePath, "utf8")).articles.length));
