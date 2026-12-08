@@ -36,6 +36,14 @@
           (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
           navigator.standalone === true;
         if (!standalone) return;
+        /* Counting is for people, so three things that are only ever true of
+           our own checks are refused here. Each one has written a record that
+           was not a customer before: an automated browser reports itself on
+           navigator.webdriver; a local preview is not served over https; and a
+           page opened with ?ocverify=1 says out loud that it is a check. */
+        if (navigator.webdriver) return;
+        if (location.protocol !== "https:") return;
+        if (/[?&]ocverify=1(&|$)/.test(location.search || "")) return;
         var id = null;
         try { id = localStorage.getItem("oc_dev"); } catch (e) { return; }
         if (!id) {
