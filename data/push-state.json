@@ -1,10 +1,12 @@
 {
   "version": 1,
   "day": "2026-12-08",
-  "count": 7,
-  "adCount": 0,
-  "lastSentAt": "2026-12-08T16:08:12.096Z",
-  "slots": [],
+  "count": 8,
+  "adCount": 1,
+  "lastSentAt": "2026-12-08T18:36:00.755Z",
+  "slots": [
+    "20:30"
+  ],
   "marketHash": "54056594-874",
   "news": [
     "2026-12-06|طلب إحاطة بالبرلمان لتسريع إنتاج بدائل محلية للأعلاف ووضع استراتيجية وطنية",
@@ -36,5 +38,5 @@
     "crd-e-coli-respiratory",
     "salmonella-control"
   ],
-  "rotation": 0
+  "rotation": 1
 }
