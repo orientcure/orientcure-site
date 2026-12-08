@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T12:05:00+02:00",
+  "updated_at": "2026-12-08T18:06:00+02:00",
   "currency": "EGP",
   "note_ar": "الأسعار استرشادية. وكل رقم إما متوسط أسعار منشورة من أكثر من مصدر سوق، وإما نطاق سعري كما نشره المصدر. تُقرأ المصادر وتُحدَّث الأسعار مرتين يوميًا، والوقت أعلى الجدول هو وقت آخر قراءة. وتظهر عبارة «لم يتم التحديث» إذا لم يتوفر سعر من المصادر.",
   "note_en": "Prices are indicative. Each figure is either a market average of published prices from more than one source, or a price range as the source published it. The sources are read and the board is updated twice a day, and the time above the table is when they were last read. \"Not updated\" appears where no price is available from the sources.",
@@ -19,12 +19,12 @@
           "group_en": null,
           "farm": "108 - 115",
           "consumer": "120 - 125",
-          "farm_source": "القاهرة 24، آفاق، أجرى نيوز، تفصيلة، المصري اليوم",
-          "consumer_source": "المصري اليوم (الشرقية) 120-125، تفصيلة 120",
+          "farm_source": "الوطن (مزرعة/جملة 108-115)، تفصيلة، المصري اليوم، القاهرة 24",
+          "consumer_source": "الوطن 120-135، المصري اليوم (الشرقية) 120-125، تفصيلة 120",
           "price": "108 - 115",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-08T09:33:00+02:00",
+          "published_at": "2026-12-08T12:00:00+02:00",
           "consumer_note": "أُسقط 115 من القاهرة 24: يساوي أعلى سعر جملة منشور (115)، فلا يترك هامش تجزئة"
         },
         {
@@ -35,12 +35,13 @@
           "group_en": null,
           "farm": "118 - 120",
           "consumer": "125 - 135",
-          "farm_source": "القاهرة 24، آفاق، أجرى نيوز، تفصيلة، المصري اليوم",
-          "consumer_source": "المصري اليوم، تفصيلة، القاهرة 24",
+          "farm_source": "الوطن (مزرعة 118-120)، تفصيلة، المصري اليوم",
+          "consumer_source": "الوطن 130-145، تفصيلة، المصري اليوم",
           "price": "118 - 120",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-08T09:33:00+02:00"
+          "published_at": "2026-12-08T12:00:00+02:00",
+          "consumer_note": "القاهرة مباشر تنشر 105 جملة و115 للمستهلك للأحمر، وهي أقل من سعر المزرعة ولا تصلح للمقارنة"
         }
       ],
       "dual": true,
@@ -61,12 +62,12 @@
           "group_en": "Chicken",
           "farm": "65 - 66",
           "consumer": "72 - 81",
-          "farm_source": "المصري اليوم، القاهرة 24، جريدة المال، آفاق، أجرى نيوز، تفصيلة، بنكر",
-          "consumer_source": "المصري اليوم، القاهرة 24، تفصيلة، آفاق، بنكر",
+          "farm_source": "المصري اليوم، القاهرة 24، جريدة المال، بنكر، تفصيلة، أجرى نيوز",
+          "consumer_source": "المصري اليوم، القاهرة 24، تفصيلة، بنكر، آفاق",
           "price": "65 - 66",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-08T09:33:00+02:00"
+          "published_at": "2026-12-08T12:00:00+02:00"
         },
         {
           "id": "meat-baladi",
@@ -90,14 +91,15 @@
           "en": "Sasso",
           "group_ar": "دجاج",
           "group_en": "Chicken",
-          "farm": "80 - 86",
-          "consumer": "90 - 100",
-          "farm_source": "أجرى نيوز، آفاق، تفصيلة، بنكر، القاهرة 24، المصري اليوم",
-          "consumer_source": "آفاق، بنكر، تفصيلة، المصري اليوم، القاهرة 24، جريدة المال",
-          "price": "80 - 86",
+          "farm": "80 - 81",
+          "consumer": "90 - 94",
+          "farm_source": "جريدة المال، بنكر، تفصيلة، القاهرة مباشر، المصري اليوم",
+          "consumer_source": "بنكر 90-91، تفصيلة 90-94",
+          "price": "80 - 81",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-08T09:33:00+02:00"
+          "published_at": "2026-12-08T12:00:00+02:00",
+          "consumer_note": "القاهرة مباشر نشرت خبرا منفصلا اليوم يقول إن الساسو تراجع 5 جنيهات إلى 75-76، بينما صفحاتها الأخرى وبنكر وتفصيلة وجريدة المال تقول 80-81؛ لم يُعتمد رقم 75-76"
         },
         {
           "id": "meat-razi",
@@ -105,14 +107,15 @@
           "en": "Razi / Fayoumi",
           "group_ar": "دجاج",
           "group_en": "Chicken",
-          "farm": "94 - 100",
+          "farm": "94 - 95",
           "consumer": "104 - 110",
-          "farm_source": "آفاق، تفصيلة، بنكر، المصري اليوم",
+          "farm_source": "بنكر، تفصيلة، القاهرة مباشر، المصري اليوم",
           "consumer_source": "آفاق، المصري اليوم",
-          "price": "94 - 100",
+          "price": "94 - 95",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-08T09:33:00+02:00"
+          "published_at": "2026-12-08T12:00:00+02:00",
+          "consumer_note": "الحمراء/الرزي 94-95 في كل مصادر اليوم؛ الحد الأعلى 100 السابق لم يُنشر اليوم"
         },
         {
           "id": "meat-mothers",
@@ -600,12 +603,12 @@
           "group_en": null,
           "farm": "22750 - 25900",
           "consumer": null,
-          "farm_source": "جريدة المال",
+          "farm_source": "جريدة المال، تفصيلة",
           "consumer_source": "",
           "price": "22750 - 25900",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-07T13:49:00+02:00"
+          "published_at": "2026-12-08T14:00:00+02:00"
         },
         {
           "id": "feed-grower",
@@ -615,12 +618,12 @@
           "group_en": null,
           "farm": "22650 - 25600",
           "consumer": null,
-          "farm_source": "تفاصيلة",
+          "farm_source": "تفصيلة",
           "consumer_source": "",
           "price": "22650 - 25600",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-03T09:30:00+02:00"
+          "published_at": "2026-12-08T14:00:00+02:00"
         },
         {
           "id": "feed-finisher",
@@ -628,14 +631,14 @@
           "en": "Finisher feed",
           "group_ar": null,
           "group_en": null,
-          "farm": "22500 - 25400",
+          "farm": "22500 - 25450",
           "consumer": null,
-          "farm_source": "تفاصيلة",
+          "farm_source": "تفصيلة",
           "consumer_source": "",
-          "price": "22500 - 25400",
+          "price": "22500 - 25450",
           "avg": false,
           "card": false,
-          "published_at": "2026-12-03T09:30:00+02:00"
+          "published_at": "2026-12-08T14:00:00+02:00"
         }
       ],
       "dual": false,
