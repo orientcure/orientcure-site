@@ -22,7 +22,7 @@ only ever writes `data/push-state.json`.
 | `tools/push/test.mjs` | Tests. `node tools/push/test.mjs` (needs `npm i web-push`). |
 | `tools/push/stamp.mjs` | Recomputes the `?v=` cache-busting hashes. Run it after editing `push.js` or `site.js`. |
 | `tools/push/firestore.rules` | Paste into Firestore > Rules. |
-| `data/push-state.json` | Counters: today's count, slots used, last market hash, rotation position, seen news, offers and article slugs. Committed by the workflow. |
+| `data/push-state.json` | Counters: today's total count and how many of those were ads or offers, slots used, last market hash, rotation position, seen news, offers and article slugs. Committed by the workflow. |
 | `.github/workflows/push-notify.yml` | The schedule and the triggers. |
 
 ## How sending is decided
@@ -45,17 +45,22 @@ only ever writes `data/push-state.json`.
   never used as the body. A page without a hook is held rather than sent as a
   bare title: it stays unseen and goes out once a hook lands, and the run
   summary names it.
-- A cron every 30 minutes checks the two ad slots, 12:30 and 20:30 Cairo time.
+- A cron every 10 minutes checks the two ad slots, 12:30 and 20:30 Cairo time.
   The ad is the only thing the cron can send: market, news and articles are
   decided from the files a push changed, and a cron run changes nothing.
-- The ceiling is the same for every kind, articles included: at most 4 pushes a
-  day, at least 90 minutes apart, nothing between 22:00 and 06:00. Anything
-  held is not marked as sent, so the next run picks it up instead of losing it.
+- Two limits, and they cover different things. Ads and offers (product and
+  package ads, the rotating ad, promo codes) share a ceiling of 4 a day; one
+  offer in a bundle of two counts as two. The board, news and articles sit
+  outside that ceiling: they are the reason someone installs the app, so a full
+  day of ads can never keep them back. Everything, ads included, is at least 90
+  minutes after the previous push, and nothing goes out between 22:00 and 06:00.
+  Anything held is not marked as sent, so the next run picks it up instead of
+  losing it.
 - Rotation alternates product, package, product, package across all 19 items,
   so the same one comes round about every 9-10 days.
 
 Times and limits live at the top of `tools/push/lib.mjs`
-(`AD_SLOTS`, `MAX_PER_DAY`, `MIN_GAP_MIN`, `QUIET_FROM`, `QUIET_TO`).
+(`AD_SLOTS`, `MAX_ADS_PER_DAY`, `MIN_GAP_MIN`, `QUIET_FROM`, `QUIET_TO`).
 
 ## Setup, once
 
