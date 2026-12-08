@@ -35,3 +35,37 @@ The generator is deterministic and safe to re-run. It is not yet wired to CI:
 pushes and is the natural home for a `--check` step, but adding it needs a commit
 to a workflow file, which the deploy token cannot do (no `workflow` scope).
 Until that step exists, run the generator as part of every market data commit.
+
+# The share card images
+
+`assets/img/market/card-ar.png` and `card-en.png` are the `og:image` of
+`/market/` and `/en/market/`. They are what anyone sees when the board is shared
+on WhatsApp, so a card rendered from an old data file previews yesterday's
+prices. They used to be rendered by hand, and they drifted.
+
+`card.mjs` renders both cards from `data/market-prices.json`: same eleven rows,
+same four-column grid, the read time taken from the JSON's `updated_at` and
+nothing else. It also writes `assets/img/market/card-stamp.json`, which records
+the `updated_at` the cards were rendered from and the SHA-256 of each PNG.
+
+## Run it
+
+```sh
+node tools/market/card.mjs          # render both cards, then write the stamp
+node tools/market/card.mjs --check  # exit 1 if the cards do not match the data
+```
+
+Run it after every change to `data/market-prices.json`, in the same commit as
+the data change. It needs a local Chrome; set `CHROME_BIN` if it is not on PATH.
+
+`--check` does not render anything and needs no browser: it fails when the
+stamp's `updated_at` is not the data's `updated_at`, when a PNG is missing, or
+when a PNG's hash is not the one the generator wrote. That last case catches a
+card edited by hand or replaced from somewhere else.
+
+## Automation status
+
+Same limit as the snapshot generator: wiring `node tools/market/card.mjs --check`
+into `.github/workflows/market-snapshot.yml` needs a commit to a workflow file,
+and the deploy token has no `workflow` scope. Until someone adds that step, the
+generator runs as part of every market data commit.
