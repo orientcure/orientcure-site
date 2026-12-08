@@ -9,7 +9,10 @@ export const BASE = "https://orientcure.github.io/orientcure-site/";
    gives each slot two chances to run. */
 export const AD_SLOTS = ["12:30", "20:30"];
 export const SLOT_WINDOW_MIN = 60;
-export const MAX_PER_DAY = 4;
+/* The daily ceiling covers ads and offers only: product and package ads, the
+   rotating ad, and promo codes. The board, news and articles are the reason
+   someone installs the app, so they never spend an ad slot. */
+export const MAX_ADS_PER_DAY = 4;
 export const MIN_GAP_MIN = 90;
 export const QUIET_FROM = 22 * 60; /* 22:00 */
 export const QUIET_TO = 6 * 60; /* 06:00 */
@@ -323,13 +326,15 @@ export function rotationList(products, packages) {
 /**
  * Decide what to send now.
  * candidates: [{type:'market'|'news'|'offers'|'ad', payloadFactory(lang)}]
- * Order of precedence: market, news, offers, ad. Ads are the only skippable kind.
+ * Order of precedence: market, news, offers, ad. Ads and offers are the only
+ * kinds the daily ceiling holds back; the content kinds always go out.
  */
 export function planSends({ state, now, candidates }) {
   const st = {
     version: 1,
     day: now.day,
     count: 0,
+    adCount: 0,
     lastSentAt: null,
     slots: [],
     marketHash: "",
@@ -343,6 +348,7 @@ export function planSends({ state, now, candidates }) {
   if (st.day !== now.day) {
     st.day = now.day;
     st.count = 0;
+    st.adCount = 0;
     st.slots = [];
   }
 
@@ -353,8 +359,8 @@ export function planSends({ state, now, candidates }) {
   }
 
   const chosen = [];
-  let used = 0;
-  const left = () => MAX_PER_DAY - (Number(st.count) || 0) - used;
+  let usedAds = 0;
+  const adsLeft = () => MAX_ADS_PER_DAY - (Number(st.adCount) || 0) - usedAds;
   const tooSoon = () => {
     if (lastMin == null) return false;
     const diff = now.minutes - lastMin;
@@ -388,9 +394,10 @@ export function planSends({ state, now, candidates }) {
       }
     }
 
-    /* The ceiling is the same for every kind: quiet hours, the gap since the
-       last push, and the daily cap. A held message is not marked as sent, so
-       the next run picks it up again instead of losing it. */
+    /* Quiet hours and the gap since the last push hold every kind. The daily
+       ceiling holds ads and offers only, so a full day of ads can never keep
+       the board or an article from going out. A held message is not marked as
+       sent, so the next run picks it up again instead of losing it. */
     if (isQuiet(now.minutes)) {
       hold(c, "quiet hours");
       continue;
@@ -400,22 +407,14 @@ export function planSends({ state, now, candidates }) {
       continue;
     }
     const weight = weightOf(c);
-    if (weight > left()) {
-      hold(c, `daily cap ${MAX_PER_DAY} reached`);
-      continue;
-    }
-    /* The midday ad never takes the last slot of the day. The board publishes
-       again at 18:00 and matters more to the shop than the midday ad; a board
-       held by the cap is a board that never goes out, while an ad held by the
-       cap is only a missed ad. The evening ad comes after the board, so it is
-       free to take the last slot. */
-    if (c.type === "ad" && c.slot === "12:30" && weight >= left()) {
-      hold(c, "keeping the last slot for the evening board");
+    const spendsAdSlot = c.type === "ad" || c.type === "offers";
+    if (spendsAdSlot && weight > adsLeft()) {
+      hold(c, `daily cap of ${MAX_ADS_PER_DAY} ads and offers reached`);
       continue;
     }
 
     chosen.push(c);
-    used += weight;
+    if (spendsAdSlot) usedAds += weight;
     /* This push is now the newest push, so the gap applies to the candidates
        after it too. Without this a run that finds several kinds at once sends
        them all in one burst, and the 90 minute rule only ever holds between
