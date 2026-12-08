@@ -228,6 +228,48 @@
       .catch(function () { /* keep the built-in snapshot */ });
   }
 
+  /* ---------------------------------------------------------- article copy-link
+     The "copy link" button on article pages (.share .s-cp[data-copy]). One
+     delegated listener, so every article page works with no per-page edit.
+     Order: Clipboard API, then a hidden textarea, then a prompt() with the link
+     preselected so the reader can copy it by hand. Never fails silently.
+     News item pages carry their own inline handler (data-news-copy). */
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest(".share .s-cp[data-copy]") : null;
+    if (!b || b.hasAttribute("data-news-copy")) return;
+    e.preventDefault();
+    var t = b.getAttribute("data-copy") || location.href;
+    var old = b.getAttribute("data-label") || b.textContent;
+    b.setAttribute("data-label", old);
+    function flash(msg) {
+      b.textContent = msg;
+      clearTimeout(b._ocT);
+      b._ocT = setTimeout(function () { b.textContent = old; }, 1800);
+    }
+    function ok() { flash(b.getAttribute("data-done") || old); }
+    function manual() {
+      try { window.prompt(AR ? "انسخ الرابط:" : "Copy this link:", t); } catch (x) {}
+      flash(old);
+    }
+    function legacy() {
+      var ta = document.createElement("textarea");
+      ta.value = t;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      document.body.appendChild(ta);
+      ta.select();
+      try { ta.setSelectionRange(0, t.length); } catch (x) {}
+      var done = false;
+      try { done = document.execCommand("copy"); } catch (x) {}
+      document.body.removeChild(ta);
+      if (done) ok(); else manual();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(ok, legacy);
+    } else { legacy(); }
+  });
+
   /* ---------------------------------------------------------- news list
      Items come from data/news.json at runtime, so publishing news is a data
      edit only. Missing or malformed data leaves the built-in empty state. */
