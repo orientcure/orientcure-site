@@ -1808,3 +1808,16 @@ html[lang="en"] .oc-foot h2 { letter-spacing: 0.1em; text-transform: uppercase; 
 /* tighter tab strip so the four tabs fit a 360px phone without a swipe */
 .oc-tabs .oc-tab { gap: 3px; }
 .oc-tabs .oc-tab .oc-i { inline-size: 16px; block-size: 16px; }
+
+/* ---------- contact page: social accounts row ---------- */
+.oc-social { margin-block-start: 24px; }
+.oc-social__h { margin: 0 0 12px; font-size: 18px; }
+.oc-social__row { display: flex; flex-wrap: wrap; gap: 10px; }
+.oc-social__a {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 999px;
+  border: 1px solid var(--oc-line); background: #fff; color: var(--oc-green-800);
+  transition: background .16s ease, border-color .16s ease, color .16s ease;
+}
+.oc-social__a:hover { background: var(--oc-green-800); border-color: var(--oc-green-800); color: #fff; }
+.oc-social__a:focus-visible { outline: 2px solid var(--oc-green-800); outline-offset: 2px; }
