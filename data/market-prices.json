@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T18:07:00+02:00",
+  "updated_at": "2026-12-08T06:06:00+02:00",
   "currency": "EGP",
   "note_ar": "الأسعار استرشادية. وكل رقم إما متوسط أسعار منشورة من أكثر من مصدر سوق، وإما نطاق سعري كما نشره المصدر. تُقرأ المصادر وتُحدَّث الأسعار مرتين يوميًا، والوقت أعلى الجدول هو وقت آخر قراءة. وتظهر عبارة «لم يتم التحديث» إذا لم يتوفر سعر من المصادر.",
   "note_en": "Prices are indicative. Each figure is either a market average of published prices from more than one source, or a price range as the source published it. The sources are read and the board is updated twice a day, and the time above the table is when they were last read. \"Not updated\" appears where no price is available from the sources.",
@@ -27,7 +27,7 @@
           ],
           "calc": "110.25 -> 110",
           "spread": "109.5-111",
-          "corroboration": "المرشد للدواجن 7 ديسمبر: بورصة البيض عند الشركات 112 أبيض و120 أحمر، وهو سعر الشركات لا المزرعة"
+          "corroboration": "المصري اليوم 8 ديسمبر: كرتونة أبيض جملة 110؛ المرشد للدواجن 7 ديسمبر: 112 لدى الشركات؛ لا نشر جديد لسعر المزرعة اليوم"
         },
         {
           "id": "eggs-red",
@@ -45,7 +45,7 @@
           ],
           "calc": "119.75 -> 120",
           "spread": "119-120.5",
-          "corroboration": "المرشد للدواجن: 120 أحمر لدى الشركات؛ القاهرة مباشر تنشر 120 و130 للمستهلك"
+          "corroboration": "المصري اليوم 8 ديسمبر: كرتونة أحمر جملة 120؛ المرشد للدواجن 7 ديسمبر: 120 لدى الشركات؛ لا نشر جديد لسعر المزرعة اليوم"
         }
       ]
     },
@@ -62,22 +62,22 @@
           "en": "White broiler meat",
           "price": "65",
           "basis": "farm-gate, per kg",
-          "source": "القاهرة مباشر + جريدة المال + الوطن + المصري اليوم + صدى البلد + مصر تايمز",
-          "source_url": "https://www.cairomubasher.com/263295 ; https://almalnews.com/2152057/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D9%81%D8%B1%D8%A7%D8%AE-%D9%81%D9%8A-%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%AC%D9%86-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A5%D8%AB%D9%86%D9%8A%D9%86/ ; https://www.elwatannews.com/news/details/8411613 ; https://www.almasryalyoum.com/news/details/4431430 ; https://www.elbalad.news/7208007 ; https://www.masrtimes.com/786009",
-          "published_at": "2026-12-07T17:03:00+02:00",
+          "source": "المصري اليوم + القاهرة مباشر + جريدة المال + الوطن + صدى البلد + مصر تايمز",
+          "source_url": "https://www.almasryalyoum.com/news/details/4431868 ; https://www.cairomubasher.com/263295 ; https://www.alwatannews.com/news/details/8411613",
+          "published_at": "2026-12-08T00:41:00+02:00",
           "avg": true,
           "figures_averaged": [
-            "القاهرة مباشر 7 ديسمبر 09:25: 65-66 (mid 65.5)",
-            "جريدة المال 7 ديسمبر 09:01: 65-66 (mid 65.5)",
-            "الوطن 7 ديسمبر 10:20: 65-66 (mid 65.5)",
-            "المصري اليوم 7 ديسمبر 17:03: 64",
-            "المصري اليوم 02:48: 63-65 (mid 64)",
-            "صدى البلد 7 ديسمبر 05:00: 65",
-            "مصر تايمز 03:19: 63-65 (mid 64)"
+            "المصري اليوم 8 ديسمبر 00:41: 65-66 (mid 65.5)",
+            "القاهرة مباشر 7 ديسمبر: 65-66 (mid 65.5)",
+            "جريدة المال 7 ديسمبر: 65-66 (mid 65.5)",
+            "الوطن 7 ديسمبر: 65-66 (mid 65.5)",
+            "صدى البلد 7 ديسمبر: 65",
+            "المصري اليوم 7 ديسمبر: 64",
+            "مصر تايمز 7 ديسمبر: 63-65 (mid 64)"
           ],
-          "calc": "average 64.9 -> 65",
+          "calc": "average 65.0 -> 65",
           "spread": "63-66",
-          "corroboration": "most exchange-quoting outlets print 65-66 and describe the market as stable; ثروت الزيني عبر صدى البلد says the exchange is 64 with execution from 63 and some deals at 58, so actual deals can print below the quote"
+          "corroboration": "المصري اليوم 8 ديسمبر: استقرار الفراخ البيضاء؛ ساسو التسمين نزل إلى 80-81 في البورصة (تراجع 4 جنيهات) وهو غير مدرج على اللوحة"
         },
         {
           "id": "meat-baladi",
@@ -97,7 +97,7 @@
           "source": "القاهرة مباشر + المصري اليوم + مصر تايمز + صدى البلد",
           "source_url": "https://www.cairomubasher.com/263295 ; https://www.almasryalyoum.com/news/details/4430860 ; https://www.masrtimes.com/786009 ; https://www.elbalad.news/7208007",
           "published_at": "2026-12-07T17:03:00+02:00",
-          "corroboration": "المصري اليوم prints a single 90 for baladi in its 02:05 piece; still the only outlier and not adopted"
+          "corroboration": "لا رقم بلدي جديد صادر اليوم حتى هذه الساعة؛ آخر قراءة 7 ديسمبر"
         }
       ]
     },
@@ -114,14 +114,14 @@
           "en": "White broiler chicks",
           "price": "15 - 22",
           "basis": "hatchery/company chicks, per chick",
-          "source": "أجري نيوز + المرشد للدواجن",
-          "source_url": "https://www.agrinewz.com/1469933 ; https://www.elmorshdledwagn.com/prices/1",
-          "published_at": "2026-12-07T13:15:00+02:00",
-          "corroboration": "أرضك lists الدقهلية at 24, the top of yesterday's range; كتكوت أبيض أهالي 12-17 is a different product and stays off the board",
+          "source": "عالم المال + المرشد للدواجن",
+          "source_url": "https://alamalmal.net/article/945214/%D8%A7%D8%B3%D8%AA%D9%82%D8%B1%D8%A7%D8%B1-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D9%83%D8%AA%D8%A7%D9%83%D9%8A%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%A8%D9%8A%D8%B6-%D9%8A%D8%B3%D8%AC%D9%84-22 ; https://www.elmorshdledwagn.com/prices/1",
+          "published_at": "2026-12-08T06:00:00+02:00",
+          "corroboration": "الدقهلية 24 هو أعلى سعر في قائمة الشركات؛ كتكوت أبيض أهالي 12-17 منتج مختلف ويبقى خارج اللوحة",
           "avg": false,
           "figures_averaged": [
-            "أجري نيوز 7 ديسمبر 13:15: كتكوت أبيض شركات 17-22",
-            "المرشد للدواجن 7 ديسمبر (أسعار الشركات): 15 إلى 22"
+            "عالم المال 8 ديسمبر: كتكوت أبيض شركات 17-22، وقائمة الشركات من 19 إلى 24",
+            "المرشد للدواجن 7 ديسمبر: 15 إلى 22"
           ],
           "calc": "range as published; not averaged",
           "spread": "15-22"
@@ -141,7 +141,7 @@
           "source": "أجري نيوز",
           "source_url": "https://www.agrinewz.com/1469668",
           "published_at": "2026-12-05",
-          "corroboration": "no outlet has named this strain since 5 Dec; أرضك prints an unlabelled بلدي 11-12 which is not merged into it"
+          "corroboration": "عالم المال 8 ديسمبر وأرضك 7 ديسمبر ينشران كتكوت بلدي 11-12، بينما القاهرة مباشر نشرت 8.5-9.5 في 6 ديسمبر وأجري نيوز 6.5-7.5 في 5 ديسمبر؛ التسميات والأساس مختلفان ولا تُدمج"
         },
         {
           "id": "chicks-baladi-moshaar",
@@ -158,7 +158,7 @@
           "source": "القاهرة مباشر",
           "source_url": "https://www.cairomubasher.com/262622",
           "published_at": "2026-12-06T12:27:00+02:00",
-          "corroboration": "nothing from a named outlet today; أرضك alone prints نحو 10 for the feathered baladi, a jump of three pounds on one aggregator, so the 6 Dec figure stands until a named outlet publishes"
+          "corroboration": "عالم المال 8 ديسمبر وأرضك 7 ديسمبر ينشران 10 جنيهات للبلدي المشعر على أساس قوائم الشركات، بينما القاهرة مباشر نشرت 6.75-7.5 في 6 ديسمبر؛ الفارق في الأساس ولا يُدمج الرقمان، وينتظر قرار المالك"
         },
         {
           "id": "chicks-sasso",
@@ -166,17 +166,17 @@
           "en": "Sasso chicks",
           "price": "18",
           "basis": "hatchery sasso chicks, per chick",
-          "source": "أجري نيوز + المرشد للدواجن",
-          "source_url": "https://www.agrinewz.com/1469933 ; https://www.elmorshdledwagn.com/prices/1",
-          "published_at": "2026-12-07T13:15:00+02:00",
+          "source": "عالم المال + أجري نيوز",
+          "source_url": "https://alamalmal.net/article/945214/%D8%A7%D8%B3%D8%AA%D9%82%D8%B1%D8%A7%D8%B1-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D9%83%D8%AA%D8%A7%D9%83%D9%8A%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%A8%D9%8A%D8%B6-%D9%8A%D8%B3%D8%AC%D9%84-22 ; https://www.agrinewz.com/1469933",
+          "published_at": "2026-12-08T06:00:00+02:00",
           "avg": true,
           "figures_averaged": [
-            "أجري نيوز 7 ديسمبر: ساسو 17-18 (mid 17.5)",
-            "المرشد للدواجن 7 ديسمبر: ساسو 20 لدى شركة واحدة"
+            "عالم المال 8 ديسمبر: ساسو 17-18 (mid 17.5)",
+            "أجري نيوز 7 ديسمبر: ساسو 17-18 (mid 17.5)"
           ],
           "calc": "17.5 -> 18",
           "spread": "17-18",
-          "corroboration": "ساسو بيور 18-19 is a separate product and stays off the board"
+          "corroboration": "ساسو بيور 19 منتج مختلف ويبقى خارج اللوحة"
         }
       ]
     },
