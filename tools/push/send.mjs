@@ -280,7 +280,8 @@ function activeOffer(p) {
    instead of depending on the time of day the suite happens to run. Actions
    never sets it. */
 const now = cairoNow(process.env.OC_NOW ? new Date(process.env.OC_NOW) : undefined);
-const today = state.day === now.day ? state : { ...state, day: now.day, count: 0, slots: [] };
+const today =
+  state.day === now.day ? state : { ...state, day: now.day, count: 0, adCount: 0, slots: [] };
 
 /* ------------------------------------------------------------- main flow */
 
@@ -432,11 +433,14 @@ if (!messages.length) {
 }
 
 const jobs = [];
+let adJobs = 0;
 for (const m of messages) {
   if (m.type === "offers") {
     for (const item of m.items) jobs.push({ factory: item.factory });
+    adJobs += m.items.length;
   } else {
     jobs.push({ factory: m.factory });
+    if (m.type === "ad") adJobs += 1;
   }
 }
 
@@ -458,6 +462,7 @@ for (const m of messages) {
   }
 }
 nextState.count = (Number(today.count) || 0) + jobs.length;
+nextState.adCount = (Number(today.adCount) || 0) + adJobs;
 nextState.lastSentAt = new Date().toISOString();
 
 writeState(nextState);
