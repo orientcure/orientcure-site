@@ -8,7 +8,10 @@
    "name_en": "The Complete Cycle (mixed, 35 days)",
    "days_ar": "35 يوم",
    "days_en": "35 days",
-   "price_egp": 13800,
+   "price_egp": 12420,
+   "old_price_egp": 13800,
+   "saving_egp": 1380,
+   "discount_pct": 10,
    "packs_ar": "مالتي فيت لتر + في سي إنزيمكس نصف لتر + إنترو جارد بلس لتر + أوروديار لتر + بروموتان بلس كيلو + توكسانو لتر + ليفورو لتر + اورونيل كيلو",
    "packs_en": "Multi Vit 1 L + VC Enzymax 0.5 L + Entero Guard Plus 1 L + Oro Diare 1 L + Promotan Plus 1 kg + Tuxano 1 L + Livoro 1 L + Orio Nil 1 kg",
    "contents": [
@@ -125,7 +128,10 @@
    "name_en": "The Complete Economy Cycle (35 days)",
    "days_ar": "35 يوم",
    "days_en": "35 days",
-   "price_egp": 8700,
+   "price_egp": 7830,
+   "old_price_egp": 8700,
+   "saving_egp": 870,
+   "discount_pct": 10,
    "packs_ar": "مالتي فيت لتر + في سي إنزيمكس نصف لتر + إنترو جارد بلس لتر + كينا ليكتين نصف لتر + او كرينت بلس لتر + ليفورو لتر + اورونيل كيلو",
    "packs_en": "Multi Vit 1 L + VC Enzymax 0.5 L + Entero Guard Plus 1 L + Kena Lectin 0.5 L + Ocrint Plus 1 L + Livoro 1 L + Orio Nil 1 kg",
    "contents": [
@@ -229,7 +235,10 @@
    "name_en": "The Complete Imported Cycle (35 days)",
    "days_ar": "35 يوم",
    "days_en": "35 days",
-   "price_egp": 15100,
+   "price_egp": 13590,
+   "old_price_egp": 15100,
+   "saving_egp": 1510,
+   "discount_pct": 10,
    "packs_ar": "مالتي فيت لتر + بروموتان بلس كيلو + إنترو جارد بلس لتر + سيراميون نصف لتر × 2 + توكسانو لتر + ليفورو لتر + اورونيل كيلو",
    "packs_en": "Multi Vit 1 L + Promotan Plus 1 kg + Entero Guard Plus 1 L + Seramune 0.5 L × 2 + Tuxano 1 L + Livoro 1 L + Orio Nil 1 kg",
    "contents": [
@@ -334,7 +343,10 @@
    "name_en": "Weight Gain Package",
    "days_ar": "من يوم 20 لآخر الدورة، 16 يوم تغطية",
    "days_en": "From day 20 to the end of the cycle, 16 days of cover",
-   "price_egp": 9900,
+   "price_egp": 8910,
+   "old_price_egp": 9900,
+   "saving_egp": 990,
+   "discount_pct": 10,
    "packs_ar": "بروموتان بلس كيلو + إنترو جارد بلس لتر + في سي إنزيمكس لتر + توكسانو لتر + ليفورو لتر",
    "packs_en": "Promotan Plus 1 kg + Entero Guard Plus 1 L + VC Enzymax 1 L + Tuxano 1 L + Livoro 1 L",
    "contents": [
@@ -427,7 +439,10 @@
    "name_en": "Immunity Package 1",
    "days_ar": "",
    "days_en": "",
-   "price_egp": 4400,
+   "price_egp": 3960,
+   "old_price_egp": 4400,
+   "saving_egp": 440,
+   "discount_pct": 10,
    "packs_ar": "كينا ليكتين نصف لتر + أوروديار لتر",
    "packs_en": "Kena Lectin 0.5 L + Oro Diare 1 L",
    "contents": [
@@ -466,7 +481,10 @@
    "name_en": "Immunity Package 2",
    "days_ar": "",
    "days_en": "",
-   "price_egp": 6400,
+   "price_egp": 5760,
+   "old_price_egp": 6400,
+   "saving_egp": 640,
+   "discount_pct": 10,
    "packs_ar": "كينا ليكتين نصف لتر + سيراميون نصف لتر × 2",
    "packs_en": "Kena Lectin 0.5 L + Seramune 0.5 L × 2",
    "contents": [
@@ -511,14 +529,18 @@
     {
      "id": "tuxano",
      "product_slug": "tuxano",
-     "price_egp": 3000,
+     "price_egp": 2700,
+     "old_price_egp": 3000,
+     "saving_egp": 300,
      "label_ar": "توكسانو",
      "label_en": "Tuxano"
     },
     {
      "id": "ocrint-plus",
      "product_slug": "ocrint-plus",
-     "price_egp": 2300,
+     "price_egp": 2070,
+     "old_price_egp": 2300,
+     "saving_egp": 230,
      "label_ar": "او كرينت بلس",
      "label_en": "Ocrint Plus"
     }
@@ -567,14 +589,18 @@
     {
      "id": "tuxano",
      "product_slug": "tuxano",
-     "price_egp": 6300,
+     "price_egp": 5670,
+     "old_price_egp": 6300,
+     "saving_egp": 630,
      "label_ar": "توكسانو",
      "label_en": "Tuxano"
     },
     {
      "id": "ocrint-plus",
      "product_slug": "ocrint-plus",
-     "price_egp": 5600,
+     "price_egp": 5040,
+     "old_price_egp": 5600,
+     "saving_egp": 560,
      "label_ar": "او كرينت بلس",
      "label_en": "Ocrint Plus"
     }

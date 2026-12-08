@@ -17,6 +17,8 @@
 
     var btns = box.querySelectorAll("[data-opt]");
     var priceEl = root.querySelector("[data-pkg-price] [data-num]");
+    var wasEl = root.querySelector("[data-pkg-was]");
+    var saveEl = root.querySelector("[data-pkg-save]");
     var addEl = root.querySelector("[data-pkg-add]");
     var row = root.parentNode.querySelector("[data-binder-row]");
 
@@ -28,6 +30,8 @@
         btns[k].setAttribute("aria-checked", btns[k].getAttribute("data-opt") === id ? "true" : "false");
       }
       if (priceEl) priceEl.textContent = v.price;
+      if (wasEl && v.old) wasEl.textContent = v.old;
+      if (saveEl && v.save) saveEl.textContent = v.save;
       if (addEl) addEl.setAttribute("data-add", v.add);
       if (row && v.row) {
         var name = row.querySelector('[data-cell="name"]');
