@@ -463,6 +463,12 @@ for (const m of messages) {
 }
 nextState.count = (Number(today.count) || 0) + jobs.length;
 nextState.adCount = (Number(today.adCount) || 0) + adJobs;
+/* The two counters, printed in the run summary so the split is visible in the
+   run itself and not only in the state file: everything that went out today,
+   how much of that was ads and offers, and what this run spent. */
+note(
+  `counters: ${nextState.count} pushes today, ${nextState.adCount} ads or offers among them, this run spent ${adJobs}`,
+);
 nextState.lastSentAt = new Date().toISOString();
 
 writeState(nextState);
