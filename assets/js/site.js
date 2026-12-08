@@ -252,7 +252,19 @@
         { year: "numeric", month: "long", day: "numeric" });
     } catch (e) { return v.trim(); }
   }
-  function paintNews(wrap, items, root) {
+  function paintNews(wrap, items, root, pins) {
+    pins = pins || {};
+    function pinOf(it) {
+      var k = safeUrl(it.source_url) || ("t:" + String(it.title_ar || it.title_en || "").trim());
+      var p = pins[k];
+      return p && p.slug ? p : null;
+    }
+    function itemHref(it) {
+      var p = pinOf(it);
+      if (!p || !p.langs || !p.langs.length) return "";
+      var lang = p.langs.indexOf(AR ? "ar" : "en") >= 0 ? (AR ? "ar" : "en") : p.langs[0];
+      return root + (lang === "ar" ? "news/" : "en/news/") + p.slug + "/";
+    }
     var list = items.filter(function (it) {
       return it && typeof it === "object" && newsText(it, "title") && newsText(it, "body");
     }).slice(0, 60);
@@ -264,6 +276,7 @@
       var href = safeUrl(it.source_url);
       var img = safeUrl(it.image);
       var date = fmtDate(it.date);
+      var itemPage = itemHref(it);
       var meta = [];
       if (date) meta.push('<time datetime="' + esc(it.date || "") + '">' + esc(date) + "</time>");
       if (source) {
@@ -277,8 +290,9 @@
       return '<article class="oc-news__item' + (img ? " oc-news__item--pic" : "") + '">' + pic +
         '<div class="oc-news__body">' +
         (meta.length ? '<p class="oc-news__meta">' + meta.join(' <span aria-hidden="true">·</span> ') + "</p>" : "") +
-        "<h2>" + esc(title) + "</h2>" +
+        "<h2>" + (itemPage ? '<a href="' + esc(itemPage) + '">' + esc(title) + "</a>" : esc(title)) + "</h2>" +
         "<p class=\"oc-news__text\">" + esc(body) + "</p>" +
+        (itemPage ? '<a class="oc-link-arrow" href="' + esc(itemPage) + '">' + (AR ? "افتح الخبر وشاركه" : "Open and share this item") + "</a>" : "") +
         (href ? '<a class="oc-link-arrow" href="' + esc(href) + '" rel="noopener nofollow" target="_blank">' +
           (AR ? "قراءة الخبر من المصدر" : "Read at the source") + "</a>" : "") +
         "</div></article>";
@@ -293,11 +307,16 @@
   $$("[data-news]").forEach(function (wrap) {
     var src = wrap.getAttribute("data-news-source") || (ROOT + "data/news.json");
     if (!window.fetch) return;
+    var root0 = src.replace(/data\/news\.json.*$/, "");
+    var pinsReq = fetch(root0 + "data/news-slugs.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { return d && d.slugs ? d.slugs : {}; })
+      .catch(function () { return {}; });
     fetch(src, { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!data || !Array.isArray(data.items)) return;
-        paintNews(wrap, data.items, src.replace(/data\/news\.json.*$/, ""));
+        return pinsReq.then(function (pins) { paintNews(wrap, data.items, root0, pins); });
       })
       .catch(function () { /* keep the built-in empty state */ });
   });

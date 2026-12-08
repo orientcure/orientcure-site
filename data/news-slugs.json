@@ -1,0 +1,96 @@
+{
+  "note": "Written by tools/news/pages.mjs. Pins each news item to its URL slug so a later edit of the headline or date never moves a page. Do not edit by hand; to choose a slug, set an optional \"slug\" on the item in data/news.json before its first publish.",
+  "slugs": {
+    "https://www.masrawy.com/news/news_egypt/details/2026/12/7/3090614/%D9%85%D9%86%D8%AA%D8%AC%D9%88-%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%AC%D9%86-%D9%84%D9%80-%D9%85%D8%B5%D8%B1%D8%A7%D9%88%D9%8A-%D9%82%D8%B1%D8%A7%D8%B1-%D8%AD%D9%85%D9%88%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D9%82%D9%84-%D9%8A%D9%87%D8%AF%D8%AF-%D8%A8%D8%B2%D9%8A%D8%A7%D8%AF%D8%A9-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%AC%D9%86-%D9%88%D8%A7%D9%84%D8%A8%D9%8A%D8%B6": {
+      "slug": "2026-12-07-8173f8",
+      "langs": [
+        "ar",
+        "en"
+      ]
+    },
+    "https://www.cairo24.com/2542564": {
+      "slug": "2026-12-07-0bdde0",
+      "langs": [
+        "ar",
+        "en"
+      ]
+    },
+    "https://almalnews.com/2152093/%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF-%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%AC%D9%86-%D9%8A%D9%82%D8%AA%D8%B1%D8%A8-%D9%85%D9%86-%D8%AA%D9%88%D9%81%D9%8A%D8%B1-%D9%82%D8%B1%D9%88%D8%B6-%D8%AA%D8%B4%D8%BA%D9%8A%D9%84%D9%8A%D8%A9/": {
+      "slug": "2026-12-07-6998cf",
+      "langs": [
+        "ar",
+        "en"
+      ]
+    },
+    "https://www.cairo24.com/2542594": {
+      "slug": "2026-12-07-2b1d9e",
+      "langs": [
+        "ar",
+        "en"
+      ]
+    },
+    "https://www.egypttelegraph.com/article/303256/%D8%A8%D8%AF%D8%A7%D8%A6%D9%84-%D8%A7%D9%84%D8%A3%D8%B9%D9%84%D8%A7%D9%81-%D8%B9%D9%84%D9%89-%D8%B7%D8%A7%D9%88%D9%84%D8%A9-%D8%A7%D9%84%D8%A8%D8%B1%D9%84%D9%85%D8%A7%D9%86-%D9%85%D8%B7%D8%A7%D9%84%D8%A8-%D8%A8%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%D9%8A%D8%AC%D9%8A%D8%A9": {
+      "slug": "2026-12-06-95b78f",
+      "langs": [
+        "ar",
+        "en"
+      ]
+    },
+    "https://www.agrinewz.com/1469781": {
+      "slug": "2026-12-06-23cf78",
+      "langs": [
+        "ar",
+        "en"
+      ]
+    },
+    "https://www.agrinewz.com/1469658": {
+      "slug": "2026-12-05-0b4bbd",
+      "langs": [
+        "ar",
+        "en"
+      ]
+    },
+    "https://www.maspero.eg/reports-economy/2026/12/04/1011246/%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9-%D9%81%D9%8A-%D8%A3%D8%B3%D8%A8%D9%88%D8%B9--%D8%AA%D8%AD%D8%B1%D9%83%D8%A7%D8%AA-%D9%85%D9%83%D8%AB%D9%81%D8%A9-%D9%84%D8%B6%D8%A8%D8%B7-%D8%A7%D9%84%D8%A3%D8%B3%D9%85%D8%AF%D8%A9-%D9%88%D8%A3%D8%B3%D9%88%D8%A7%D9%82-%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%AC%D9%86-%D9%88%D8%AF%D8%B9%D9%85-%D8%A7%D9%84%D8%B5%D8%A7%D8%AF%D8%B1%D8%A7%D8%AA": {
+      "slug": "2026-12-04-ff9563",
+      "langs": [
+        "ar",
+        "en"
+      ]
+    },
+    "https://www.cairomubasher.com/261807": {
+      "slug": "2026-12-04-2b0fc5",
+      "langs": [
+        "ar",
+        "en"
+      ]
+    },
+    "https://www.agrinewz.com/1469506": {
+      "slug": "2026-12-04-cb9468",
+      "langs": [
+        "ar",
+        "en"
+      ]
+    },
+    "https://www.almasryalyoum.com/news/details/4427656": {
+      "slug": "2026-12-03-f160c1",
+      "langs": [
+        "ar",
+        "en"
+      ]
+    },
+    "https://www.agrinewz.com/1469376": {
+      "slug": "2026-12-03-db44f7",
+      "langs": [
+        "ar",
+        "en"
+      ]
+    },
+    "https://almalnews.com/2150779/%D8%B9%D9%85%D9%88%D9%85%D9%8A%D8%A9-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D9%84%D8%AF%D9%88%D8%A7%D8%AC%D9%86-%D8%AA%D9%82%D8%B1-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AF-%D8%B1%D8%A3%D8%B3-%D8%A7%D9%84%D9%85%D8%A7%D9%84/": {
+      "slug": "2026-12-01-16f9ea",
+      "langs": [
+        "ar",
+        "en"
+      ]
+    }
+  }
+}
