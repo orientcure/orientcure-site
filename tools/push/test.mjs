@@ -7,6 +7,7 @@ import path from "node:path";
 import http from "node:http";
 import { spawn, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import vm from "node:vm";
 import { createRequire } from "node:module";
 import {
   cairoNow,
@@ -379,6 +380,83 @@ ok("the ninety minute gap holds an article", r.messages.length === 0, r.notes.jo
 
 r = planSends({ state: { ...baseState, count: 2 }, now: at(9, 0), candidates: [artCand([])] });
 ok("nothing fresh means no article message", r.messages.length === 0, r.notes.join("; "));
+
+console.log("\n== install counting guard");
+/* The browser file that writes the install count, run for real in a sandbox
+   with the globals it expects. The positive case proves the sandbox is good
+   enough for the code to reach the write at all; the other cases prove the
+   guard stops it. */
+const pushSource = fs.readFileSync(path.join(ROOT, "assets/js/push.js"), "utf8");
+function runPush(opts) {
+  const calls = [];
+  const store = {};
+  const sandbox = {
+    console,
+    JSON,
+    Date,
+    Math,
+    Promise,
+    Uint8Array,
+    setTimeout: (fn) => { try { fn(); } catch (e) {} },
+    requestIdleCallback: (fn) => { try { fn(); } catch (e) {} },
+    crypto: { getRandomValues: (buf) => { for (let i = 0; i < buf.length; i++) buf[i] = i + 7; return buf; } },
+    fetch: (url) => {
+      calls.push(String(url));
+      return Promise.resolve({ ok: true, json: () => Promise.resolve({}), text: () => Promise.resolve("") });
+    },
+    localStorage: {
+      getItem: (k) => (k in store ? store[k] : null),
+      setItem: (k, v) => { store[k] = String(v); },
+      removeItem: (k) => { delete store[k]; },
+    },
+    location: {
+      protocol: opts.protocol || "https:",
+      search: opts.search || "",
+      hostname: "orientcure.github.io",
+      href: "https://orientcure.github.io/orientcure-site/",
+    },
+    matchMedia: (q) => ({ matches: !!opts.standalone, media: q, addEventListener: () => {}, addListener: () => {} }),
+    isSecureContext: true,
+    document: {
+      currentScript: { src: "https://orientcure.github.io/orientcure-site/assets/js/push.js" },
+      readyState: "complete",
+      documentElement: { getAttribute: () => "ar", appendChild: () => {} },
+      head: { appendChild: () => {} },
+      body: { appendChild: () => {} },
+      getElementById: () => null,
+      querySelector: () => null,
+      querySelectorAll: () => [],
+      createElement: () => ({ style: {}, setAttribute: () => {}, appendChild: () => {}, addEventListener: () => {} }),
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    },
+    OC_PUSH_CONFIG: { projectId: "p1", apiKey: "k1", vapid: "pub", collection: "subs", installs: "installs" },
+  };
+  sandbox.Notification = function () {};
+  sandbox.Notification.permission = "default";
+  sandbox.PushManager = function () {};
+  sandbox.navigator = {
+    userAgent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    platform: "Linux x86_64",
+    webdriver: !!opts.webdriver,
+    serviceWorker: {
+      register: () => Promise.resolve({}),
+      getRegistration: () => Promise.resolve(null),
+      addEventListener: () => {},
+      ready: Promise.resolve({ pushManager: {} }),
+    },
+  };
+  sandbox.window = sandbox;
+  vm.runInNewContext(pushSource, sandbox, { timeout: 5000 });
+  return calls.filter((u) => u.includes("/documents/installs"));
+}
+
+ok("an installed page on https writes one install record", runPush({ standalone: true }).length === 1);
+ok("a browser tab is not counted", runPush({ standalone: false }).length === 0);
+ok("an automated browser is not counted", runPush({ standalone: true, webdriver: true }).length === 0);
+ok("a page not served over https is not counted", runPush({ standalone: true, protocol: "http:" }).length === 0);
+ok("a page opened with ?ocverify=1 is not counted", runPush({ standalone: true, search: "?ocverify=1" }).length === 0);
+ok("the query flag is matched only as a whole parameter", runPush({ standalone: true, search: "?ocverify=10" }).length === 1);
 
 console.log("\n== end to end (dry, mock Firebase)");
 const { publicKey, privateKey } = webpush.generateVAPIDKeys();
