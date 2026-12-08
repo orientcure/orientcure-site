@@ -1,8 +1,9 @@
 name: Market snapshot
 
-# Guards one thing only: the static fallback board inside market/index.html must
-# always match data/market-prices.json. Kept separate from the push workflow so a
-# market drift never looks like a notification problem.
+# Guards two things, both of them the market board drifting from its data: the
+# static fallback board inside market/index.html, and the two share cards that
+# are the page's og:image. Kept separate from the push workflow so a market drift
+# never looks like a notification problem.
 
 on:
   push:
@@ -32,3 +33,6 @@ jobs:
 
       - name: The static snapshot must match the data
         run: node tools/market/snapshot.mjs --check
+
+      - name: The share cards must match the data
+        run: node tools/market/card.mjs --check
