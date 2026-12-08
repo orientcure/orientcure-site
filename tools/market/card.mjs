@@ -77,17 +77,20 @@ function cardHtml(d, lang) {
   const rtl = lang === "ar";
   const rows = [];
   for (const tab of d.tabs || []) {
-    for (const r of tab.rows || []) {
+    for (const r of (tab.rows || []).filter((row) => row.card === true)) {
       const unit = SHORT[tab[lang === "ar" ? "unit_ar" : "unit_en"]] || tab[lang === "ar" ? "unit_ar" : "unit_en"] || "";
       const price = r.price == null || r.price === ""
         ? t.none
         : String(r.price).replace(/ - /g, "\u2013").replace(/ /g, "");
-      rows.push({ name: r[lang] || r.en || r.ar || "", price, unit });
+      const consumer = r.consumer ? String(r.consumer).replace(/ - /g, "\u2013").replace(/ /g, "") : "";
+      rows.push({ name: r[lang] || r.en || r.ar || "", price, unit, consumer });
     }
   }
-  const cells = rows.slice(0, 11).map((r) =>
+  const cells = rows.slice(0, 12).map((r) =>
     `<div class="c"><span class="n">${esc(r.name)}</span>` +
-    `<span class="rw"><span class="p">${esc(r.price)}</span><span class="uu">${esc(r.unit)}</span></span></div>`
+    `<span class="rw"><span class="p">${esc(r.price)}</span><span class="uu">${esc(r.unit)}</span></span>` +
+    (r.consumer ? `<span class="cw">${esc(lang === "ar" ? "للمستهلك" : "shop")} ${esc(r.consumer)}</span>` : "") +
+    `</div>`
   ).join("");
   return `<!doctype html><html dir="${rtl ? "rtl" : "ltr"}" lang="${lang}"><meta charset="utf-8">
 <style>
@@ -97,13 +100,15 @@ body{font-family:Alex,"Noto Sans Arabic",sans-serif;background:linear-gradient(1
 .blob{position:absolute;inset-inline-end:-90px;top:-110px;width:430px;height:430px;border-radius:50%;background:rgba(255,255,255,.06)}
 h1{margin:0;font-size:50px;font-weight:800;line-height:1.2}
 .sub{margin:6px 0 0;font-size:25px;font-weight:600;color:#9fe8ad}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 22px;margin-top:24px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 22px;margin-top:20px;position:relative}
 .c{display:flex;flex-direction:column;gap:2px}
 .rw{display:flex;align-items:baseline;gap:7px;white-space:nowrap}
 .n{font-size:21px;font-weight:500;color:#d7ecd0}
 .p{font-size:27px;font-weight:800;letter-spacing:.5px;direction:ltr;unicode-bidi:isolate}
 html[dir=rtl] .p{text-align:right}
 .uu{font-size:16px;font-weight:500;color:#9fe8ad;white-space:nowrap}
+.cw{font-size:17px;font-weight:600;color:#9fe8ad;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+html[dir=rtl] .cw{direction:rtl}
 .foot{position:absolute;left:56px;right:56px;bottom:30px;display:flex;justify-content:space-between;align-items:center;
   border-top:1px solid rgba(255,255,255,.16);padding-top:14px;font-size:23px;font-weight:600}
 .u{color:#ff8f86;direction:ltr;unicode-bidi:isolate} .b{color:#d7ecd0}

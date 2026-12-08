@@ -5,13 +5,13 @@
   "cards": {
     "ar": {
       "file": "assets/img/market/card-ar.png",
-      "bytes": 356960,
-      "sha256": "2c8ba03e604103934b60c48fa4d567e259e80422028606af9deb84834678aae6"
+      "bytes": 381703,
+      "sha256": "2e422fbaecb6c371521aea46b97911baf923bd43b19d284bc072d1c8637c8e0e"
     },
     "en": {
       "file": "assets/img/market/card-en.png",
-      "bytes": 372694,
-      "sha256": "d0b8400bc342da52ff5139a5de13110d77b4452083a5e70c82d9184919d97207"
+      "bytes": 389698,
+      "sha256": "0237a4b6a1717d46e65c708567d3f2f4b4b7f71d6ae51475502d37c779ab8bac"
     }
   }
 }

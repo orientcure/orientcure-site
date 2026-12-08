@@ -750,15 +750,15 @@ html[lang="en"] .oc-eyebrow {
 }
 .oc-board__dot--stale { background: var(--oc-muted); opacity: 0.5; }
 
-.oc-tabs { display: flex; gap: 4px; overflow-x: auto; padding: 6px; background: var(--oc-sand); border-radius: 12px; scrollbar-width: thin; }
+.oc-tabs { display: flex; gap: 2px; overflow-x: auto; padding: 4px; background: var(--oc-sand); border-radius: 12px; scrollbar-width: thin; }
 .oc-tab {
   flex: none;
   min-block-size: 40px;
-  padding-inline: 16px;
+  padding-inline: 6px;
   border: 0;
   border-radius: 9px;
   background: transparent;
-  font-size: 14px;
+  font-size: 12.5px;
   font-weight: 500;
   color: var(--oc-ink-2);
   cursor: pointer;
@@ -1751,3 +1751,55 @@ html[lang="en"] .oc-foot h2 { letter-spacing: 0.1em; text-transform: uppercase; 
 .oc-ios-hint__txt { flex: 1 1 auto; }
 .oc-ios-hint__x { flex: 0 0 auto; background: none; border: 0; color: #f4f8f6; font-size: 20px; line-height: 1; padding: 0 2px; cursor: pointer; opacity: .75; }
 .oc-ios-hint__x:hover { opacity: 1; }
+
+/* ---- market board: farm vs consumer columns ---- */
+.oc-board__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(58px, 0.78fr) minmax(78px, 0.95fr);
+  gap: 6px;
+  padding: 8px 18px;
+  background: var(--oc-paper);
+  border-block-end: 1px solid var(--oc-line);
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+.oc-board__hcell { font-size: 11.5px; font-weight: 700; color: var(--oc-muted); text-align: end; }
+.oc-board--dual .oc-board__row {
+  grid-template-columns: minmax(0, 1fr) minmax(58px, 0.78fr) minmax(78px, 0.95fr);
+  grid-template-areas: "name farm consumer";
+  gap: 2px 6px;
+}
+.oc-board--dual .oc-board__meta { grid-area: name; }
+.oc-board--dual .oc-board__price--farm { grid-area: farm; }
+.oc-board--dual .oc-board__price--consumer { grid-area: consumer; }
+.oc-board--dual .oc-board__row--single { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name price"; }
+.oc-board--dual .oc-board__row--single .oc-board__price--farm { grid-area: price; }
+.oc-board--dual .oc-board__price { font-size: 15px; font-weight: 700; text-align: end; line-height: 1.3; }
+.oc-board--dual .oc-board__price--consumer { color: var(--oc-green-700); }
+.oc-board--dual .oc-board__price { min-inline-size: 0; }
+.oc-board--dual .oc-board__price--none { font-size: 10px; font-weight: 500; color: var(--oc-muted); line-height: 1.25; white-space: normal; overflow-wrap: anywhere; }
+.oc-board__group { display: none; }
+.oc-board__panel--grouped .oc-board__group {
+  display: block;
+  padding: 13px 18px 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--oc-green-800);
+  background: var(--oc-paper);
+}
+@media (min-width: 760px) {
+  .oc-board__head, .oc-board--dual .oc-board__row { grid-template-columns: minmax(0, 1fr) 190px 190px; }
+  .oc-board__head { padding: 9px 22px; }
+  .oc-board--dual .oc-board__price { font-size: 17px; }
+}
+/* the board card stays white inside a dark section, so its tabs need the light treatment there */
+.oc-sec--ink .oc-board__bar .oc-tabs { background: var(--oc-sand); }
+.oc-sec--ink .oc-board__bar .oc-tabs .oc-tab { color: var(--oc-ink-2); }
+.oc-sec--ink .oc-board__bar .oc-tabs .oc-tab:hover { color: var(--oc-green-800); }
+.oc-sec--ink .oc-board__bar .oc-tabs .oc-tab[aria-selected="true"] { background: var(--oc-green-800); color: #fff; }
+.oc-sec--ink .oc-board__bar .oc-tabs .oc-tab[aria-selected="true"] .oc-i { color: #fff; }
+/* tighter tab strip so the four tabs fit a 360px phone without a swipe */
+.oc-tabs .oc-tab { gap: 3px; }
+.oc-tabs .oc-tab .oc-i { inline-size: 16px; block-size: 16px; }

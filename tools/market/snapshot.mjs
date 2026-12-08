@@ -105,16 +105,34 @@ const tabIcon = (icons, id) => icons[id]
   ? '<svg class="oc-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + icons[id] + "</svg>"
   : "";
 
-function rowHtml(row, unit) {
-  const price = row.price
-    ? '<span class="oc-board__price"><bdi dir="ltr">' + esc(row.price) + "</bdi></span>"
-    : '<span class="oc-board__price oc-board__price--none">لم يتم التحديث</span>';
-  const avg = row.avg === true ? '<span class="oc-board__avg">متوسط أسعار السوق</span>' : "";
+function cellHtml(v, side, noneText) {
+  return v
+    ? '<span class="oc-board__price oc-board__price--' + side + '"><bdi dir="ltr">' + esc(v) + "</bdi></span>"
+    : '<span class="oc-board__price oc-board__price--' + side + ' oc-board__price--none">' + noneText + "</span>";
+}
+function headHtml(a, b) {
+  return '<div class="oc-board__head"><span></span><span class="oc-board__hcell">' + a + '</span><span class="oc-board__hcell">' + b + "</span></div>";
+}
+function rowsHtml(tab, fn, lang) {
+  let out = "", last = null;
+  for (const r of tab.rows) {
+    if (tab.grouped) {
+      const g = (lang === "ar" ? r.group_ar : r.group_en) || "";
+      if (g && g !== last) { out += '<div class="oc-board__group">' + esc(g) + "</div>"; last = g; }
+    }
+    out += fn(r, lang === "ar" ? tab.unit_ar : tab.unit_en, tab.dual === true);
+  }
+  return out;
+}
+
+function rowHtml(row, unit, dual) {
   const when = formatDay(row.published_at);
   const date = when ? '<div class="oc-board__date">' + esc(when) + "</div>" : "";
-  return '<div class="oc-board__row"><div><div class="oc-board__name">' + esc(row.ar) +
-    '</div><div class="oc-board__unit">' + esc(unit) + "</div>" + date + "</div>" +
-    '<div class="oc-board__val">' + price + avg + "</div></div>";
+  const meta = '<div class="oc-board__meta"><div class="oc-board__name">' + esc(row.ar) +
+    '</div><div class="oc-board__unit">' + esc(row.unit_ar || unit) + "</div>" + date + "</div>";
+  const farm = cellHtml(row.farm, "farm", "لم يتم التحديث");
+  if (!dual) return '<div class="oc-board__row oc-board__row--single">' + meta + farm + "</div>";
+  return '<div class="oc-board__row">' + meta + farm + cellHtml(row.consumer, "consumer", "لم يتم التحديث") + "</div>";
 }
 
 function boardHtml(data, icons) {
@@ -127,11 +145,12 @@ function boardHtml(data, icons) {
     (data.updated_at ? "" : " oc-board__dot--stale") + '" aria-hidden="true"></span>آخر تحديث: ' +
     '<span dir="auto">' + esc(formatWhen(data.updated_at)) + "</span></span>";
   const panels = data.tabs.map((tab, i) =>
-    '<div class="oc-board__panel' + (i === 0 ? " is-active" : "") + '" role="tabpanel" id="oc-panel-' +
+    '<div class="oc-board__panel' + (i === 0 ? " is-active" : "") + (tab.dual ? " oc-board__panel--dual" : "") +
+    (tab.grouped ? " oc-board__panel--grouped" : "") + '" role="tabpanel" id="oc-panel-' +
     tab.id + '" aria-labelledby="oc-tab-' + tab.id + '"' + (i === 0 ? "" : " hidden") + ">" +
-    tab.rows.map((r) => rowHtml(r, tab.unit_ar)).join("") + "</div>"
+    (tab.dual ? headHtml("سعر المزرعة", "سعر المستهلك") : "") + rowsHtml(tab, rowHtml, "ar") + "</div>"
   ).join("");
-  return '<div class="oc-board" data-board>\n' +
+  return '<div class="oc-board oc-board--dual" data-board>\n' +
     '  <div class="oc-board__bar">\n' +
     '    <div class="oc-tabs" role="tablist" aria-label="فئات بورصة الدواجن">' + tabs + "</div>\n" +
     "    " + stamp + "\n" +
@@ -141,16 +160,14 @@ function boardHtml(data, icons) {
 }
 
 /* ---- the /en/ board: same data, same shape the live repaint builds ---- */
-function rowHtmlEn(row, unit) {
-  const price = row.price
-    ? '<span class="oc-board__price"><bdi dir="ltr">' + esc(row.price) + "</bdi></span>"
-    : '<span class="oc-board__price oc-board__price--none">Not updated</span>';
-  const avg = row.avg === true ? '<span class="oc-board__avg">market average</span>' : "";
+function rowHtmlEn(row, unit, dual) {
   const when = formatDayEn(row.published_at);
   const date = when ? '<div class="oc-board__date">' + esc(when) + "</div>" : "";
-  return '<div class="oc-board__row"><div><div class="oc-board__name">' + esc(row.en) +
-    '</div><div class="oc-board__unit">' + esc(unit) + "</div>" + date + "</div>" +
-    '<div class="oc-board__val">' + price + avg + "</div></div>";
+  const meta = '<div class="oc-board__meta"><div class="oc-board__name">' + esc(row.en) +
+    '</div><div class="oc-board__unit">' + esc(row.unit_en || unit) + "</div>" + date + "</div>";
+  const farm = cellHtml(row.farm, "farm", "Not updated");
+  if (!dual) return '<div class="oc-board__row oc-board__row--single">' + meta + farm + "</div>";
+  return '<div class="oc-board__row">' + meta + farm + cellHtml(row.consumer, "consumer", "Not updated") + "</div>";
 }
 
 function boardHtmlEn(data, icons) {
@@ -163,11 +180,12 @@ function boardHtmlEn(data, icons) {
     (data.updated_at ? "" : " oc-board__dot--stale") + '" aria-hidden="true"></span>Last update: ' +
     '<span dir="auto">' + esc(formatWhenEn(data.updated_at)) + "</span></span>";
   const panels = data.tabs.map((tab, i) =>
-    '<div class="oc-board__panel' + (i === 0 ? " is-active" : "") + '" role="tabpanel" id="oc-panel-' +
+    '<div class="oc-board__panel' + (i === 0 ? " is-active" : "") + (tab.dual ? " oc-board__panel--dual" : "") +
+    (tab.grouped ? " oc-board__panel--grouped" : "") + '" role="tabpanel" id="oc-panel-' +
     tab.id + '" aria-labelledby="oc-tab-' + tab.id + '"' + (i === 0 ? "" : " hidden") + ">" +
-    tab.rows.map((r) => rowHtmlEn(r, tab.unit_en)).join("") + "</div>"
+    (tab.dual ? headHtml("Farm price", "Shop price") : "") + rowsHtml(tab, rowHtmlEn, "en") + "</div>"
   ).join("");
-  return '<div class="oc-board" data-board>\n' +
+  return '<div class="oc-board oc-board--dual" data-board>\n' +
     '  <div class="oc-board__bar">\n' +
     '    <div class="oc-tabs" role="tablist" aria-label="Market categories">' + tabs + "</div>\n" +
     "    " + stamp + "\n" +
@@ -178,8 +196,8 @@ function boardHtmlEn(data, icons) {
 
 /* Replace the board element (and only it) with freshly generated markup. */
 function rebuild(html, build, label) {
-  const start = html.indexOf('<div class="oc-board" data-board>');
-  if (start === -1) throw new Error("market board not found in " + label);
+  const start = html.indexOf('<div class="oc-board');
+  if (start === -1 || !html.slice(start, start + 90).includes("data-board")) throw new Error("market board not found in " + label);
   let i = start, depth = 0, end = -1;
   const re = /<div\b|<\/div>/g;
   re.lastIndex = start;

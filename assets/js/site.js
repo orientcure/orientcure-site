@@ -168,6 +168,7 @@
   function paintBoard(board, data) {
     var tabsWrap = $(".oc-tabs", board);
     if (!tabsWrap) return;
+    board.classList.add("oc-board--dual");
     var html = "";
     data.tabs.forEach(function (tab, i) {
       var label = AR ? tab.label_ar : tab.label_en;
@@ -182,27 +183,37 @@
     var bar = $(".oc-board__bar", board);
     data.tabs.forEach(function (tab, i) {
       var unit = AR ? tab.unit_ar : tab.unit_en;
+      var none = AR ? "لم يتم التحديث" : "Not updated";
+      var noFarm = none, noShop = none;
+      var cell = function (v, side) {
+        return v
+          ? '<span class="oc-board__price oc-board__price--' + side + '"><bdi dir="ltr">' + esc(v) + "</bdi></span>"
+          : '<span class="oc-board__price oc-board__price--' + side + ' oc-board__price--none">' + (side === "farm" ? noFarm : noShop) + "</span>";
+      };
+      var lastGroup = null;
       var rows = tab.rows.map(function (row) {
         var name = AR ? row.ar : row.en;
-        var price = row.price
-          ? '<span class="oc-board__price"><bdi dir="ltr">' + esc(row.price) + "</bdi></span>"
-          : '<span class="oc-board__price oc-board__price--none">' + (AR ? "لم يتم التحديث" : "Not updated") + "</span>";
-        var avg = row.avg === true
-          ? '<span class="oc-board__avg">' + (AR ? "متوسط أسعار السوق" : "market average") + "</span>"
-          : "";
         var when = fmtDate(row.published_at);
-        return '<div class="oc-board__row"><div><div class="oc-board__name">' + esc(name) +
-          '</div><div class="oc-board__unit">' + esc(unit) + "</div>" +
-          (when ? '<div class="oc-board__date">' + esc(when) + "</div>" : "") + "</div>" +
-          '<div class="oc-board__val">' + price + avg + "</div></div>";
+        var g = (AR ? row.group_ar : row.group_en) || "";
+        var lead = "";
+        if (tab.grouped && g && g !== lastGroup) { lead = '<div class="oc-board__group">' + esc(g) + "</div>"; lastGroup = g; }
+        var rowUnit = (AR ? row.unit_ar : row.unit_en) || unit;
+        var meta = '<div class="oc-board__meta"><div class="oc-board__name">' + esc(name) +
+          '</div><div class="oc-board__unit">' + esc(rowUnit) + "</div>" +
+          (when ? '<div class="oc-board__date">' + esc(when) + "</div>" : "") + "</div>";
+        if (!tab.dual) return lead + '<div class="oc-board__row oc-board__row--single">' + meta + cell(row.farm, "farm") + "</div>";
+        return lead + '<div class="oc-board__row">' + meta + cell(row.farm, "farm") + cell(row.consumer, "consumer") + "</div>";
       }).join("");
+      var head = '<div class="oc-board__head"><span></span><span class="oc-board__hcell">' +
+        (AR ? "سعر المزرعة" : "Farm price") + '</span><span class="oc-board__hcell">' +
+        (AR ? "سعر المستهلك" : "Shop price") + "</span></div>";
       var panel = document.createElement("div");
-      panel.className = "oc-board__panel" + (i === 0 ? " is-active" : "");
+      panel.className = "oc-board__panel" + (i === 0 ? " is-active" : "") + (tab.dual ? " oc-board__panel--dual" : "") + (tab.grouped ? " oc-board__panel--grouped" : "");
       panel.setAttribute("role", "tabpanel");
       panel.id = "oc-panel-" + tab.id;
       panel.setAttribute("aria-labelledby", "oc-tab-" + tab.id);
       if (i !== 0) panel.hidden = true;
-      panel.innerHTML = rows;
+      panel.innerHTML = (tab.dual ? head : "") + rows;
       board.insertBefore(panel, bar.nextSibling);
     });
     var stamp = $(".oc-board__stamp", board);
