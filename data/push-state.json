@@ -1,8 +1,8 @@
 {
   "version": 1,
   "day": "2026-12-08",
-  "count": 2,
-  "lastSentAt": "2026-12-08T06:25:14.940Z",
+  "count": 3,
+  "lastSentAt": "2026-12-08T07:58:57.698Z",
   "slots": [],
   "marketHash": "1830708763-233",
   "news": [
@@ -31,7 +31,8 @@
     "heat-stress-egypt-summer",
     "mycotoxins-liver",
     "necrotic-enteritis-gut-barrier",
-    "newcastle-vaccination-biosecurity"
+    "newcastle-vaccination-biosecurity",
+    "crd-e-coli-respiratory"
   ],
   "rotation": 0
 }
