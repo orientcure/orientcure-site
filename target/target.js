@@ -21,6 +21,7 @@
   var SCRIPT_URL = (document.currentScript && document.currentScript.src) || location.href;
   var DATA_URL = new URL("data/targets.json", SCRIPT_URL).href;
   var CODE_KEY = "oc_target_code_";
+  var WKEY_KEY = "oc_target_wkey_";   /* هاش كود المنطقة اللي بيتحط مع كل كتابة */
   var K_PENDING = "oc_target_pending_v1";
   /* نفس مشروع Firebase بتاع الموقع. المفتاح عام بطبيعته. */
   var FS_KEY = "AIzaSyA-0rBoT0PoOE2qcgmddPjQ3_u4tZ2Koi0";
@@ -287,6 +288,7 @@
         c: { integerValue: String(Math.round(Number(c) || 0)) },
         q: { mapValue: { fields: f } },
         v: { integerValue: "1" },
+        k: { stringValue: lsGet(WKEY_KEY + regionId) || "" },
         updated: { timestampValue: new Date().toISOString() }
       }
     };
@@ -299,8 +301,24 @@
     if (on) list.push(id);
     lsSet(K_PENDING, JSON.stringify(list));
   }
+  /* هاش كود المنطقة: بيتبني مرة واحدة وقت الفتح وبيتبعت مع كل كتابة،
+     والقواعد على السيرفر بترفض أي كتابة من غيره. */
+  function ensureWkey(regionId) {
+    if (lsGet(WKEY_KEY + regionId)) return Promise.resolve(true);
+    var code = lsGet(CODE_KEY + regionId);
+    if (!code) return Promise.resolve(false);
+    return sha256hex("oc-target-write:" + String(code).toUpperCase())
+      .then(function (h) { lsSet(WKEY_KEY + regionId, h); return true; })
+      .catch(function () { return false; });
+  }
   function syncWeek(regionId, w) {
     if (!FS_URL || !navigator.onLine) { markPending(regionId + "_" + w, true); return; }
+    ensureWkey(regionId).then(function (ok) {
+      if (!ok) { markPending(regionId + "_" + w, true); return; }
+      syncWeekNow(regionId, w);
+    });
+  }
+  function syncWeekNow(regionId, w) {
     var e = weekEntry(regionId, w) || {};
     var id = regionId + "_" + w;
     markPending(id, true);
@@ -417,6 +435,10 @@
         if (S.cfg.regions[i].codeHash === h) {
           var rid = S.cfg.regions[i].id;
           lsSet(CODE_KEY + rid, c);
+          lsDel(WKEY_KEY + rid);
+          sha256hex("oc-target-write:" + String(c).toUpperCase())
+            .then(function (h) { lsSet(WKEY_KEY + rid, h); syncPending(); })
+            .catch(function () {});
           setUnlock({ role: "region", region: rid });
           decryptPay(c, rid, payBlob(rid)).then(function (p) { payState = p; render(); });
           return;

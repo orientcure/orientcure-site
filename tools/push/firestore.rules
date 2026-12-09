@@ -46,7 +46,7 @@ service cloud.firestore {
     match /entries/{docId} {
 
       allow create, update: if request.auth == null
-        && request.resource.data.keys().hasOnly(['region', 'week', 'c', 'q', 'v', 'updated'])
+        && request.resource.data.keys().hasOnly(['region', 'week', 'c', 'q', 'v', 'k', 'updated'])
         && request.resource.data.region is string
         && request.resource.data.region.size() <= 12
         && request.resource.data.week is int
@@ -59,6 +59,15 @@ service cloud.firestore {
         && request.resource.data.q is map
         && request.resource.data.q.size() <= 24
         && request.resource.data.v == 1
+        && request.resource.data.k is string
+        && request.resource.data.k.size() == 64
+        && (
+          request.resource.data.region == 'fayoum' && request.resource.data.k == '5ce89ed34599a6cfcd1c266ea27fb09a7e343c1b0a5d1b151cd8e6f351f44376'
+          || request.resource.data.region == 'cairo' && request.resource.data.k == '62102c473751f11a5fc620ffad0449677bd3490e5635e881d0af3513a9219a06'
+          || request.resource.data.region == 'assiut' && request.resource.data.k == '97d7ce4e8624a685d2607adfd72772352b21d57f982f9d9a642e5ecfc76df080'
+          || request.resource.data.region == 'minya' && request.resource.data.k == 'd3a564e4aee246f3bba518e74008ff3647e452eca44df0712716371c063a10c9'
+          || request.resource.data.region == 'bahira' && request.resource.data.k == 'b5d4bdd553c404656303b80ed7f4ad26934add07fe578362fb4dd6580e2a5109'
+        )
         && request.resource.data.updated is timestamp;
 
       allow delete: if false;
