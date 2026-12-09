@@ -1053,6 +1053,32 @@
     if (pc) decryptPay(pc[1].toUpperCase(), rid, payBlob(rid)).then(function (p) { payState = p; render(); });
   }
 
+  /* ---------- install (تثبيت) ---------- */
+  (function () {
+    var btn = document.getElementById("install");
+    if (!btn) return;
+    var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+    if (standalone) { btn.hidden = true; return; }
+    var evt = null;
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      evt = e;
+      btn.hidden = false;
+    });
+    window.addEventListener("appinstalled", function () {
+      evt = null;
+      btn.hidden = true;
+    });
+    btn.addEventListener("click", function () {
+      if (!evt) { btn.hidden = true; return; }
+      var e = evt;
+      evt = null;
+      btn.hidden = true;
+      try { e.prompt(); } catch (x) {}
+      if (e.userChoice && e.userChoice.then) e.userChoice.then(function () {}, function () {});
+    });
+  })();
+
   week = 1;
   loadConfig().then(function () {
     week = currentWeek();

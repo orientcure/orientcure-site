@@ -32,6 +32,14 @@
   cursor: pointer;
 }
 
+.tg .oc-head__actions { gap: 6px; }
+.tg-install { min-height: 36px; }
+@media (max-width: 420px) {
+  .tg-install { padding: 6px 10px; min-height: 34px; }
+  .tg .tg-appname { font-size: 13px; }
+}
+@media (max-width: 399px) { .tg-appname { display: none; } }
+
 .tg-wrap {
   max-width: 560px;
   margin: 0 auto;
