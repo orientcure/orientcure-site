@@ -142,9 +142,11 @@ let picked;
 if (APP === "site") {
   /* With a doc id we address that exact device; without one we take the
      test-flagged device. Either way it has to be exactly one, or nothing. */
-  picked = DOC ? all.filter((s) => s.id === DOC) : all.filter((s) => s.test);
+  picked = DOC
+    ? all.filter((s) => s.id === DOC || s.id.startsWith(DOC))
+    : all.filter((s) => s.test);
 } else if (DOC) {
-  picked = all.filter((s) => s.id === DOC);
+  picked = all.filter((s) => s.id === DOC || s.id.startsWith(DOC));
 } else {
   picked = all.slice();
 }
