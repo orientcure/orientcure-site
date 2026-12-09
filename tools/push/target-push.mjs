@@ -58,12 +58,18 @@ function dueKinds(p, state) {
   const out = [];
   if (p.wd === 5) return out;                       /* الجمعة: مفيش أي حاجة */
   if (p.h >= 22 || p.h < 6) return out;             /* هدوء 22:00–06:00 */
-  if (p.min > 9) return out;
   const day = `${p.y}-${String(p.m).padStart(2, "0")}-${String(p.d).padStart(2, "0")}`;
   const month = `${p.y}-${String(p.m).padStart(2, "0")}`;
-  if (p.h === 9 && state.daily !== day) out.push("daily");
-  if (p.h === 21 && p.wd === 4 && state.weekly !== day) out.push("weekly");
-  if (p.h === 9 && p.d === 1 && state.monthly !== month) out.push("monthly");
+  /* مش شرط اللقطة تكون في أول 10 دقايق: جدولة GitHub بتأخر التشغيل أو
+     بتسيبه خالص، ورسالة الصبح وعد. فالقاعدة بقت: أي تشغيل بعد 9:00 وفي
+     وقت النهار يبعت اليومية لو لسه مابعتتهاش. الحالة (state.daily) هي اللي
+     بتمنع التكرار، فمفيش رسالة مرتين في نفس اليوم. */
+  const afterNine = p.h >= 9;
+  if (afterNine && state.daily !== day) out.push("daily");
+  /* الأسبوعي: الخميس 9 بالليل، وبرضه لو التأخير عدّى أول 10 دقايق. */
+  if (p.wd === 4 && p.h === 21 && state.weekly !== day) out.push("weekly");
+  /* الشهري: أول يوم، من 9 الصبح لحد الهدوء. */
+  if (p.d === 1 && afterNine && state.monthly !== month) out.push("monthly");
   return out;
 }
 
