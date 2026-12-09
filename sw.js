@@ -12,18 +12,6 @@ self.addEventListener("activate", function (event) {
   event.waitUntil(self.clients.claim());
 });
 
-/* The two تارجت apps live under /target/ and /target/admin/. Each installs and
-   opens as its own app, so this worker declines every request under /target/:
-   it never calls respondWith for one, and never answers a navigation there.
-   Nothing in this file can serve, delay or replace a تارجت page. */
-self.addEventListener("fetch", function (event) {
-  var url;
-  try { url = new URL(event.request.url); } catch (e) { return; }
-  if (url.origin !== self.location.origin) return;
-  if (url.pathname.indexOf("/target/") !== -1 || /\/target\/?$/.test(url.pathname)) return;
-  /* Everything else: no respondWith. The network answers, exactly as before. */
-});
-
 function absolute(path) {
   try {
     return new URL(path, self.registration.scope).href;
