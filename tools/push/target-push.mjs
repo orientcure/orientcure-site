@@ -17,6 +17,9 @@ import webpush from "web-push";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const STATE = path.join(ROOT, "target/data/push-state.json");
 const TARGETS = path.join(ROOT, "target/data/targets.json");
+/* التطبيق بقى على دومينه لوحده، فاللينك في التنبيه لازم يكون مطلق، وإلا
+   هيفتح مكان الـworker القديم اللي اتشال من الموقع. */
+const APP_URL = "https://target-orientcure.surge.sh/";
 const TZ = "Africa/Cairo";
 
 const argv = process.argv.slice(2);
@@ -190,7 +193,7 @@ if (subs.length) {
 let sent = 0, dropped = 0;
 for (const kind of kinds) {
   for (const s of subs) {
-    const payload = JSON.stringify(Object.assign(body(kind, p, cfg, lines, s.region), { url: "./" }));
+    const payload = JSON.stringify(Object.assign(body(kind, p, cfg, lines, s.region), { url: APP_URL }));
     if (DRY) { console.log(`  [dry] ${kind} → ${s.region || "?"}: ${payload}`); sent++; continue; }
     try {
       await webpush.sendNotification(s.sub, payload, { TTL: 3600 });
