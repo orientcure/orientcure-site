@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T18:06:00+02:00",
+  "updated_at": "2026-12-09T06:10:00+02:00",
   "currency": "EGP",
   "note_ar": "الأسعار استرشادية. وكل رقم إما متوسط أسعار منشورة من أكثر من مصدر سوق، وإما نطاق سعري كما نشره المصدر. تُقرأ المصادر وتُحدَّث الأسعار مرتين يوميًا، والوقت أعلى الجدول هو وقت آخر قراءة. وتظهر عبارة «لم يتم التحديث» إذا لم يتوفر سعر من المصادر.",
   "note_en": "Prices are indicative. Each figure is either a market average of published prices from more than one source, or a price range as the source published it. The sources are read and the board is updated twice a day, and the time above the table is when they were last read. \"Not updated\" appears where no price is available from the sources.",
@@ -61,13 +61,13 @@
           "group_ar": "دجاج",
           "group_en": "Chicken",
           "farm": "65 - 66",
-          "consumer": "72 - 81",
-          "farm_source": "المصري اليوم، القاهرة 24، جريدة المال، بنكر، تفصيلة، أجرى نيوز",
-          "consumer_source": "المصري اليوم، القاهرة 24، تفصيلة، بنكر، آفاق",
+          "consumer": "74 - 80",
+          "farm_source": "المصري اليوم (بورصة الدواجن 9 ديسمبر: 65-66 للمزرعة)",
+          "consumer_source": "المصري اليوم 74-78 و75-76 (مقالان اليوم)، صدى البلد 80، أجري توداي (قائمة محل 6 أكتوبر) 80",
           "price": "65 - 66",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-08T12:00:00+02:00"
+          "published_at": "2026-12-09T06:10:00+02:00"
         },
         {
           "id": "meat-baladi",
@@ -75,15 +75,15 @@
           "en": "Baladi chicken",
           "group_ar": "دجاج",
           "group_en": "Chicken",
-          "farm": "100 - 111",
-          "consumer": "130 - 135",
-          "farm_source": "القاهرة 24، آفاق، جريدة المال، بنكر",
-          "consumer_source": "المصري اليوم (المنيا) 130، القاهرة 24 130-135، العالم اليوم 135",
-          "price": "100 - 111",
+          "farm": "110",
+          "consumer": "120 - 128",
+          "farm_source": "المصري اليوم (\"تقترب من 110\" للمزرعة، 9 ديسمبر)",
+          "consumer_source": "المصري اليوم 120-128، صدى البلد 128",
+          "price": "110",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-08T09:33:00+02:00",
-          "consumer_note": "أُسقط 110 من آفاق: رقم استرشادي أدنى من أعلى سعر مزرعة منشور (111)"
+          "published_at": "2026-12-09T06:10:00+02:00",
+          "consumer_note": null
         },
         {
           "id": "meat-sasso",
@@ -92,14 +92,14 @@
           "group_ar": "دجاج",
           "group_en": "Chicken",
           "farm": "80 - 81",
-          "consumer": "90 - 94",
-          "farm_source": "جريدة المال، بنكر، تفصيلة، القاهرة مباشر، المصري اليوم",
-          "consumer_source": "بنكر 90-91، تفصيلة 90-94",
+          "consumer": "87 - 91",
+          "farm_source": "المصري اليوم (بورصة الدواجن 9 ديسمبر: 80-81 للمزرعة)",
+          "consumer_source": "المصري اليوم 87-90 و90-91 (مقالان اليوم)، صدى البلد 90",
           "price": "80 - 81",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-08T12:00:00+02:00",
-          "consumer_note": "القاهرة مباشر نشرت خبرا منفصلا اليوم يقول إن الساسو تراجع 5 جنيهات إلى 75-76، بينما صفحاتها الأخرى وبنكر وتفصيلة وجريدة المال تقول 80-81؛ لم يُعتمد رقم 75-76"
+          "published_at": "2026-12-09T06:10:00+02:00",
+          "consumer_note": "المصري اليوم نشر مقالين اليوم: أحدهما يقول 90-91 للمستهلك والآخر 87-90؛ اعتُمد النطاق الذي يجمعهما"
         },
         {
           "id": "meat-razi",
