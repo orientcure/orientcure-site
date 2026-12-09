@@ -10,11 +10,9 @@ service cloud.firestore {
     }
 
     // حساب البوت اللي بيجهز الملفات وبيبعت الإشعارات.
-    // مقصود إن الشرط واسع: أي هوية مسجّلة في المشروع بتعدّي. المشروع مافيهوش
-    // غير حسابين، المدير والبوت، وعنوان البوت الحقيقي مش معروف وقت كتابة
-    // القاعدة دي. لازم يتضيّق لعنوان البوت بالظبط أول ما العنوان يبقى معروف.
     function isBot() {
-      return request.auth != null;
+      return request.auth != null
+        && request.auth.token.email == 'push-bot-7f3a91c2@orientcure.site';
     }
 
     // Subscribers who tapped "enable notifications" on the site.
@@ -34,7 +32,8 @@ service cloud.firestore {
       allow delete: if true;
 
       // Only the sender account can read the list. The site itself never can.
-      allow read: if isBot();
+      allow read: if request.auth != null
+        && request.auth.token.email == 'push-bot-7f3a91c2@orientcure.site';
 
       allow update: if false;
     }
@@ -61,11 +60,25 @@ service cloud.firestore {
       allow list: if isManager() || isBot();
 
       allow create, update: if isManager()
-        && request.resource.data.keys().hasOnly(['name', 'region', 'active', 'created', 'pay'])
+        && request.resource.data.keys().hasOnly(['name', 'region', 'regionName', 'cfg', 'active', 'created', 'pay', 'payLegacy'])
         && request.resource.data.name is string
         && request.resource.data.name.size() <= 40
         && request.resource.data.region is string
         && request.resource.data.region.size() <= 12
+        && (!('regionName' in request.resource.data)
+            || (request.resource.data.regionName is string
+                && request.resource.data.regionName.size() <= 40))
+        && (!('cfg' in request.resource.data)
+            || (request.resource.data.cfg is map
+                && request.resource.data.cfg.keys().hasOnly(['targets', 'collectionMonth', 'collectionYear'])
+                && request.resource.data.cfg.targets is map
+                && request.resource.data.cfg.targets.size() <= 24
+                && request.resource.data.cfg.collectionMonth is int
+                && request.resource.data.cfg.collectionMonth >= 0
+                && request.resource.data.cfg.collectionMonth <= 1000000000
+                && request.resource.data.cfg.collectionYear is int
+                && request.resource.data.cfg.collectionYear >= 0
+                && request.resource.data.cfg.collectionYear <= 12000000000))
         && request.resource.data.active is bool
         && (!('pay' in request.resource.data)
             || (request.resource.data.pay is map
@@ -73,7 +86,72 @@ service cloud.firestore {
                 && request.resource.data.pay.v == 1
                 && request.resource.data.pay.iv is string
                 && request.resource.data.pay.ct is string
-                && request.resource.data.pay.ct.size() <= 4000));
+                && request.resource.data.pay.ct.size() <= 4000)
+        && (!('payLegacy' in request.resource.data)
+            || (request.resource.data.payLegacy is map
+                && request.resource.data.payLegacy.keys().hasOnly(['v', 'iv', 'ct'])
+                && request.resource.data.payLegacy.v == 1
+                && request.resource.data.payLegacy.iv is string
+                && request.resource.data.payLegacy.ct is string
+                && request.resource.data.payLegacy.ct.size() <= 4000));
+
+      allow delete: if isManager();
+    }
+
+    // ===== المناطق =====
+    // تارجت كل منتج وتارجت التحصيل لكل منطقة.
+    // القراءة للإدارة والبوت بس. المندوب مابيقراش المجموعة دي خالص: نسخة من
+    // أرقام منطقته بتتحط في مستنده هو (reps/{hash}.cfg)، فهو بيشوف منطقه بس.
+    // الكتابة للإدارة بس: المندوب مش بيقدر يغيّر تارجت ولا تحصيل.
+    match /regions/{regionId} {
+      allow get, list: if isManager() || isBot();
+
+      allow create, update: if isManager()
+        && request.resource.data.keys().hasOnly(['name', 'sheet', 'targets', 'collectionMonth', 'collectionYear', 'pay', 'v', 'created'])
+        && (!('pay' in request.resource.data)
+            || (request.resource.data.pay is map
+                && request.resource.data.pay.keys().hasOnly(['v', 'iv', 'ct'])
+                && (!('ct' in request.resource.data.pay)
+                    || (request.resource.data.pay.ct is string
+                        && request.resource.data.pay.ct.size() <= 4000))))
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 40
+        && request.resource.data.sheet is string
+        && request.resource.data.sheet.size() <= 40
+        && request.resource.data.targets is map
+        && request.resource.data.targets.size() <= 24
+        && request.resource.data.collectionMonth is int
+        && request.resource.data.collectionMonth >= 0
+        && request.resource.data.collectionMonth <= 1000000000
+        && request.resource.data.collectionYear is int
+        && request.resource.data.collectionYear >= 0
+        && request.resource.data.collectionYear <= 12000000000
+        && request.resource.data.v == 1
+        && request.resource.data.created is timestamp
+        && regionId.size() <= 12;
+
+      allow delete: if isManager();
+    }
+
+    // ===== تارجت الشركة =====
+    // الرقم الكلي للشركة (كل منتج + التحصيل): للإدارة والبوت بس.
+    // مستند واحد: meta/company.
+    match /meta/{docId} {
+      allow get, list: if isManager() || isBot();
+
+      allow create, update: if isManager()
+        && request.resource.data.keys().hasOnly(['targets', 'collectionMonth', 'collectionYear', 'v', 'created'])
+        && request.resource.data.targets is map
+        && request.resource.data.targets.size() <= 24
+        && request.resource.data.collectionMonth is int
+        && request.resource.data.collectionMonth >= 0
+        && request.resource.data.collectionMonth <= 1000000000
+        && request.resource.data.collectionYear is int
+        && request.resource.data.collectionYear >= 0
+        && request.resource.data.collectionYear <= 12000000000
+        && request.resource.data.v == 1
+        && request.resource.data.created is timestamp;
 
       allow delete: if isManager();
     }
@@ -106,7 +184,29 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/reps/$(request.resource.data.k)).data.active == true
         && request.resource.data.updated is timestamp;
 
-      allow read: if isManager() || isBot();
+      // المدير بيقدر يسجل أرقام أي مندوب من صفحته.
+      allow create, update: if isManager()
+        && request.resource.data.keys().hasOnly(['region', 'week', 'c', 'q', 'v', 'k', 'updated'])
+        && request.resource.data.k is string
+        && request.resource.data.k.size() == 64
+        && request.resource.data.region is string
+        && request.resource.data.region.size() <= 12
+        && request.resource.data.week is int
+        && request.resource.data.week >= 1
+        && request.resource.data.week <= 52
+        && docId == request.resource.data.k + '_' + string(request.resource.data.week)
+        && request.resource.data.c is int
+        && request.resource.data.c >= 0
+        && request.resource.data.c <= 100000000
+        && request.resource.data.q is map
+        && request.resource.data.q.size() <= 24
+        && request.resource.data.v == 1
+        && exists(/databases/$(database)/documents/reps/$(request.resource.data.k))
+        && request.resource.data.updated is timestamp;
+
+      // المندوب بيقرا مستنده هو بس: اسم المستند فيه هاش كوده، فاللي يعرفه معاه الكود.
+      allow get: if true;
+      allow list: if isManager() || isBot();
       allow delete: if isManager();
     }
 
