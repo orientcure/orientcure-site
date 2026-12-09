@@ -170,7 +170,7 @@
 
     html += '<h2 class="tg-h2">اللي المندوبين سجلوه</h2>' + repRowsHtml();
     html += '<p class="tg-hint">' + (remoteUpdated ? 'آخر تحديث من Firestore: ' + esc(remoteUpdated) + ' · ' : '') +
-      'الأرقام بتتزامن من موبايلات المندوبين كل 10 دقايق تقريبًا، وأرقامهم هي اللي بتنزل من الباقي.</p>';
+      'بيتحدّث تلقائيًا كل شوية، وممكن يتأخر ساعة أو اتنين. الأرقام جايه من موبايلات المندوبين، وبتنزل من الباقي.</p>';
 
     app.innerHTML = html;
     all("button[data-region]").forEach(function (btn) {
