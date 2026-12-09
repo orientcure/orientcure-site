@@ -26,8 +26,8 @@ process.on("uncaughtException", softFail);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const STATE = path.join(ROOT, "target/data/push-state.json");
 const TARGETS = path.join(ROOT, "target/data/targets.json");
-/* التطبيق بقى على دومينه لوحده، فاللينك في التنبيه لازم يكون مطلق، وإلا
-   هيفتح مكان الـworker القديم اللي اتشال من الموقع. */
+/* التطبيق على دومينه لوحده، فاللينك في التنبيه لازم يكون مطلق، وإلا هيفتح
+   مكان الـworker القديم اللي اتشال من الموقع. */
 const APP_URL = "https://target-orientcure.surge.sh/";
 const TZ = "Africa/Cairo";
 
@@ -98,10 +98,8 @@ function regionLines(cfg) {
     const q = Object.keys(rec.q || {}).reduce((s, k) => s + (Number(rec.q[k]) || 0), 0);
     const region = (cfg && cfg.regions || []).find((r) => r.id === rid);
     if (!region) continue;
-    const tot = (region.products || []).reduce((s, pr) => {
-      const p = (cfg.products || []).find((x) => x.id === pr.id);
-      return s + (p ? (pr.qty || 0) : 0);
-    }, 0);
+    const rt = (cfg && cfg.targets && cfg.targets[rid]) || {};
+    const tot = Object.keys(rt).reduce((s, pid) => s + (Number(rt[pid]) || 0), 0);
     const weekTarget = tot / 52;
     if (!weekTarget) continue;
     const pct = Math.round((q / weekTarget) * 100);
@@ -170,6 +168,40 @@ async function listSubs(token) {
   }
   return out;
 }
+/* المناطق اللي الإدارة بتضيفها من التطبيق بتتخزن في Firestore. بنقراها هنا
+   وبنحطها فوق اللي في الملف، عشان منطقة جديدة توصلها الرسائل من غير نشر. */
+async function mergeRegionsFromFS(token) {
+  if (!FS) return;
+  const docs = [];
+  let pageToken = "";
+  for (let g = 0; g < 10; g++) {
+    const url = `${FS}/regions?pageSize=300${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ""}`;
+    const r = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+    if (r.status === 404) break;
+    if (!r.ok) throw new Error(`list regions failed ${r.status}: ${await r.text()}`);
+    const j = await r.json();
+    for (const d of j.documents || []) docs.push(d);
+    if (!j.nextPageToken) break;
+    pageToken = j.nextPageToken;
+  }
+  for (const d of docs) {
+    const id = String(d.name || "").split("/").pop();
+    const f = d.fields || {};
+    const name = (f.name && f.name.stringValue) || "";
+    if (!id || !name) continue;
+    if (!cfg.regions.some((x) => x.id === id)) {
+      cfg.regions.push({ id, name, sheet: (f.sheet && f.sheet.stringValue) || "" });
+    }
+    const tf = (f.targets && f.targets.mapValue && f.targets.mapValue.fields) || {};
+    cfg.targets = cfg.targets || {};
+    cfg.targets[id] = {};
+    for (const pid of Object.keys(tf)) {
+      const n = Number(tf[pid].integerValue || 0);
+      if (n > 0) cfg.targets[id][pid] = n;
+    }
+  }
+}
+
 async function dropSub(token, id) {
   await fetch(`${FS}/target-subs/${id}`, { method: "DELETE", headers: { Authorization: `Bearer ${token}` } });
 }
@@ -190,8 +222,9 @@ if (!cfgFS.projectId || !process.env.VAPID_PRIVATE_KEY) {
 }
 
 const cfg = loadTargets();
-const lines = regionLines(cfg);
 const token = await signIn();
+try { await mergeRegionsFromFS(token); } catch (e) { console.log(`target-push: مناطق Firestore مش متاحة (${e.message})`); }
+const lines = regionLines(cfg);
 const subs = await listSubs(token);
 console.log(`target-push: ${subs.length} مشترك`);
 
