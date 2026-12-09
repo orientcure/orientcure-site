@@ -164,7 +164,10 @@ webpush.setVapidDetails(
 );
 
 const payload = JSON.stringify(APP === "site" ? SITE_PAYLOAD : REP_PAYLOAD);
-console.log(`بعت لجهاز واحد: id=${s.id.slice(0, 10)}`);
+let host = "?";
+try { host = new URL(s.endpoint).host; } catch (e) {}
+console.log(`بعت لجهاز واحد: id=${s.id.slice(0, 10)} endpointHost=${host}`);
+console.log(`vapidSubject=${process.env.VAPID_SUBJECT || "(default)"}`);
 try {
   const r = await webpush.sendNotification(
     { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
@@ -172,8 +175,11 @@ try {
     { TTL: 600, urgency: "high" }
   );
   console.log(`provider: statusCode=${r.statusCode} ok`);
+  console.log(`provider body: ${JSON.stringify(r.body || "")}`);
+  console.log(`provider headers: ${JSON.stringify(r.headers || {})}`);
   console.log("payload: " + payload);
 } catch (e) {
   console.log(`provider: statusCode=${e.statusCode || "?"} ${String(e.body || e.message || e).slice(0, 300)}`);
+  console.log(`provider headers: ${JSON.stringify(e.headers || {})}`);
   process.exit(1);
 }
