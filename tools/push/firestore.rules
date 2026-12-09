@@ -185,10 +185,12 @@ service cloud.firestore {
     // الكتابة من موبايل المندوب من غير تسجيل دخول، بس القواعد بتتأكد إن
     // الهاش بتاع مستند مندوب موجود، وإن المنطقة في المستند هي منطقته،
     // وإن اسم المستند مطابق. مفيش حذف، ومحدش بيقرا غير المدير والبوت.
+    /* المستند الواحد للأسبوع بيشيل المبيعات في q، والمرتجع في r (خريطة
+       أرقام صحيحة موجبة، اختيارية عشان المستندات القديمة). */
     match /entries/{docId} {
 
       allow create, update: if request.auth == null
-        && request.resource.data.keys().hasOnly(['region', 'week', 'c', 'q', 'v', 'k', 'updated'])
+        && request.resource.data.keys().hasOnly(['region', 'week', 'c', 'q', 'r', 'v', 'k', 'updated'])
         && request.resource.data.k is string
         && request.resource.data.k.size() == 64
         && request.resource.data.region is string
@@ -202,6 +204,8 @@ service cloud.firestore {
         && request.resource.data.c <= 100000000
         && request.resource.data.q is map
         && request.resource.data.q.size() <= 24
+        && (!('r' in request.resource.data) || (request.resource.data.r is map
+            && request.resource.data.r.size() <= 24))
         && request.resource.data.v == 1
         && exists(/databases/$(database)/documents/reps/$(request.resource.data.k))
         && get(/databases/$(database)/documents/reps/$(request.resource.data.k)).data.region == request.resource.data.region
@@ -210,7 +214,7 @@ service cloud.firestore {
 
       // المدير بيقدر يسجل أرقام أي مندوب من صفحته.
       allow create, update: if isManager()
-        && request.resource.data.keys().hasOnly(['region', 'week', 'c', 'q', 'v', 'k', 'updated'])
+        && request.resource.data.keys().hasOnly(['region', 'week', 'c', 'q', 'r', 'v', 'k', 'updated'])
         && request.resource.data.k is string
         && request.resource.data.k.size() == 64
         && request.resource.data.region is string
@@ -224,6 +228,8 @@ service cloud.firestore {
         && request.resource.data.c <= 100000000
         && request.resource.data.q is map
         && request.resource.data.q.size() <= 24
+        && (!('r' in request.resource.data) || (request.resource.data.r is map
+            && request.resource.data.r.size() <= 24))
         && request.resource.data.v == 1
         && exists(/databases/$(database)/documents/reps/$(request.resource.data.k))
         && request.resource.data.updated is timestamp;
