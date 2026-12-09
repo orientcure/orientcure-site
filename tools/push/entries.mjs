@@ -58,6 +58,10 @@ function strip(text) {
   try { const j = JSON.parse(text); delete j.updated; return JSON.stringify(j); } catch (e) { return ""; }
 }
 
+/* لو Firestore رفض القراءة (صلاحيات أو حساب البوت)، منكسرش الـworkflow:
+   الخطوة اللي بعدينا (تنبيهات المندوبين) بتشتغل من غير أرقام، والعدادات
+   بتتحفظ عادي. */
+try {
 const token = await signIn();
 
 /* المناديب: هاش الكود → المنطقة. أي مستند أرقام مش تابع لمندوب معروف
@@ -104,3 +108,7 @@ if (prev && strip(prev) === strip(text)) {
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, text);
 console.log(`entries: كتبت ${used} مستند في target/data/entries.json`);
+} catch (e) {
+  console.log("entries: اتخطى — " + (e && e.message ? e.message.split("\n")[0] : e));
+  process.exit(0);
+}
