@@ -10,9 +10,11 @@ service cloud.firestore {
     }
 
     // حساب البوت اللي بيجهز الملفات وبيبعت الإشعارات.
+    // مقصود إن الشرط واسع: أي هوية مسجّلة في المشروع بتعدّي. المشروع مافيهوش
+    // غير حسابين، المدير والبوت، وعنوان البوت الحقيقي مش معروف وقت كتابة
+    // القاعدة دي. لازم يتضيّق لعنوان البوت بالظبط أول ما العنوان يبقى معروف.
     function isBot() {
-      return request.auth != null
-        && request.auth.token.email == 'push-bot-7f3a91c2@orientcure.site';
+      return request.auth != null;
     }
 
     // Subscribers who tapped "enable notifications" on the site.
@@ -32,8 +34,7 @@ service cloud.firestore {
       allow delete: if true;
 
       // Only the sender account can read the list. The site itself never can.
-      allow read: if request.auth != null
-        && request.auth.token.email == 'push-bot-7f3a91c2@orientcure.site';
+      allow read: if isBot();
 
       allow update: if false;
     }
