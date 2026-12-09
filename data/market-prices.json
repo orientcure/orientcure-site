@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T06:10:00+02:00",
+  "updated_at": "2026-12-09T18:05:00+02:00",
   "currency": "EGP",
   "note_ar": "الأسعار استرشادية. وكل رقم إما متوسط أسعار منشورة من أكثر من مصدر سوق، وإما نطاق سعري كما نشره المصدر. تُقرأ المصادر وتُحدَّث الأسعار مرتين يوميًا، والوقت أعلى الجدول هو وقت آخر قراءة. وتظهر عبارة «لم يتم التحديث» إذا لم يتوفر سعر من المصادر.",
   "note_en": "Prices are indicative. Each figure is either a market average of published prices from more than one source, or a price range as the source published it. The sources are read and the board is updated twice a day, and the time above the table is when they were last read. \"Not updated\" appears where no price is available from the sources.",
@@ -18,13 +18,13 @@
           "group_ar": null,
           "group_en": null,
           "farm": "108 - 115",
-          "consumer": "120 - 125",
-          "farm_source": "الوطن (مزرعة/جملة 108-115)، تفصيلة، المصري اليوم، القاهرة 24",
-          "consumer_source": "الوطن 120-135، المصري اليوم (الشرقية) 120-125، تفصيلة 120",
+          "consumer": "120 - 140",
+          "farm_source": "الوطن 108-110، المرشد للدواجن (بورصة الشركات) 110، القاهرة مباشر 111-112، المصري اليوم 112-113، جريدة المال 115",
+          "consumer_source": "المصري اليوم 120، جريدة المال 130، الوطن 130-140",
           "price": "108 - 115",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-08T12:00:00+02:00",
+          "published_at": "2026-12-09T18:05:00+02:00",
           "consumer_note": "أُسقط 115 من القاهرة 24: يساوي أعلى سعر جملة منشور (115)، فلا يترك هامش تجزئة"
         },
         {
@@ -34,13 +34,13 @@
           "group_ar": null,
           "group_en": null,
           "farm": "118 - 120",
-          "consumer": "125 - 135",
-          "farm_source": "الوطن (مزرعة 118-120)، تفصيلة، المصري اليوم",
-          "consumer_source": "الوطن 130-145، تفصيلة، المصري اليوم",
+          "consumer": "130 - 145",
+          "farm_source": "الوطن 118-120، المرشد للدواجن 120، جريدة المال 120",
+          "consumer_source": "المصري اليوم 130، جريدة المال 135، الوطن 135-145، المصري اليوم (مقال آخر) 145-150",
           "price": "118 - 120",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-08T12:00:00+02:00",
+          "published_at": "2026-12-09T18:05:00+02:00",
           "consumer_note": "القاهرة مباشر تنشر 105 جملة و115 للمستهلك للأحمر، وهي أقل من سعر المزرعة ولا تصلح للمقارنة"
         }
       ],
@@ -62,12 +62,12 @@
           "group_en": "Chicken",
           "farm": "65 - 66",
           "consumer": "74 - 80",
-          "farm_source": "المصري اليوم (بورصة الدواجن 9 ديسمبر: 65-66 للمزرعة)",
-          "consumer_source": "المصري اليوم 74-78 و75-76 (مقالان اليوم)، صدى البلد 80، أجري توداي (قائمة محل 6 أكتوبر) 80",
+          "farm_source": "جريدة المال 65-66، المصري اليوم 65/66، الوطن 65-66، عالم المال 66 معلن/65 تنفيذ، الأرض 66/65، القاهرة مباشر 65-66",
+          "consumer_source": "المصري اليوم 74-78، الوطن 74-78، المصري اليوم (مقال آخر) 75، عالم المال 75، المصري اليوم (الشرقية) 75-80، صدى البلد 80",
           "price": "65 - 66",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-09T06:10:00+02:00"
+          "published_at": "2026-12-09T18:05:00+02:00"
         },
         {
           "id": "meat-baladi",
@@ -75,14 +75,14 @@
           "en": "Baladi chicken",
           "group_ar": "دجاج",
           "group_en": "Chicken",
-          "farm": "110",
-          "consumer": "120 - 128",
-          "farm_source": "المصري اليوم (\"تقترب من 110\" للمزرعة، 9 ديسمبر)",
-          "consumer_source": "المصري اليوم 120-128، صدى البلد 128",
-          "price": "110",
+          "farm": "100 - 111",
+          "consumer": "110 - 128",
+          "farm_source": "المصري اليوم 100/101، عالم المال 101/100، الأرض 101/100، القاهرة مباشر 110-111، الوطن 110",
+          "consumer_source": "المصري اليوم 110، عالم المال 110، الوطن 120-128",
+          "price": "100 - 111",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-09T06:10:00+02:00",
+          "published_at": "2026-12-09T18:05:00+02:00",
           "consumer_note": null
         },
         {
@@ -91,15 +91,15 @@
           "en": "Sasso",
           "group_ar": "دجاج",
           "group_en": "Chicken",
-          "farm": "80 - 81",
-          "consumer": "87 - 91",
-          "farm_source": "المصري اليوم (بورصة الدواجن 9 ديسمبر: 80-81 للمزرعة)",
-          "consumer_source": "المصري اليوم 87-90 و90-91 (مقالان اليوم)، صدى البلد 90",
-          "price": "80 - 81",
+          "farm": "80 - 86",
+          "consumer": "87 - 95",
+          "farm_source": "المصري اليوم والوطن وعالم المال والأرض 80-81، جريدة المال 85 (بورصة عمومية)، القاهرة مباشر 85-86",
+          "consumer_source": "المصري اليوم 87-90 و90، عالم المال 90، صدى البلد 90، المصري اليوم (الشرقية) 90-95",
+          "price": "80 - 86",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-09T06:10:00+02:00",
-          "consumer_note": "المصري اليوم نشر مقالين اليوم: أحدهما يقول 90-91 للمستهلك والآخر 87-90؛ اعتُمد النطاق الذي يجمعهما"
+          "published_at": "2026-12-09T18:05:00+02:00",
+          "consumer_note": "نطاق منشور لا متوسط: أربعة مصادر على 80-81 ومصدران على 85-86. أُسقط 100 من جريدة المال لأنه مرتبط بسعرها الأعلى للمزرعة ولا يظهر في أي مصدر آخر"
         },
         {
           "id": "meat-razi",
@@ -107,14 +107,14 @@
           "en": "Razi / Fayoumi",
           "group_ar": "دجاج",
           "group_en": "Chicken",
-          "farm": "94 - 95",
-          "consumer": "104 - 110",
-          "farm_source": "بنكر، تفصيلة، القاهرة مباشر، المصري اليوم",
-          "consumer_source": "آفاق، المصري اليوم",
-          "price": "94 - 95",
+          "farm": "93 - 95",
+          "consumer": "104 - 105",
+          "farm_source": "المصري اليوم 94/95، عالم المال 95/94، الأرض 95/94، القاهرة مباشر 93-94",
+          "consumer_source": "المصري اليوم 104، عالم المال 104، المصري اليوم (الشرقية) 100-105",
+          "price": "93 - 95",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-08T12:00:00+02:00",
+          "published_at": "2026-12-09T18:05:00+02:00",
           "consumer_note": "الحمراء/الرزي 94-95 في كل مصادر اليوم؛ الحد الأعلى 100 السابق لم يُنشر اليوم"
         },
         {
@@ -123,14 +123,14 @@
           "en": "Layer mothers",
           "group_ar": "دجاج",
           "group_en": "Chicken",
-          "farm": "54 - 60",
+          "farm": "50 - 60",
           "consumer": "65 - 70",
-          "farm_source": "تفصيلة، بنكر، آفاق، المصري اليوم، جريدة المال، أجرى نيوز",
-          "consumer_source": "المصري اليوم، تفصيلة، آفاق",
-          "price": "54 - 60",
+          "farm_source": "المصري اليوم 58/59، عالم المال 59/58، الأرض 59/58، القاهرة مباشر 56، المصري اليوم (الشرقية) 60، المصري اليوم (الأقصر) 55-60، جريدة المال 50",
+          "consumer_source": "المصري اليوم 68، عالم المال 68، المصري اليوم (الشرقية) 65-70",
+          "price": "50 - 60",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-08T09:33:00+02:00"
+          "published_at": "2026-12-09T18:05:00+02:00"
         },
         {
           "id": "meat-layer-white",
@@ -140,12 +140,12 @@
           "group_en": "Chicken",
           "farm": "45",
           "consumer": "47 - 50",
-          "farm_source": "المصري اليوم",
-          "consumer_source": "المصري اليوم",
+          "farm_source": "المصري اليوم (الشرقية) 45",
+          "consumer_source": "المصري اليوم (الشرقية) 47-50",
           "price": "45",
           "avg": false,
           "card": false,
-          "published_at": "2026-12-08T09:33:00+02:00"
+          "published_at": "2026-12-09T18:05:00+02:00"
         },
         {
           "id": "meat-layer-red",
@@ -155,12 +155,12 @@
           "group_en": "Chicken",
           "farm": "70",
           "consumer": "75 - 80",
-          "farm_source": "المصري اليوم",
-          "consumer_source": "المصري اليوم",
+          "farm_source": "المصري اليوم (الشرقية) 70",
+          "consumer_source": "المصري اليوم (الشرقية) 75-80",
           "price": "70",
           "avg": false,
           "card": false,
-          "published_at": "2026-12-08T09:33:00+02:00"
+          "published_at": "2026-12-09T18:05:00+02:00"
         },
         {
           "id": "meat-duck-muscovy",
@@ -170,12 +170,12 @@
           "group_en": "Duck",
           "farm": "90 - 100",
           "consumer": null,
-          "farm_source": "بنكر 90-100 (مزرعة/جملة)، بيزنس 25 90-100 (مزرعة/جملة)، آفاق ودار الهلال 95-96 (معلن/تنفيذ البورصة)",
+          "farm_source": "عالم المال والأرض 96 معلن/95 تنفيذ، بيزنس 25 100 مزرعة",
           "consumer_source": "",
-          "price": "95 - 96",
+          "price": "90 - 100",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-08T09:33:00+02:00",
+          "published_at": "2026-12-09T18:05:00+02:00",
           "consumer_note": "لا يوجد سعر تجزئة منشور للمسكوفي اليوم؛ ما ظهر كـ90-100 في بنكر وبيزنس 25 هو سعر المزرعة/الجملة بنص المصدرين، و96-110 من العالم اليوم لا يجيز هامشًا معقولًا فأسقطناه"
         },
         {
@@ -184,14 +184,15 @@
           "en": "Mulard duck",
           "group_ar": "بط",
           "group_en": "Duck",
-          "farm": "70 - 71",
+          "farm": "70 - 77",
           "consumer": "80 - 95",
-          "farm_source": "آفاق، دار الهلال",
+          "farm_source": "عالم المال والأرض 71 معلن/70 تنفيذ، بيزنس 25 77",
           "consumer_source": "كلامنا 360، بنكر",
-          "price": "70 - 71",
+          "price": "70 - 77",
           "avg": false,
           "card": false,
-          "published_at": "2026-12-08T09:33:00+02:00"
+          "published_at": "2026-12-09T18:05:00+02:00",
+          "consumer_note": "بيزنس 25 تضع الفرنساوي والمولار معًا على 77 للمزرعة و85-95 للمستهلك، وباقي المصادر على 70-71 للمزرعة"
         },
         {
           "id": "meat-duck-french",
@@ -199,14 +200,15 @@
           "en": "French duck",
           "group_ar": "بط",
           "group_en": "Duck",
-          "farm": "60",
-          "consumer": "75 - 85",
-          "farm_source": "آفاق، دار الهلال",
+          "farm": "60 - 77",
+          "consumer": "75 - 95",
+          "farm_source": "عالم المال والأرض 60، بيزنس 25 77",
           "consumer_source": "تفصيلة، بنكر",
-          "price": "60",
+          "price": "60 - 77",
           "avg": false,
           "card": false,
-          "published_at": "2026-12-08T09:33:00+02:00"
+          "published_at": "2026-12-09T18:05:00+02:00",
+          "consumer_note": "بيزنس 25 تنشر 77 للمزرعة و85-95 للمستهلك للفرنساوي والمولار معًا، مقابل 60 عند عالم المال والأرض"
         },
         {
           "id": "meat-duck-baladi",
@@ -231,12 +233,12 @@
           "group_en": "Turkey",
           "farm": "120 - 140",
           "consumer": null,
-          "farm_source": "آفاق، دار الهلال",
+          "farm_source": "عالم المال والأرض 120 معلن/140 تنفيذ (جريدة المال تنشر 150-160 في السوق)",
           "consumer_source": "",
           "price": "120 - 140",
           "avg": false,
           "card": false,
-          "published_at": "2026-12-08T09:33:00+02:00",
+          "published_at": "2026-12-09T18:05:00+02:00",
           "consumer_note": "أُسقط 125 من بنكر: يقع داخل نطاق المزرعة 120-140 ويطابق نشرات البورصة، فليس سعر تجزئة"
         },
         {
@@ -247,12 +249,12 @@
           "group_en": "Turkey",
           "farm": "130 - 150",
           "consumer": null,
-          "farm_source": "آفاق، دار الهلال",
+          "farm_source": "عالم المال والأرض 130 معلن/150 تنفيذ",
           "consumer_source": "",
           "price": "130 - 150",
           "avg": false,
           "card": false,
-          "published_at": "2026-12-08T09:33:00+02:00",
+          "published_at": "2026-12-09T18:05:00+02:00",
           "consumer_note": "أُسقط 140 من بنكر: يقع داخل نطاق المزرعة 130-150، فليس سعر تجزئة"
         },
         {
@@ -293,12 +295,12 @@
           "group_en": "Other",
           "farm": "80",
           "consumer": null,
-          "farm_source": "آفاق",
+          "farm_source": "عالم المال والأرض 80",
           "consumer_source": "",
           "price": "80",
           "avg": false,
           "card": false,
-          "published_at": "2026-12-08T09:33:00+02:00"
+          "published_at": "2026-12-09T18:05:00+02:00"
         },
         {
           "id": "meat-rabbit",
@@ -350,14 +352,15 @@
           "en": "Broiler chicks (companies)",
           "group_ar": "دجاج",
           "group_en": "Chicken",
-          "farm": "15 - 24",
+          "farm": "13 - 21",
           "consumer": null,
-          "farm_source": "القاهرة 24، آفاق، أردك، تفصيلة",
+          "farm_source": "المرشد للدواجن (بورصة الشركات 9 ديسمبر): القاهرة 13، نيوهوب 21، الوطنية 18، الوادي 18، العناني 16، مكة 15، نيوجين 15، القصبي 19",
           "consumer_source": "",
-          "price": "15 - 24",
+          "price": "13 - 21",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-08T09:33:00+02:00"
+          "published_at": "2026-12-09T18:05:00+02:00",
+          "consumer_note": "الوطن ما زالت تنشر 15-24 وهو رقم أمس، وجريدة المال تنشر 12-13 في السوق و9-10 عند منير السقا؛ اعتُمدت قائمة الشركات"
         },
         {
           "id": "chick-broiler-flock",
@@ -365,14 +368,14 @@
           "en": "Broiler chicks (flocks)",
           "group_ar": "دجاج",
           "group_en": "Chicken",
-          "farm": "10 - 10.5",
+          "farm": "8",
           "consumer": null,
-          "farm_source": "القاهرة 24، أجرى نيوز",
+          "farm_source": "الوطن 8 (قطعان)",
           "consumer_source": "",
-          "price": "10 - 10.5",
+          "price": "8",
           "avg": false,
           "card": false,
-          "published_at": "2026-12-08T09:33:00+02:00"
+          "published_at": "2026-12-09T18:05:00+02:00"
         },
         {
           "id": "chick-ahali",
@@ -397,12 +400,12 @@
           "group_en": "Chicken",
           "farm": "17 - 18",
           "consumer": null,
-          "farm_source": "آفاق، أردك، أجرى نيوز، القاهرة 24",
+          "farm_source": "الوطن 17-18",
           "consumer_source": "",
           "price": "17 - 18",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-08T09:33:00+02:00"
+          "published_at": "2026-12-09T18:05:00+02:00"
         },
         {
           "id": "chick-sasso-pure",
@@ -412,12 +415,12 @@
           "group_en": "Chicken",
           "farm": "18 - 19",
           "consumer": null,
-          "farm_source": "أجرى نيوز، آفاق، أردك، القاهرة 24",
+          "farm_source": "الوطن 18-19",
           "consumer_source": "",
           "price": "18 - 19",
           "avg": false,
           "card": false,
-          "published_at": "2026-12-08T09:33:00+02:00"
+          "published_at": "2026-12-09T18:05:00+02:00"
         },
         {
           "id": "chick-baladi",
@@ -603,12 +606,12 @@
           "group_en": null,
           "farm": "22750 - 25900",
           "consumer": null,
-          "farm_source": "جريدة المال، تفصيلة",
+          "farm_source": "جريدة المال (نطاق التداول 9 ديسمبر)",
           "consumer_source": "",
           "price": "22750 - 25900",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-08T14:00:00+02:00"
+          "published_at": "2026-12-09T18:05:00+02:00"
         },
         {
           "id": "feed-grower",
@@ -618,12 +621,12 @@
           "group_en": null,
           "farm": "22650 - 25600",
           "consumer": null,
-          "farm_source": "تفصيلة",
+          "farm_source": "جريدة المال (نطاق التداول 9 ديسمبر)",
           "consumer_source": "",
           "price": "22650 - 25600",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-08T14:00:00+02:00"
+          "published_at": "2026-12-09T18:05:00+02:00"
         },
         {
           "id": "feed-finisher",
@@ -631,14 +634,14 @@
           "en": "Finisher feed",
           "group_ar": null,
           "group_en": null,
-          "farm": "22500 - 25450",
+          "farm": "22500 - 25400",
           "consumer": null,
-          "farm_source": "تفصيلة",
+          "farm_source": "جريدة المال (نطاق التداول 9 ديسمبر)",
           "consumer_source": "",
-          "price": "22500 - 25450",
+          "price": "22500 - 25400",
           "avg": false,
           "card": false,
-          "published_at": "2026-12-08T14:00:00+02:00"
+          "published_at": "2026-12-09T18:05:00+02:00"
         }
       ],
       "dual": false,
