@@ -13,6 +13,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import webpush from "web-push";
+/* المفتاح بقى مقيّد بـHTTP referrer، والسيرفر مش بيبعت Referer لوحده.
+   فبنبعته صريح بنفس دومين الموقع عشان الطلبات دي تفضل مقبولة. */
+const REF = process.env.OC_REFERER || "https://orientcure.github.io/orientcure-site/";
 
 /* الخطوة دي بتشتغل قبل "Save the counters" في الـworkflow، وأي throw هنا
    بيمنع حفظ العدادات فيعيد نفس الإشعار للعملاء. فمهما حصل بنسجل ونخرج بـ0. */
@@ -148,7 +151,7 @@ const IDENTITY = process.env.OC_IDENTITY_BASE || "https://identitytoolkit.google
 
 async function signIn() {
   const r = await fetch(`${IDENTITY}/accounts:signInWithPassword?key=${cfgFS.apiKey}`, {
-    method: "POST", headers: { "Content-Type": "application/json" },
+    method: "POST", headers: { "Content-Type": "application/json", Referer: REF },
     body: JSON.stringify({ email: cfgFS.senderEmail, password: cfgFS.senderPassword, returnSecureToken: true }),
   });
   if (!r.ok) throw new Error(`sign-in failed ${r.status}: ${await r.text()}`);
@@ -159,7 +162,7 @@ async function listSubs(token) {
   let pageToken = "";
   for (let g = 0; g < 20; g++) {
     const url = `${FS}/target-subs?pageSize=300${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ""}`;
-    const r = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+    const r = await fetch(url, { headers: { Authorization: `Bearer ${token}`, Referer: REF } });
     if (r.status === 404) return out;
     if (!r.ok) throw new Error(`list target-subs failed ${r.status}: ${await r.text()}`);
     const j = await r.json();
@@ -192,7 +195,7 @@ async function mergeRegionsFromFS(token) {
   let pageToken = "";
   for (let g = 0; g < 10; g++) {
     const url = `${FS}/regions?pageSize=300${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ""}`;
-    const r = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+    const r = await fetch(url, { headers: { Authorization: `Bearer ${token}`, Referer: REF } });
     if (r.status === 404) break;
     if (!r.ok) throw new Error(`list regions failed ${r.status}: ${await r.text()}`);
     const j = await r.json();

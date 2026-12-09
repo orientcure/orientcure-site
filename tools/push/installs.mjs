@@ -11,6 +11,9 @@
      node tools/push/installs.mjs            # the number
      node tools/push/installs.mjs --json     # the number plus a platform split
 */
+/* المفتاح بقى مقيّد بـHTTP referrer، والسيرفر مش بيبعت Referer لوحده.
+   فبنبعته صريح بنفس دومين الموقع عشان الطلبات دي تفضل مقبولة. */
+const REF = process.env.OC_REFERER || "https://orientcure.github.io/orientcure-site/";
 
 const cfg = JSON.parse(process.env.OC_FIREBASE || "{}");
 for (const k of ["projectId", "apiKey", "senderEmail", "senderPassword"]) {
@@ -35,7 +38,7 @@ async function signIn() {
     `${IDENTITY}/accounts:signInWithPassword?key=${cfg.apiKey}`,
     {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", Referer: REF },
       body: JSON.stringify({
         email: cfg.senderEmail,
         password: cfg.senderPassword,
@@ -64,6 +67,7 @@ async function count(token, platform) {
     headers: {
       Authorization: `Bearer ${token}`,
       "Content-Type": "application/json",
+      Referer: REF,
     },
     body: JSON.stringify({
       structuredAggregationQuery: {
@@ -84,7 +88,7 @@ async function probes(token) {
   const byPlatform = {};
   for (const id of PROBE_IDS) {
     const r = await fetch(`${FS}/${COLLECTION}/${id}`, {
-      headers: { Authorization: `Bearer ${token}` },
+      headers: { Authorization: `Bearer ${token}`, Referer: REF },
     });
     if (!r.ok) continue;
     n++;

@@ -11,6 +11,9 @@
    مثال: node tools/push/test-one.mjs --app site --mode audit
 */
 import webpush from "web-push";
+/* المفتاح بقى مقيّد بـHTTP referrer، والسيرفر مش بيبعت Referer لوحده.
+   فبنبعته صريح بنفس دومين الموقع عشان الطلبات دي تفضل مقبولة. */
+const REF = process.env.OC_REFERER || "https://orientcure.github.io/orientcure-site/";
 
 const argv = process.argv.slice(2);
 const arg = (name, dflt) => {
@@ -43,7 +46,7 @@ const IDENTITY = process.env.OC_IDENTITY_BASE || "https://identitytoolkit.google
 async function signIn() {
   const r = await fetch(`${IDENTITY}/accounts:signInWithPassword?key=${cfg.apiKey}`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", Referer: REF },
     body: JSON.stringify({ email: cfg.senderEmail, password: cfg.senderPassword, returnSecureToken: true }),
   });
   if (!r.ok) throw new Error(`sign-in failed ${r.status}`);
@@ -55,7 +58,7 @@ async function listDocs(coll, token) {
   let pageToken = "";
   for (let page = 0; page < 20; page++) {
     const url = `${FS}/${coll}?pageSize=300` + (pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : "");
-    const r = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+    const r = await fetch(url, { headers: { Authorization: `Bearer ${token}`, Referer: REF } });
     if (!r.ok) throw new Error(`${coll} list failed ${r.status}`);
     const j = await r.json();
     for (const doc of j.documents || []) out.push(doc);

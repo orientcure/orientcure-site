@@ -9,6 +9,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+/* المفتاح بقى مقيّد بـHTTP referrer، والسيرفر مش بيبعت Referer لوحده.
+   فبنبعته صريح بنفس دومين الموقع عشان الطلبات دي تفضل مقبولة. */
+const REF = process.env.OC_REFERER || "https://orientcure.github.io/orientcure-site/";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const OUT = path.join(ROOT, "target/data/entries.json");
@@ -26,7 +29,7 @@ const IDENTITY = process.env.OC_IDENTITY_BASE || "https://identitytoolkit.google
 async function signIn() {
   const r = await fetch(`${IDENTITY}/accounts:signInWithPassword?key=${cfg.apiKey}`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", Referer: REF },
     body: JSON.stringify({ email: cfg.senderEmail, password: cfg.senderPassword, returnSecureToken: true }),
   });
   if (!r.ok) throw new Error(`sign-in failed ${r.status}: ${await r.text()}`);
@@ -38,7 +41,7 @@ async function listDocs(coll, token) {
   let pageToken = "";
   for (let guard = 0; guard < 40; guard++) {
     const url = `${FS}/${coll}?pageSize=300${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ""}`;
-    const r = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+    const r = await fetch(url, { headers: { Authorization: `Bearer ${token}`, Referer: REF } });
     if (r.status === 404) return out;
     if (!r.ok) throw new Error(`${coll} list failed ${r.status}: ${await r.text()}`);
     const j = await r.json();

@@ -31,6 +31,9 @@ import {
   parseArticlePage,
   buildTest,
 } from "./lib.mjs";
+/* المفتاح بقى مقيّد بـHTTP referrer، والسيرفر مش بيبعت Referer لوحده.
+   فبنبعته صريح بنفس دومين الموقع عشان الطلبات دي تفضل مقبولة. */
+const REF = process.env.OC_REFERER || "https://orientcure.github.io/orientcure-site/";
 
 const require = createRequire(import.meta.url);
 const webpush = require("web-push");
@@ -125,7 +128,7 @@ async function signIn() {
     `${IDENTITY}/accounts:signInWithPassword?key=${cfg.apiKey}`,
     {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", Referer: REF },
       body: JSON.stringify({
         email: cfg.senderEmail,
         password: cfg.senderPassword,
@@ -144,7 +147,7 @@ async function listSubscribers(token) {
     const url =
       `${FS}/${cfg.collection}?pageSize=300` +
       (pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : "");
-    const r = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+    const r = await fetch(url, { headers: { Authorization: `Bearer ${token}`, Referer: REF } });
     if (!r.ok) throw new Error(`firestore list failed ${r.status}: ${await r.text()}`);
     const j = await r.json();
     for (const doc of j.documents || []) {
@@ -168,7 +171,7 @@ async function listSubscribers(token) {
 async function deleteDoc(token, id) {
   await fetch(`${FS}/${cfg.collection}/${id}`, {
     method: "DELETE",
-    headers: { Authorization: `Bearer ${token}` },
+    headers: { Authorization: `Bearer ${token}`, Referer: REF },
   }).catch(() => {});
 }
 
