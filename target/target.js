@@ -18,10 +18,13 @@
 
   var app = document.getElementById("app");
   var outBtn = document.getElementById("out");
-  var cfg = null;
+  var SCRIPT_URL = (document.currentScript && document.currentScript.src) || location.href;
+  var DATA_URL = new URL("data/targets.json", SCRIPT_URL).href;
+  var CODE_KEY = "oc_target_code_";
+  var ADMIN = null;
   var unlock = loadUnlock();
   var week = 1;
-  var view = { screen: "main", tab: "home", editRegion: null, reportMonth: 0, err: null, msg: null, busy: false, pending: null };
+  var S = { cfg: null, view: { screen: "main", tab: "home", editRegion: null, reportMonth: 0, err: null, msg: null, busy: false, pending: null } };
   var payState = null;      /* راتب المندوب الحالي، بعد فك التشفير على جهازه */
   var editPayCache = {};    /* راتب المنطقة اللي المدير بيفتحها */
   var payCodes = (function () {
@@ -49,10 +52,10 @@
   }
 
   /* ---------- time ---------- */
-  function yearNum() { return Number((cfg && cfg.year) || 2027); }
+  function yearNum() { return Number((S.cfg && S.cfg.year) || 2027); }
   /* السنة المالية: 1 ديسمبر - 30 نوفمبر. */
   function periodStart() {
-    var s = (cfg && cfg.period && cfg.period.start) || "2026-12-01";
+    var s = (S.cfg && S.cfg.period && S.cfg.period.start) || "2026-12-01";
     return Date.UTC(Number(s.slice(0, 4)), Number(s.slice(5, 7)) - 1, 1);
   }
   function yearStart() { return periodStart(); }
@@ -96,37 +99,37 @@
 
   /* ---------- config ---------- */
   function loadConfig() {
-    return fetch("data/targets.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) {
+    return fetch(DATA_URL + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
-    }).then(function (j) { cfg = j; return j; });
+    }).then(function (j) { S.cfg = j; return j; });
   }
   function regionById(id) {
-    for (var i = 0; i < cfg.regions.length; i++) if (cfg.regions[i].id === id) return cfg.regions[i];
+    for (var i = 0; i < S.cfg.regions.length; i++) if (S.cfg.regions[i].id === id) return S.cfg.regions[i];
     return null;
   }
   function targetOf(regionId, pid) {
-    var t = (cfg.targets && cfg.targets[regionId]) || {};
+    var t = (S.cfg.targets && S.cfg.targets[regionId]) || {};
     var v = Number(t[pid]);
     return v > 0 ? v : 0;
   }
   function regionTotal(id) {
     var s = 0;
-    cfg.products.forEach(function (p) { s += targetOf(id, p.id); });
+    S.cfg.products.forEach(function (p) { s += targetOf(id, p.id); });
     return s;
   }
   function companyTotal() {
     var s = 0;
-    cfg.products.forEach(function (p) { s += Number(p.company) || 0; });
+    S.cfg.products.forEach(function (p) { s += Number(p.company) || 0; });
     return s;
   }
   function assignedOf(pid) {
     var s = 0;
-    cfg.regions.forEach(function (r) { s += targetOf(r.id, pid); });
+    S.cfg.regions.forEach(function (r) { s += targetOf(r.id, pid); });
     return s;
   }
   function collectTarget(regionId) {
-    var c = (cfg.collection && cfg.collection[regionId]) || {};
+    var c = (S.cfg.collection && S.cfg.collection[regionId]) || {};
     var m = Number(c.month) || 0;
     var y = Number(c.year) || m * 12;
     return { month: m, year: y };
@@ -170,7 +173,16 @@
       var m = monthOfWeek(w);
       var e = a[k] || {};
       var q = e.q || {};
-      for (var pid in q) if (q.hasOwnProperty(pid)) months[m].qty[pid] = (months[m].qty[pid] || 0) + (Number(q[pid]) || 0);
+      for (var pid in q) {
+        if (!q.hasOwnProperty(pid)) continue;
+        var val = Number(q[pid]) || 0;
+        if (pid.slice(-4) === ":alt") {
+          var base = pid.slice(0, -4);
+          months[m].qty[base] = (months[m].qty[base] || 0) + val * altFactor(base);
+        } else {
+          months[m].qty[pid] = (months[m].qty[pid] || 0) + val;
+        }
+      }
       months[m].money += Number(e.c) || 0;
     }
     return months;
@@ -200,7 +212,12 @@
     var e = weekEntry(regionId, w);
     if (!e || !e.q) return 0;
     var s = 0;
-    for (var pid in e.q) if (e.q.hasOwnProperty(pid)) s += Number(e.q[pid]) || 0;
+    for (var pid in e.q) {
+      if (!e.q.hasOwnProperty(pid)) continue;
+      var val = Number(e.q[pid]) || 0;
+      if (pid.slice(-4) === ":alt") s += val * altFactor(pid.slice(0, -4));
+      else s += val;
+    }
     return s;
   }
 
@@ -222,17 +239,33 @@
   }
   function money(n) { return fmt(Math.round(n || 0)) + " جنيه"; }
 
+  /* صنف ليه عبوة تانية (أورديار: لتر ونص لتر). الأرقام بتتخزن في الوحدة الأساسية،
+     والعبوة التانية بتتخزن بمفتاح "<كود الصنف>:alt" وبتتحوّل للتر وقت الجمع. */
+  function altOf(pid) {
+    if (!S.cfg || !S.cfg.products) return null;
+    for (var i = 0; i < S.cfg.products.length; i++) {
+      if (S.cfg.products[i].id === pid && S.cfg.products[i].alt) return S.cfg.products[i].alt;
+    }
+    return null;
+  }
+  function altFactor(pid) {
+    var a = altOf(pid);
+    var sz = a ? Number(a.size) : 0;
+    return sz > 0 ? sz : 0.5;
+  }
+
   function sortedProducts(regionId) {
-    var list = cfg.products.slice();
+    var list = S.cfg.products.slice();
     if (regionId) list.sort(function (a, b) { return targetOf(regionId, b.id) - targetOf(regionId, a.id); });
     else list.sort(function (a, b) { return (Number(b.company) || 0) - (Number(a.company) || 0); });
     return list;
   }
 
   /* ---------- unlock ---------- */
+  function unlockKey() { return ADMIN ? "oc_target_unlock_admin_v1" : K_UNLOCK; }
   function loadUnlock() {
     try {
-      var u = JSON.parse(lsGet(K_UNLOCK) || "null");
+      var u = JSON.parse(lsGet(unlockKey()) || "null");
       if (u && (u.role === "manager" || u.role === "region")) return u;
     } catch (e) {}
     return null;
@@ -240,12 +273,12 @@
   function setUnlock(u) {
     unlock = u;
     payState = null;
-    lsSet(K_UNLOCK, JSON.stringify(u));
-    view.screen = "main";
-    view.tab = "home";
-    view.err = null;
-    view.msg = null;
-    view.reportMonth = defaultReportMonth();
+    lsSet(unlockKey(), JSON.stringify(u));
+    S.view.screen = "main";
+    S.view.tab = "home";
+    S.view.err = null;
+    S.view.msg = null;
+    S.view.reportMonth = defaultReportMonth();
     week = currentWeek();
     render();
   }
@@ -287,18 +320,12 @@
       return JSON.parse(new TextDecoder().decode(buf));
     }).catch(function () { return null; });
   }
-  function encryptPay(code, regionId, obj) {
-    var iv = window.crypto.getRandomValues(new Uint8Array(12));
-    return payKey(code, regionId).then(function (k) {
-      return window.crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, k, new TextEncoder().encode(JSON.stringify(obj)));
-    }).then(function (buf) { return { v: 1, iv: bytesToB64(iv), ct: bytesToB64(buf) }; });
-  }
-  function payBlob(regionId) { return (cfg && cfg.pay && cfg.pay[regionId]) || null; }
+  function payBlob(regionId) { return (S.cfg && S.cfg.pay && S.cfg.pay[regionId]) || null; }
   function payTiers(p) {
     return ((p && p.bonus) || []).filter(function (t) { return Number(t.at) > 0; })
       .sort(function (a, b) { return Number(a.at) - Number(b.at); });
   }
-  /* جملة البونص في الرسالة اليومية، على أرقام المندوب نفسه. */
+  /* جملة البانص في الرسالة اليومية، على أرقام المندوب نفسه. */
   function paySentence(collected) {
     var p = payState;
     if (!p) return "";
@@ -309,117 +336,38 @@
     var basic = Number(p.basic) > 0 ? " فوق راتبك " + money(p.basic) : "";
     if (!next) {
       var last = tiers[tiers.length - 1];
-      return "أنت فوق أعلى شريحة في البونص: " + money(last.amount) + basic + " — حافظ على التحصيل لحد آخر الشهر.";
+      return "أنت فوق أعلى شريحة في البانص: " + money(last.amount) + basic + " — حافظ على التحصيل لحد آخر الشهر.";
     }
     var left = Math.max(0, Number(next.at) - collected);
-    return "لو حصّلت " + money(next.at) + " الشهر ده، البونص بتاعك يبقى " + money(next.amount) + basic +
+    return "لو حصّلت " + money(next.at) + " الشهر ده، البانص بتاعك يبقى " + money(next.amount) + basic +
       (left > 0 ? "، فاضل عليك " + money(left) + " تحصيل." : ".");
   }
 
+  /* صفحة المندوبين بتقبل أكواد المناطق بس. كود الإدارة بيترفض هنا،
+     وصفحة الإدارة (admin.js) هي الوحيدة اللي بتعرف كود الإدارة. */
   function tryUnlock(code) {
     var c = String(code || "").trim().toUpperCase().replace(/\s+/g, "");
-    if (!c) { view.err = "اكتب الكود الأول."; render(); return; }
-    view.err = null;
+    if (!c) { S.view.err = "اكتب الكود الأول."; render(); return; }
+    S.view.err = null;
+    if (ADMIN && ADMIN.tryUnlock) { ADMIN.tryUnlock(c); return; }
     sha256hex(c).then(function (h) {
-      if (cfg.manager && cfg.manager.codeHash === h) { setUnlock({ role: "manager" }); return; }
-      for (var i = 0; i < cfg.regions.length; i++) {
-        if (cfg.regions[i].codeHash === h) {
-          var rid = cfg.regions[i].id;
+      for (var i = 0; i < S.cfg.regions.length; i++) {
+        if (S.cfg.regions[i].codeHash === h) {
+          var rid = S.cfg.regions[i].id;
+          lsSet(CODE_KEY + rid, c);
           setUnlock({ role: "region", region: rid });
           decryptPay(c, rid, payBlob(rid)).then(function (p) { payState = p; render(); });
           return;
         }
       }
-      view.err = "الكود مش مظبوط. راجعه مع الإدارة.";
+      S.view.err = "الكود مش مظبوط. راجعه مع الإدارة.";
       render();
     }).catch(function () {
-      view.err = "المتصفح مش قادر يتحقق من الكود. افتح الصفحة من لينك https.";
+      S.view.err = "المتصفح مش قادر يتحقق من الكود. افتح الصفحة من لينك https.";
       render();
     });
   }
 
-  /* ---------- github ---------- */
-  function b64enc(str) {
-    var b = new TextEncoder().encode(str), s = "";
-    for (var i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
-    return btoa(s);
-  }
-  function b64dec(b64) {
-    var s = atob(String(b64).replace(/\s/g, "")), a = new Uint8Array(s.length);
-    for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
-    return new TextDecoder().decode(a);
-  }
-  function gh(method, path, body) {
-    return fetch(API + path, {
-      method: method,
-      cache: "no-store",
-      headers: {
-        "Authorization": "Bearer " + lsGet(TK),
-        "Accept": "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-        "Content-Type": "application/json"
-      },
-      body: body ? JSON.stringify(body) : undefined
-    }).then(function (r) {
-      return r.text().then(function (t) {
-        var j = null;
-        try { j = JSON.parse(t); } catch (e) {}
-        if (!r.ok) { var err = new Error("gh"); err.status = r.status; throw err; }
-        return j;
-      });
-    }, function () { var err = new Error("net"); err.status = 0; throw err; });
-  }
-  function errText(e) {
-    var st = e && e.status;
-    if (st === 0) return "مفيش اتصال بالإنترنت. اتأكد من النت وجرّب تاني.";
-    if (st === 401) return "المفتاح مش مقبول أو انتهت صلاحيته. امسحه وأنشئ واحد جديد من جيت هاب.";
-    if (st === 403) return "المفتاح معندوش صلاحية كتابة، أو وصلنا للحد الأقصى للطلبات. جرّب بعد دقيقة.";
-    if (st === 404) return "المشروع أو الملف مش ظاهر للمفتاح ده. اتأكد إن المفتاح مخصص لمشروع orientcure-site.";
-    if (st === 409) return "فيه تعديل تاني حصل في نفس الوقت. جرّب تنشر تاني.";
-    return "النشر مامشيش. جرّب تاني، ولو كررت، كلّم الإدارة.";
-  }
-  function publishRegion(regionId, targets, collect, payBlobNew, touchPay) {
-    if (!lsGet(TK)) {
-      view.pending = { regionId: regionId, targets: targets, collect: collect, pay: payBlobNew || null, touchPay: !!touchPay };
-      view.screen = "key";
-      view.err = null;
-      render();
-      return;
-    }
-    view.busy = true;
-    view.err = null;
-    view.msg = "بننشر…";
-    render();
-    gh("GET", "/contents/" + FILE + "?ref=" + BRANCH).then(function (j) {
-      var doc = JSON.parse(b64dec(j.content));
-      doc.targets = doc.targets || {};
-      doc.targets[regionId] = targets;
-      doc.collection = doc.collection || {};
-      doc.collection[regionId] = collect;
-      if (touchPay) { doc.pay = doc.pay || {}; doc.pay[regionId] = payBlobNew || null; }
-      doc.updated = new Date().toISOString().slice(0, 10);
-      return gh("PUT", "/contents/" + FILE, {
-        message: "target: تحديث تارجت " + regionId,
-        content: b64enc(JSON.stringify(doc, null, 2) + "\n"),
-        sha: j.sha,
-        branch: BRANCH
-      });
-    }).then(function () {
-      view.busy = false;
-      view.pending = null;
-      view.screen = "main";
-      view.msg = null;
-      return loadConfig();
-    }).then(function () {
-      render();
-      toast("اتنشر. التارجت الجديد بيظهر على كل الأجهزة في خلال دقيقة.");
-    }).catch(function (e) {
-      view.busy = false;
-      view.msg = null;
-      view.err = errText(e);
-      render();
-    });
-  }
 
   /* ---------- share ---------- */
   function reportText(regionId, m) {
@@ -543,25 +491,30 @@
 
   /* ---------- render ---------- */
   function render() {
+    if (unlock && unlock.role === "manager" && !ADMIN) { unlock = null; lsDel(unlockKey()); }
+    if (unlock && unlock.role === "region" && ADMIN) { unlock = null; lsDel(unlockKey()); }
     document.body.classList.toggle("tg-gate-on", !unlock);
     outBtn.hidden = !unlock;
-    if (!cfg) return;
+    if (!S.cfg) return;
     if (!unlock) return renderGate();
-    if (unlock.role === "manager") return renderManager();
+    if (unlock.role === "manager") return ADMIN.render();
     return renderRep(unlock.region);
   }
 
   function renderGate() {
+    var g = ADMIN
+      ? { h: "تارجت — الإدارة", s: "لوحة الإدارة: تارجت المناطق، الكميات، التحصيل، الرواتب والنشر.", l: "كود الإدارة", n: "الكود بيتحفظ على الجهاز ده بس." }
+      : { h: "تارجت أورينت كيور", s: "كل مندوب بيشوف تارجت منطقته هو بس، ويسجل اللي اتباع واللي اتحصّل.", l: "كود الدخول", n: "الكود من إدارة الشركة. بيتحفظ على الجهاز ده بس، ومش بيتبعت لحد." };
     app.innerHTML =
       '<div class="tg-gate">' +
-        '<h1>تارجت أورينت كيور</h1>' +
-        '<p class="tg-muted">كل مندوب بيشوف تارجت منطقته هو بس، ويسجل اللي اتباع واللي اتحصّل.</p>' +
+        '<h1>' + g.h + '</h1>' +
+        '<p class="tg-muted">' + g.s + '</p>' +
         '<div class="tg-gate__box">' +
-          '<label for="code">كود الدخول</label>' +
+          '<label for="code">' + g.l + '</label>' +
           '<input id="code" class="tg-input" type="password" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="••••••••">' +
-          (view.err ? '<p class="tg-err">' + esc(view.err) + '</p>' : '') +
+          (S.view.err ? '<p class="tg-err">' + esc(S.view.err) + '</p>' : '') +
           '<button class="tg-btn tg-btn--full" id="go" type="button">دخول</button>' +
-          '<p class="tg-hint">الكود من إدارة الشركة. بيتحفظ على الجهاز ده بس، ومش بيتبعت لحد.</p>' +
+          '<p class="tg-hint">' + g.n + '</p>' +
         '</div>' +
       '</div>';
     $("#go").addEventListener("click", function () { tryUnlock($("#code").value); });
@@ -602,9 +555,9 @@
     html += '<div class="tg-namecard"><label class="tg-name"><span>اسم المندوب</span>' +
       '<input id="repname" class="tg-input" type="text" autocomplete="off" placeholder="اكتب اسمك" value="' + esc(repName(regionId)) + '"></label></div>';
 
-    html += tabs(view.tab);
+    html += tabs(S.view.tab);
 
-    if (view.tab === "home") {
+    if (S.view.tab === "home") {
       if (dailyAllowed()) {
         html += '<div class="tg-msg">' +
           '<div class="tg-msg__k">رسالة النهارده · 9 الصبح</div>' +
@@ -620,7 +573,7 @@
       html += '<div class="tg-note"><b>تارجت المنطقة لسه مش متحدد.</b> الإدارة لسه محطتش كميات ولا تحصيل للمنطقة دي. اللي بتدخله بيتحفظ على جهازك، والنسب هتظهر أول ما التارجت يتحدد.</div>';
     }
 
-    if (view.tab === "home") {
+    if (S.view.tab === "home") {
       html += '<h2 class="tg-h2">مبيعات ' + mLabel(cm) + ' ومن أول السنة</h2>';
       html += '<div class="tg-big">' +
         box("مبيعات " + mLabel(cm), mSales, total > 0 ? fmt(monthQtyAll(months, cm)) + " من " + fmt(total / 12) + " وحدة" : "التارجت مش متحدد", "done", "b-ms") +
@@ -648,7 +601,7 @@
       html += "</div>";
     }
 
-    if (view.tab === "entry") {
+    if (S.view.tab === "entry") {
       html += '<h2 class="tg-h2">إدخال الأسبوع</h2>';
       html += '<div class="tg-week">' +
         '<button class="tg-week__btn" id="wprev" type="button"' + (week <= 1 ? " disabled" : "") + ' aria-label="الأسبوع اللي قبله">›</button>' +
@@ -661,12 +614,21 @@
         var t = targetOf(regionId, p.id);
         var e = weekEntry(regionId, week);
         var cur = e && e.q && e.q[p.id] ? e.q[p.id] : "";
+        var alt = altOf(p.id);
+        var altCur = alt && e && e.q && e.q[p.id + ":alt"] ? e.q[p.id + ":alt"] : "";
+        var field = alt
+          ? '<div class="tg-dual">' +
+              '<label><span>' + esc(p.unit) + '</span>' +
+                '<input class="tg-input tg-input--num" type="text" inputmode="decimal" dir="ltr" data-p="' + p.id + '" value="' + (cur || "") + '" placeholder="0" aria-label="اتباع ' + esc(p.name) + ' ' + esc(p.unit) + '"></label>' +
+              '<label><span>' + esc(alt.unit) + '</span>' +
+                '<input class="tg-input tg-input--num" type="text" inputmode="decimal" dir="ltr" data-p="' + p.id + ':alt" value="' + (altCur || "") + '" placeholder="0" aria-label="اتباع ' + esc(p.name) + ' ' + esc(alt.unit) + '"></label>' +
+            '</div>'
+          : '<input class="tg-input tg-input--num" type="text" inputmode="decimal" dir="ltr" data-p="' + p.id + '" value="' + (cur || "") + '" placeholder="0" aria-label="اتباع ' + esc(p.name) + '">';
         html += '<div class="tg-p"><div class="tg-inrow">' +
           '<div class="tg-inrow__t">' +
             '<div class="tg-p__top"><b>' + esc(p.name) + '</b><span>' + esc(p.unit) + '</span></div>' +
-            (t > 0 ? '<div class="tg-p__sub">تارجت الشهر ' + fmt(t / 12) + ' ' + esc(p.unit) + '</div>' : '<div class="tg-p__sub">التارجت مش متحدد</div>') +
-          '</div>' +
-          '<input class="tg-input tg-input--num" type="text" inputmode="decimal" dir="ltr" data-p="' + p.id + '" value="' + (cur || "") + '" placeholder="0" aria-label="اتباع ' + esc(p.name) + '">' +
+            (t > 0 ? '<div class="tg-p__sub">تارجت الشهر ' + fmt(t / 12) + ' ' + esc(p.unit) + (alt ? ' · العبوتين بيتجمعوا باللتر' : '') + '</div>' : '<div class="tg-p__sub">التارجت مش متحدد</div>') +
+          '</div>' + field +
         "</div></div>";
       });
       html += "</div>";
@@ -685,8 +647,8 @@
       html += '<p class="tg-hint">كل رقم بتكتبه بيتحفظ على جهازك على طول، من غير زرار حفظ. الأرقام على جهازك بس، فلو غيّرت الموبايل كلّم الإدارة.</p>';
     }
 
-    if (view.tab === "report") {
-      var m = view.reportMonth;
+    if (S.view.tab === "report") {
+      var m = S.view.reportMonth;
       html += weekCardHtml(regionId);
       html += '<h2 class="tg-h2">تقرير ' + mLabel(m) + '</h2>';
       html += '<div class="tg-week">' +
@@ -724,7 +686,7 @@
 
       var pb = payState;
       if (pb && (Number(pb.basic) > 0 || Number(pb.car) > 0 || payTiers(pb).length)) {
-        html += '<h2 class="tg-h2">راتبك وبونصك</h2><div class="tg-rows">';
+        html += '<h2 class="tg-h2">راتبك وبانصك</h2><div class="tg-rows">';
         if (Number(pb.basic) > 0) html += '<div class="tg-row"><span class="tg-row__main"><b>راتبك الشهري</b><small>بيظهرلك انت بس</small></span>' +
           '<span class="tg-row__v">' + money(pb.basic) + '</span></div>';
         if (Number(pb.car) > 0) html += '<div class="tg-row"><span class="tg-row__main"><b>بدل السيارة</b><small>شهري</small></span>' +
@@ -762,21 +724,21 @@
     }
     all("button[data-tab]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        view.tab = btn.getAttribute("data-tab");
+        S.view.tab = btn.getAttribute("data-tab");
         render();
       });
     });
     if ($("#wprev")) $("#wprev").addEventListener("click", function () { if (week > 1) { week -= 1; render(); } });
     if ($("#wnext")) $("#wnext").addEventListener("click", function () { if (week < 52) { week += 1; render(); } });
-    if ($("#mprev")) $("#mprev").addEventListener("click", function () { if (view.reportMonth > 0) { view.reportMonth -= 1; render(); } });
-    if ($("#mnext")) $("#mnext").addEventListener("click", function () { if (view.reportMonth < 11) { view.reportMonth += 1; render(); } });
-    if ($("#goentry")) $("#goentry").addEventListener("click", function () { view.tab = "entry"; render(); });
+    if ($("#mprev")) $("#mprev").addEventListener("click", function () { if (S.view.reportMonth > 0) { S.view.reportMonth -= 1; render(); } });
+    if ($("#mnext")) $("#mnext").addEventListener("click", function () { if (S.view.reportMonth < 11) { S.view.reportMonth += 1; render(); } });
+    if ($("#goentry")) $("#goentry").addEventListener("click", function () { S.view.tab = "entry"; render(); });
     if ($("#goprev")) $("#goprev").addEventListener("click", function () {
-      view.reportMonth = Math.max(0, view.reportMonth - 1);
+      S.view.reportMonth = Math.max(0, S.view.reportMonth - 1);
       render();
     });
     if ($("#share")) $("#share").addEventListener("click", function () {
-      shareText(view.tab === "report" ? reportText(regionId, view.reportMonth) : reportText(regionId, currentMonth()));
+      shareText(S.view.tab === "report" ? reportText(regionId, S.view.reportMonth) : reportText(regionId, currentMonth()));
     });
     all("input[data-p]").forEach(function (input) {
       input.addEventListener("input", function () {
@@ -811,226 +773,76 @@
     return isFinite(n) && n > 0 ? Math.round(n * 1000) / 1000 : 0;
   }
 
-  /* ---------- manager ---------- */
-  function renderManager() {
-    if (view.screen === "edit" && view.editRegion) return renderEdit(view.editRegion);
-    if (view.screen === "key") return renderKey();
 
-    var company = companyTotal();
-    var assigned = 0;
-    cfg.regions.forEach(function (r) { assigned += regionTotal(r.id); });
-    var gap = Math.max(0, company - assigned);
-    var cc = cfg.collectionCompany || {};
-    var html = "";
 
-    html += '<div class="tg-region"><div class="tg-region__name">لوحة الإدارة</div>' +
-      '<p class="tg-muted">تارجت الشركة وتوزيعه على المناطق. الأرقام دي بتظهرلك انت بس. السنة المالية من 1 ديسمبر 2026 لـ 30 نوفمبر 2027.</p></div>';
-
-    html += '<div class="tg-big">' +
-      '<div class="tg-box"><span class="tg-box__k">تارجت الشركة</span><strong class="tg-box__v">' + fmt(company) + '</strong>' +
-        '<span class="tg-box__s">وحدة في السنة</span></div>' +
-      '<div class="tg-box"><span class="tg-box__k">غير موزع</span><strong class="tg-box__v ' + (gap > 0 ? "tg-box__v--left" : "") + '">' + fmt(gap) + '</strong>' +
-        '<span class="tg-box__s">وحدة من غير منطقة</span></div>' +
-    "</div>";
-    html += '<div class="tg-big">' +
-      '<div class="tg-box"><span class="tg-box__k">تحصيل الشركة</span><strong class="tg-box__v" style="font-size:21px">' + fmt(cc.month) + '</strong>' +
-        '<span class="tg-box__s">جنيه في الشهر · ' + fmt(cc.year) + ' في السنة</span></div>' +
-      '<div class="tg-box"><span class="tg-box__k">تحصيل متوزع</span><strong class="tg-box__v" style="font-size:21px">' + fmt((function () {
-        var s = 0; cfg.regions.forEach(function (r) { s += collectTarget(r.id).month; }); return s;
-      })()) + '</strong><span class="tg-box__s">جنيه في الشهر على المناطق</span></div>' +
-    "</div>";
-
-    if (view.err) html += '<p class="tg-err">' + esc(view.err) + '</p>';
-    if (view.msg) html += '<p class="tg-ok">' + esc(view.msg) + '</p>';
-
-    html += '<h2 class="tg-h2">المناطق</h2><div class="tg-rows">';
-    cfg.regions.forEach(function (r) {
-      var t = regionTotal(r.id);
-      var c = collectTarget(r.id);
-      html += '<button class="tg-row tg-row--tap" type="button" data-region="' + r.id + '">' +
-        '<span class="tg-row__main"><b>' + esc(r.name) + '</b>' +
-        '<small>' + (t > 0 ? fmt(t) + ' وحدة · تحصيل ' + money(c.month) + '/شهر' : 'التارجت فاضي — اضغط تحدده') + (payBlob(r.id) ? ' · راتب متسجل' : '') + '</small></span>' +
-        '<span class="tg-row__v' + (t > 0 ? "" : " tg-row__v--off") + '">' + (t > 0 ? fmt(t) : "—") + '</span>' +
-      "</button>";
-    });
-    html += "</div>";
-
-    html += '<h2 class="tg-h2">الشركة لكل منتج</h2><div class="tg-rows">';
-    sortedProducts(null).forEach(function (p) {
-      var comp = Number(p.company) || 0;
-      var asg = assignedOf(p.id);
-      var rest = Math.max(0, comp - asg);
-      html += '<div class="tg-row"><span class="tg-row__main"><b>' + esc(p.name) + '</b><small>' + esc(p.unit) +
-        ' · متوزع ' + fmt(asg) + '</small></span>' +
-        '<span class="tg-row__v">' + fmt(comp) + (rest > 0 ? ' <small style="font-weight:400;color:var(--oc-muted)">(' + fmt(rest) + ' فاضي)</small>' : '') + '</span></div>';
-    });
-    html += "</div>";
-
-    html += '<div class="tg-note"><b>اللي المندوبين بيدخلوه مش بيظهر هنا.</b> الموقع ساكن من غير سيرفر، فكل مندوب أرقامه على جهازه. عشان تشوف المناطق كلها في مكان واحد، خلي المندوب يبعتلك تقرير الشهر من زرار «شارك التقرير».</div>';
-
-    app.innerHTML = html;
-    all("button[data-region]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        view.editRegion = btn.getAttribute("data-region");
-        view.screen = "edit";
-        view.err = null;
-        view.msg = null;
-        render();
-      });
-    });
-  }
-
-  function renderEdit(regionId) {
-    var region = regionById(regionId);
-    var ct = collectTarget(regionId);
-    var html = "";
-    html += '<div class="tg-region"><div class="tg-region__name">تارجت ' + esc(region.name) + '</div>' +
-      '<p class="tg-muted">كميات المنتجات وتارجت التحصيل. اللي تسيبه فاضي يبقى صفر، والنشر بيغيّر الأرقام لكل الأجهزة.</p></div>';
-    if (view.err) html += '<p class="tg-err">' + esc(view.err) + '</p>';
-    if (view.msg) html += '<p class="tg-ok">' + esc(view.msg) + '</p>';
-
-    html += '<h2 class="tg-h2">التحصيل</h2><div class="tg-list"><div class="tg-p">' +
-      '<div class="tg-p__top"><b>تارجت التحصيل</b><span>جنيه</span></div>' +
-      '<label class="tg-p__in"><span>في الشهر</span><input class="tg-input" type="text" inputmode="decimal" dir="ltr" id="cm" value="' + (ct.month > 0 ? ct.month : "") + '" placeholder="0"></label>' +
-      '<label class="tg-p__in"><span>في السنة</span><input class="tg-input" type="text" inputmode="decimal" dir="ltr" id="cy" value="' + (ct.year > 0 ? ct.year : "") + '" placeholder="0"></label>' +
-    "</div></div>";
-
-    html += '<h2 class="tg-h2">كميات المنتجات في السنة</h2><div class="tg-list">';
-    sortedProducts(null).forEach(function (p) {
-      var cur = targetOf(regionId, p.id);
-      html += '<div class="tg-p">' +
-        '<div class="tg-p__top"><b>' + esc(p.name) + '</b><span>' + esc(p.unit) + '</span></div>' +
-        '<label class="tg-p__in"><span>التارجت</span>' +
-        '<input class="tg-input" type="text" inputmode="decimal" dir="ltr" data-t="' + p.id + '" value="' + (cur > 0 ? cur : "") + '" placeholder="0"></label></div>';
-    });
-    html += "</div>";
-
-    var pcode = payCodes[regionId] || "";
-    if (pcode && payBlob(regionId) && !editPayCache[regionId]) {
-      decryptPay(pcode, regionId, payBlob(regionId)).then(function (p) { editPayCache[regionId] = p || {}; render(); });
-    }
-    var pv = editPayCache[regionId] || {};
-    html += '<h2 class="tg-h2">الراتب والبونص</h2><div class="tg-list"><div class="tg-p">' +
-      '<div class="tg-p__top"><b>راتب الشهر</b><span>جنيه</span></div>' +
-      '<div class="tg-tiers"><label class="tg-p__in"><span>راتب</span><input class="tg-input" type="text" inputmode="decimal" dir="ltr" id="pbasic" value="' + (Number(pv.basic) > 0 ? pv.basic : "") + '" placeholder="0"></label>' +
-      '<label class="tg-p__in"><span>بدل سيارة</span><input class="tg-input" type="text" inputmode="decimal" dir="ltr" id="pcar" value="' + (Number(pv.car) > 0 ? pv.car : "") + '" placeholder="0"></label></div>' +
-    "</div></div>";
-    html += '<div class="tg-list">';
-    for (var bi = 0; bi < 4; bi++) {
-      var bt = payTiers(pv)[bi] || {};
-      html += '<div class="tg-p"><div class="tg-p__top"><b>بونص ' + (bi + 1) + '</b><span>لو حصّل / البونص / النسبة</span></div>' +
-        '<div class="tg-tiers">' +
-        '<label class="tg-p__in"><span>لو حصّل</span><input class="tg-input" type="text" inputmode="decimal" dir="ltr" data-bt="' + bi + '" value="' + (Number(bt.at) > 0 ? bt.at : "") + '" placeholder="0"></label>' +
-        '<label class="tg-p__in"><span>البونص</span><input class="tg-input" type="text" inputmode="decimal" dir="ltr" data-ba="' + bi + '" value="' + (Number(bt.amount) > 0 ? bt.amount : "") + '" placeholder="0"></label>' +
-        '<label class="tg-p__in"><span>نسبة %</span><input class="tg-input" type="text" inputmode="decimal" dir="ltr" data-bp="' + bi + '" value="' + (Number(bt.pct) > 0 ? bt.pct : "") + '" placeholder="0"></label></div></div>';
-    }
-    html += "</div>";
-    html += '<div class="tg-list"><div class="tg-p">' +
-      '<div class="tg-p__top"><b>كود المنطقة</b><span>للتشفير</span></div>' +
-      '<label class="tg-p__in"><span>الكود</span><input class="tg-input" type="text" dir="ltr" id="pcode" autocomplete="off" spellcheck="false" value="' + esc(pcode) + '" placeholder="كود المنطقة"></label>' +
-    "</div></div>";
-    html += '<p class="tg-hint">الراتب والبونص بيتخزنوا مشفرين بكود المنطقة، عشان محدش غير مندوبها يشوفهم. الكود بيتحفظ على الجهاز ده، ومش بيظهر في الصفحة.</p>';
-
-    html += '<div class="tg-actions">' +
-      '<button class="tg-btn" id="pub" type="button"' + (view.busy ? " disabled" : "") + '>' + (view.busy ? "بننشر…" : "حفظ ونشر") + '</button>' +
-      '<button class="tg-btn tg-btn--o" id="back" type="button">رجوع</button></div>';
-    html += '<p class="tg-hint">النشر بيتم على جيت هاب بحساب الشركة، والصفحة بتتحدث في خلال دقيقة.</p>';
-
-    app.innerHTML = html;
-    $("#back").addEventListener("click", function () {
-      view.screen = "main"; view.editRegion = null; view.err = null; view.msg = null; render();
-    });
-    $("#pub").addEventListener("click", function () {
-      var targets = {};
-      all("input[data-t]").forEach(function (input) {
-        var v = parseQty(input.value);
-        if (v > 0) targets[input.getAttribute("data-t")] = v;
-      });
-      var month = parseQty($("#cm").value);
-      var year = parseQty($("#cy").value) || month * 12;
-      var collect = month > 0 || year > 0 ? { month: month, year: year } : {};
-      var pcodeNow = String($("#pcode").value || "").trim().toUpperCase().replace(/\s+/g, "");
-      var payObj = { basic: parseQty($("#pbasic").value), car: parseQty($("#pcar").value), bonus: [] };
-      all("input[data-bt]").forEach(function (inp) {
-        var idx = inp.getAttribute("data-bt");
-        var at = parseQty(inp.value);
-        var am = parseQty($('[data-ba="' + idx + '"]').value);
-        var pc = parseQty($('[data-bp="' + idx + '"]').value);
-        if (at > 0 || am > 0) payObj.bonus.push({ at: at, amount: am, pct: pc > 0 ? pc : null });
-      });
-      var hasPay = payObj.basic > 0 || payObj.car > 0 || payObj.bonus.length > 0;
-      if (hasPay && !pcodeNow) { view.err = "اكتب كود المنطقة الأول عشان نقدر نشفر الراتب والبونص."; render(); return; }
-      if (hasPay && !(window.crypto && window.crypto.subtle)) { view.err = "المتصفح مش قادر يشفر. افتح الصفحة من لينك https."; render(); return; }
-      if (hasPay) payObj.bonus = payTiers(payObj);
-      var touchPay = hasPay || !!pcodeNow;
-      view.busy = true;
-      render();
-      (hasPay ? encryptPay(pcodeNow, regionId, payObj) : Promise.resolve(null)).then(function (blob) {
-        if (pcodeNow) { payCodes[regionId] = pcodeNow; lsSet(K_PAYCODES, JSON.stringify(payCodes)); editPayCache[regionId] = hasPay ? payObj : {}; }
-        publishRegion(regionId, targets, collect, blob, touchPay);
-      }).catch(function () {
-        view.busy = false;
-        view.err = "مش قادر أشفر الراتب. جرّب تاني.";
-        render();
-      });
-    });
-  }
-
-  function renderKey() {
-    var html = "";
-    html += '<div class="tg-region"><div class="tg-region__name">مفتاح النشر</div>' +
-      '<p class="tg-muted">عشان تنشر التارجت على الموقع، محتاج مفتاح جيت هاب بتاع الشركة. بيتحفظ على الجهاز ده بس.</p></div>';
-    if (view.err) html += '<p class="tg-err">' + esc(view.err) + '</p>';
-    html += '<div class="tg-gate__box">' +
-      '<label for="tok">المفتاح</label>' +
-      '<input id="tok" class="tg-input" type="password" dir="ltr" autocomplete="off" spellcheck="false" placeholder="github_pat_…">' +
-      '<button class="tg-btn tg-btn--full" id="savekey" type="button">حفظ ونشر</button>' +
-      '<p class="tg-hint">لو المفتاح محفوظ عندك من صفحة تحرير الموقع، هيتقرا لوحده.</p></div>' +
-      '<div class="tg-actions"><button class="tg-btn tg-btn--o" id="back" type="button">رجوع</button></div>';
-    app.innerHTML = html;
-    $("#back").addEventListener("click", function () {
-      view.screen = "main"; view.pending = null; view.err = null; render();
-    });
-    $("#savekey").addEventListener("click", function () {
-      var v = String($("#tok").value || "").trim();
-      if (!v) { view.err = "الصق المفتاح الأول."; render(); return; }
-      lsSet(TK, v);
-      var p = view.pending;
-      if (p) publishRegion(p.regionId, p.targets, p.collect, p.pay, p.touchPay);
-      else { view.screen = "main"; render(); }
-    });
-  }
 
   /* ---------- boot ---------- */
+  var BOOTED = false;
+  var deferredPrompt = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    var b = document.getElementById("install");
+    if (b) b.hidden = false;
+    document.body.classList.add("tg-has-install");
+  });
+  window.addEventListener("appinstalled", function () {
+    var b = document.getElementById("install");
+    if (b) b.hidden = true;
+    document.body.classList.remove("tg-has-install");
+    deferredPrompt = null;
+  });
+  (function () {
+    var ib = document.getElementById("install");
+    if (!ib) return;
+    ib.addEventListener("click", function () {
+      if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; ib.hidden = true; return; }
+      toast("من سفاري: زرار المشاركة، وبعدها إضافة إلى الشاشة الرئيسية.");
+    });
+  })();
+  var LOCALDEV = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || LOCALDEV)) {
+    try { navigator.serviceWorker.register(new URL("sw.js", location.href).href); } catch (e) {}
+  }
+
   outBtn.addEventListener("click", function () {
     if (!window.confirm("تخرج من الحساب على الجهاز ده؟")) return;
-    lsDel(K_UNLOCK);
+    if (unlock && unlock.region) lsDel(CODE_KEY + unlock.region);
+    lsDel(unlockKey());
     unlock = null;
     payState = null;
     editPayCache = {};
-    view.screen = "main";
-    view.tab = "home";
-    view.editRegion = null;
-    view.pending = null;
-    view.err = null;
+    S.view.screen = "main";
+    S.view.tab = "home";
+    S.view.editRegion = null;
+    S.view.pending = null;
+    S.view.err = null;
     render();
   });
 
+  /* الراتب مشفّر بكود المنطقة، فبعد إعادة تحميل الصفحة بنفك التشفير بالكود
+     اللي اتحفظ على الجهاز ده وقت الدخول. */
+  function restorePay(rid) {
+    var code = lsGet(CODE_KEY + rid);
+    if (!code) return;
+    decryptPay(code, rid, payBlob(rid)).then(function (p) { payState = p; render(); });
+  }
+
+  /* ---------- معاينة محلية للمطورين، على localhost بس ---------- */
   function devPreview() {
     var host = location.hostname;
     if (host !== "localhost" && host !== "127.0.0.1") return;
-    var m = /[?&]preview=(region|manager)/.exec(location.search);
+    if (ADMIN) return;
+    var m = /[?&]preview=region/.exec(location.search);
     var t = /[?&]tab=(home|entry|report)/.exec(location.search);
     var rr = /[?&]r=([a-z]+)/.exec(location.search);
-    var ed = /[?&]edit=([a-z]+)/.exec(location.search);
     var pc = /[?&]paycode=([A-Za-z0-9]+)/.exec(location.search);
-    if (t) view.tab = t[1];
-    var rid = (rr && rr[1]) || (cfg.regions && cfg.regions.length ? cfg.regions[0].id : "");
-    /* أرقام تجربة على الجهاز المحلي بس، عشان نتأكد إن النسب بتتحسب صح. */
+    if (t) S.view.tab = t[1];
+    var rid = (rr && rr[1]) || (S.cfg.regions && S.cfg.regions.length ? S.cfg.regions[0].id : "");
     if (/[?&]seed=1/.test(location.search) && rid) {
       var sample = {};
       sample[rid] = {
-        "1": { q: { orionil: 120, livoro: 90, toxano: 40 }, c: 250000 },
+        "1": { q: { orionil: 120, livoro: 90, toxano: 40, ordiar: 30, "ordiar:alt": 40 }, c: 250000 },
         "2": { q: { orionil: 110, kinalectin: 60 }, c: 300000 },
         "3": { q: { orionil: 90, multivit: 70 }, c: 180000 }
       };
@@ -1040,50 +852,43 @@
       lsSet(K_NAME, JSON.stringify(nm));
     }
     if (!m) return;
-    if (m[1] === "manager") {
-      unlock = { role: "manager" };
-      if (ed && ed[1]) {
-        if (pc) { payCodes[ed[1]] = pc[1].toUpperCase(); editPayCache = {}; }
-        view.editRegion = ed[1];
-        view.screen = "edit";
-      }
-      return;
-    }
     unlock = { role: "region", region: rid };
     if (pc) decryptPay(pc[1].toUpperCase(), rid, payBlob(rid)).then(function (p) { payState = p; render(); });
   }
 
-  /* ---------- install (تثبيت) ---------- */
-  (function () {
-    var btn = document.getElementById("install");
-    if (!btn) return;
-    var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
-    if (standalone) { btn.hidden = true; return; }
-    var evt = null;
-    window.addEventListener("beforeinstallprompt", function (e) {
-      e.preventDefault();
-      evt = e;
-      btn.hidden = false;
-    });
-    window.addEventListener("appinstalled", function () {
-      evt = null;
-      btn.hidden = true;
-    });
-    btn.addEventListener("click", function () {
-      if (!evt) { btn.hidden = true; return; }
-      var e = evt;
-      evt = null;
-      btn.hidden = true;
-      try { e.prompt(); } catch (x) {}
-      if (e.userChoice && e.userChoice.then) e.userChoice.then(function () {}, function () {});
-    });
-  })();
+  /* الواجهة المشتركة اللي admin.js بيستخدمها. الصفحة دي لوحدها مفيهاش أي
+     مسار إدارة: مفيش نشر، مفيش تعديل تارجت، ومفيش كود إدارة. */
+  window.TG = {
+    S: S, $: $, all: all, esc: esc, fmt: fmt, money: money, toast: toast,
+    lsGet: lsGet, lsSet: lsSet, lsDel: lsDel, sha256hex: sha256hex,
+    payKey: payKey, decryptPay: decryptPay, payBlob: payBlob, payTiers: payTiers, payCodes: payCodes,
+    parseQty: parseQty, regionById: regionById, targetOf: targetOf, regionTotal: regionTotal,
+    collectTarget: collectTarget, companyTotal: companyTotal, assignedOf: assignedOf,
+    sortedProducts: sortedProducts, setUnlock: setUnlock, render: render, loadConfig: loadConfig,
+    K_PAYCODES: K_PAYCODES,
+    attachAdmin: function (a) {
+      ADMIN = a;
+      if (!BOOTED) return;
+      unlock = loadUnlock();
+      payState = null;
+      S.view.screen = "main";
+      S.view.tab = "home";
+      S.view.err = null;
+      if (ADMIN.init) ADMIN.init();
+      if (unlock && unlock.role === "region") restorePay(unlock.region);
+      render();
+    }
+  };
 
   week = 1;
   loadConfig().then(function () {
     week = currentWeek();
-    view.reportMonth = defaultReportMonth();
+    S.view.reportMonth = defaultReportMonth();
+    unlock = loadUnlock();
+    if (unlock && unlock.role === "region") restorePay(unlock.region);
+    if (ADMIN && ADMIN.init) ADMIN.init();
     devPreview();
+    BOOTED = true;
     render();
   }).catch(function () {
     app.innerHTML = '<div class="tg-gate__box"><p class="tg-err">مش قادر أحمّل بيانات التارجت. اتأكد من النت وحدّث الصفحة.</p></div>';

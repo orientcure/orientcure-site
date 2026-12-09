@@ -44,7 +44,11 @@
       "id": "ordiar",
       "name": "أورديار",
       "unit": "لتر",
-      "company": 4000
+      "company": 4000,
+      "alt": {
+        "unit": "نص لتر",
+        "size": 0.5
+      }
     },
     {
       "id": "origis",
