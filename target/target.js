@@ -21,6 +21,10 @@
   var SCRIPT_URL = (document.currentScript && document.currentScript.src) || location.href;
   var DATA_URL = new URL("data/targets.json", SCRIPT_URL).href;
   var CODE_KEY = "oc_target_code_";
+  var K_PENDING = "oc_target_pending_v1";
+  /* نفس مشروع Firebase بتاع الموقع. المفتاح عام بطبيعته. */
+  var FS_KEY = "AIzaSyA-0rBoT0PoOE2qcgmddPjQ3_u4tZ2Koi0";
+  var FS_URL = "https://firestore.googleapis.com/v1/projects/orient-cure-97333/databases/(default)/documents/entries";
   var ADMIN = null;
   var unlock = loadUnlock();
   var week = 1;
@@ -152,6 +156,7 @@
     if (!Object.keys(e.q).length) delete e.q;
     if (e.q || Number(e.c) > 0) a[regionId][String(w)] = e; else delete a[regionId][String(w)];
     lsSet(K_ENTRIES, JSON.stringify(a));
+    syncWeek(regionId, w);
   }
   function setCollected(regionId, w, v) {
     var a = allEntries();
@@ -160,10 +165,12 @@
     if (v > 0) e.c = v; else delete e.c;
     if (e.q || Number(e.c) > 0) a[regionId][String(w)] = e; else delete a[regionId][String(w)];
     lsSet(K_ENTRIES, JSON.stringify(a));
+    syncWeek(regionId, w);
   }
   /* شهري: مصفوفة 12 شهر فيها كمية كل منتج والفلوس المحصّلة */
-  function agg(regionId) {
-    var a = allEntries()[regionId] || {};
+  function agg(regionId) { return aggFrom(allEntries(), regionId); }
+  function aggFrom(store, regionId) {
+    var a = (store || {})[regionId] || {};
     var months = [];
     for (var i = 0; i < 12; i++) months.push({ qty: {}, money: 0 });
     for (var k in a) {
@@ -208,8 +215,9 @@
     for (var i = 0; i <= upto; i++) s += months[i].money;
     return s;
   }
-  function weekQtyTotal(regionId, w) {
-    var e = weekEntry(regionId, w);
+  function weekQtyTotal(regionId, w) { return weekQtyFrom(allEntries(), regionId, w); }
+  function weekQtyFrom(store, regionId, w) {
+    var e = ((store || {})[regionId] || {})[String(w)];
     if (!e || !e.q) return 0;
     var s = 0;
     for (var pid in e.q) {
@@ -260,6 +268,60 @@
     else list.sort(function (a, b) { return (Number(b.company) || 0) - (Number(a.company) || 0); });
     return list;
   }
+
+  /* ---------- المزامنة مع Firestore ----------
+     كل أسبوع بيتخزن مستند واحد باسم "<المنطقة>_<رقم الأسبوع>"، فالكتابة
+     المتكررة بتستبدل نفس المستند ومستحيل تتكرر. لو مفيش نت، المستند بيفضل
+     في قائمة الانتظار على الجهاز وبيتبعت أول ما النت يرجع. */
+  function fsFields(q, c, regionId, w) {
+    var f = {};
+    for (var k in q) {
+      if (!q.hasOwnProperty(k)) continue;
+      var n = Math.round(Number(q[k]) || 0);
+      if (n > 0) f[k] = { integerValue: String(n) };
+    }
+    return {
+      fields: {
+        region: { stringValue: regionId },
+        week: { integerValue: String(w) },
+        c: { integerValue: String(Math.round(Number(c) || 0)) },
+        q: { mapValue: { fields: f } },
+        v: { integerValue: "1" },
+        updated: { timestampValue: new Date().toISOString() }
+      }
+    };
+  }
+  function pendingList() {
+    try { return JSON.parse(lsGet(K_PENDING) || "[]") || []; } catch (e) { return []; }
+  }
+  function markPending(id, on) {
+    var list = pendingList().filter(function (x) { return x !== id; });
+    if (on) list.push(id);
+    lsSet(K_PENDING, JSON.stringify(list));
+  }
+  function syncWeek(regionId, w) {
+    if (!FS_URL || !navigator.onLine) { markPending(regionId + "_" + w, true); return; }
+    var e = weekEntry(regionId, w) || {};
+    var id = regionId + "_" + w;
+    markPending(id, true);
+    fetch(FS_URL + "/" + id + "?key=" + FS_KEY, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(fsFields(e.q || {}, e.c, regionId, w))
+    }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      markPending(id, false);
+    }).catch(function () { /* هيفضل في القائمة وبيتبعت تاني */ });
+  }
+  function syncPending() {
+    if (!navigator.onLine) return;
+    pendingList().forEach(function (id) {
+      var i = id.lastIndexOf("_");
+      if (i < 1) return;
+      syncWeek(id.slice(0, i), Number(id.slice(i + 1)));
+    });
+  }
+  window.addEventListener("online", function () { syncPending(); });
 
   /* ---------- unlock ---------- */
   function unlockKey() { return ADMIN ? "oc_target_unlock_admin_v1" : K_UNLOCK; }
@@ -644,7 +706,8 @@
       html += '<p class="tg-hint">التحصيل منفصل عن المنتجات: بتكتب اللي اتحصّل في الأسبوع، والنسبة بتتحسب على تارجت تحصيل المنطقة.</p>';
 
       html += '<div class="tg-actions"><button class="tg-btn tg-btn--o" id="share" type="button">شارك ملخص الأسبوع</button></div>';
-      html += '<p class="tg-hint">كل رقم بتكتبه بيتحفظ على جهازك على طول، من غير زرار حفظ. الأرقام على جهازك بس، فلو غيّرت الموبايل كلّم الإدارة.</p>';
+      html += '<p class="tg-hint">كل رقم بتكتبه بيتحفظ على جهازك على طول، من غير زرار حفظ، وبيتبعت للإدارة أوتوماتيك أول ما النت يشتغل.</p>';
+      html += notifCardHtml();
     }
 
     if (S.view.tab === "report") {
@@ -711,7 +774,78 @@
     wireRep(regionId);
   }
 
+  /* ---------- تنبيهات المندوب ---------- */
+  function pushCfg() { return window.OC_PUSH_CONFIG || null; }
+  function b64ToBytes(b64) {
+    var pad = "====".slice(0, (4 - (b64.length % 4)) % 4);
+    var s = atob((b64 + pad).replace(/-/g, "+").replace(/_/g, "/"));
+    var out = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+    return out;
+  }
+  function pushOn() { return lsGet("oc_target_push", "") === "on"; }
+  function notifCardHtml() {
+    var cfg = pushCfg();
+    if (!cfg || !cfg.vapid || !("serviceWorker" in navigator) || !("PushManager" in window)) return "";
+    return '<h2 class="tg-h2">تنبيهات</h2><div class="tg-p">' +
+      '<div class="tg-p__top"><b>' + (pushOn() ? "التنبيهات شغالة" : "تنبيهات التارجت") + '</b><span>مجاني</span></div>' +
+      '<div class="tg-p__sub">رسالة كل صبح (السبت–الخميس)، تقرير الأسبوع الخميس بالليل، وتقرير الشهر أول الشهر. مفيش رسائل يوم الجمعة ولا بالليل.</div>' +
+      '<div class="tg-actions" style="margin-top:8px"><button class="tg-btn tg-btn--o" id="notif" type="button">' +
+      (pushOn() ? "اقفل التنبيهات" : "فعّل التنبيهات") + '</button></div></div>';
+  }
+  function wireNotif(regionId) {
+    var b = $("#notif");
+    if (!b) return;
+    b.addEventListener("click", function () {
+      var cfg = pushCfg();
+      if (pushOn()) {
+        navigator.serviceWorker.getRegistration("./")
+          .then(function (r) { return r ? r.pushManager.getSubscription() : null; })
+          .then(function (sub) { return sub ? sub.unsubscribe() : null; })
+          .then(function () { lsSet("oc_target_push", ""); toast("التنبيهات اتقفلت."); render(); })
+          .catch(function () { toast("مش عارفين نقفلها دلوقتي."); });
+        return;
+      }
+      if (Notification.permission === "denied") {
+        toast("المتصفح مانع الإشعارات. اسمح بها من إعدادات الموقع وجرّب تاني.");
+        return;
+      }
+      Notification.requestPermission().then(function (perm) {
+        if (perm !== "granted") { toast("مفيش مشكلة، تقدر تفعّلها في أي وقت."); return null; }
+        return navigator.serviceWorker.register("sw.js", { scope: "./" })
+          .then(function (r) {
+            return r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(cfg.vapid) });
+          })
+          .then(function (sub) {
+            var j = sub.toJSON ? sub.toJSON() : { endpoint: sub.endpoint, keys: {} };
+            var keys = j.keys || {};
+            var id = regionId + "_" + j.endpoint.replace(/[^A-Za-z0-9]/g, "").slice(-24);
+            var url = "https://firestore.googleapis.com/v1/projects/" + cfg.projectId +
+              "/databases/(default)/documents/target-subs/" + id + "?key=" + cfg.apiKey;
+            return fetch(url, {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ fields: {
+                region: { stringValue: regionId },
+                sub: { mapValue: { fields: {
+                  endpoint: { stringValue: j.endpoint },
+                  keys: { mapValue: { fields: {
+                    p256dh: { stringValue: keys.p256dh || "" },
+                    auth: { stringValue: keys.auth || "" }
+                  } } }
+                } } },
+                v: { integerValue: 1 },
+                created: { timestampValue: new Date().toISOString() }
+              } })
+            });
+          })
+          .then(function (r) { if (!r.ok) throw new Error("save " + r.status); lsSet("oc_target_push", "on"); toast("تم. هتوصلك رسالة كل صباح."); render(); });
+      }).catch(function () { toast("مش عارفين نفعلها دلوقتي. جرّب تاني بعدين."); });
+    });
+  }
+
   function wireRep(regionId) {
+    wireNotif(regionId);
     var nameInput = $("#repname");
     if (nameInput) {
       nameInput.addEventListener("input", function () {
@@ -865,6 +999,9 @@
     parseQty: parseQty, regionById: regionById, targetOf: targetOf, regionTotal: regionTotal,
     collectTarget: collectTarget, companyTotal: companyTotal, assignedOf: assignedOf,
     sortedProducts: sortedProducts, setUnlock: setUnlock, render: render, loadConfig: loadConfig,
+    aggFrom: aggFrom, weekQtyFrom: weekQtyFrom, currentWeek: function () { return currentWeek(); },
+    currentMonth: function () { return currentMonth(); }, monthQtyAll: monthQtyAll, ytdQtyAll: ytdQtyAll,
+    ytdMoney: ytdMoney, monthQty: monthQty, mLabel: mLabel,
     K_PAYCODES: K_PAYCODES,
     attachAdmin: function (a) {
       ADMIN = a;
@@ -885,7 +1022,11 @@
     week = currentWeek();
     S.view.reportMonth = defaultReportMonth();
     unlock = loadUnlock();
-    if (unlock && unlock.role === "region") restorePay(unlock.region);
+    if (unlock && unlock.role === "region") {
+      restorePay(unlock.region);
+      syncWeek(unlock.region, currentWeek());
+      syncPending();
+    }
     if (ADMIN && ADMIN.init) ADMIN.init();
     devPreview();
     BOOTED = true;

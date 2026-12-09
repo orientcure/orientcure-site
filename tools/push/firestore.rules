@@ -25,6 +25,48 @@ service cloud.firestore {
       allow update: if false;
     }
 
+    // اشتراكات تنبيهات المندوبين: مستند لكل جهاز، مربوط بالمنطقة.
+    match /target-subs/{docId} {
+      allow create, update: if request.auth == null
+        && request.resource.data.keys().hasOnly(['region', 'sub', 'v', 'created'])
+        && request.resource.data.region is string
+        && request.resource.data.region.size() <= 12
+        && request.resource.data.sub is map
+        && request.resource.data.v == 1
+        && docId.size() <= 64;
+
+      allow read, delete: if request.auth != null
+        && request.auth.token.email == 'push-bot-7f3a91c2@orientcure.site';
+    }
+
+    // أرقام المندوبين الأسبوعية: مستند واحد لكل منطقة وأسبوع.
+    // الجهاز بيكتب من غير تسجيل دخول، فالقواعد بتقفل الشكل والحجم:
+    // اسم المستند لازم يطابق المنطقة والأسبوع، والحقول هي هي، ومفيش حذف،
+    // والقراءة للبوت بس.
+    match /entries/{docId} {
+
+      allow create, update: if request.auth == null
+        && request.resource.data.keys().hasOnly(['region', 'week', 'c', 'q', 'v', 'updated'])
+        && request.resource.data.region is string
+        && request.resource.data.region.size() <= 12
+        && request.resource.data.week is int
+        && request.resource.data.week >= 1
+        && request.resource.data.week <= 52
+        && docId == request.resource.data.region + '_' + string(request.resource.data.week)
+        && request.resource.data.c is int
+        && request.resource.data.c >= 0
+        && request.resource.data.c <= 100000000
+        && request.resource.data.q is map
+        && request.resource.data.q.size() <= 24
+        && request.resource.data.v == 1
+        && request.resource.data.updated is timestamp;
+
+      allow delete: if false;
+
+      allow read: if request.auth != null
+        && request.auth.token.email == 'push-bot-7f3a91c2@orientcure.site';
+    }
+
     // Devices that opened the site as an installed app. One document per
     // device, written once, never updated: the id is random and stays the same
     // on that device, so a repeat open lands on the same document and changes

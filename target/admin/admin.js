@@ -16,6 +16,7 @@
   var K_PAYCODES = TG.K_PAYCODES;
   var payCodes = TG.payCodes;
   var editPayCache = {};
+  var remoteEntries = null;   /* اللي المندوبين سجلوه، من target/data/entries.json */
   var OWNER = "orientcure", REPO = "orientcure-site", BRANCH = "main";
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO;
   var FILE = "target/data/targets.json";
@@ -167,7 +168,9 @@
     });
     html += "</div>";
 
-    html += '<div class="tg-note"><b>اللي المندوبين بيدخلوه مش بيظهر هنا.</b> الموقع ساكن من غير سيرفر، فكل مندوب أرقامه على جهازه. عشان تشوف المناطق كلها في مكان واحد، خلي المندوب يبعتلك تقرير الشهر من زرار «شارك التقرير».</div>';
+    html += '<h2 class="tg-h2">اللي المندوبين سجلوه</h2>' + repRowsHtml();
+    html += '<p class="tg-hint">' + (remoteUpdated ? 'آخر تحديث من Firestore: ' + esc(remoteUpdated) + ' · ' : '') +
+      'الأرقام بتتزامن من موبايلات المندوبين كل 10 دقايق تقريبًا، وأرقامهم هي اللي بتنزل من الباقي.</p>';
 
     app.innerHTML = html;
     all("button[data-region]").forEach(function (btn) {
@@ -302,6 +305,51 @@
     });
   }
 
+  /* ---------- أرقام المندوبين (متزامنة) ---------- */
+  function loadRemote() {
+    var url = new URL("../data/entries.json", location.href).href;
+    return fetch(url + "?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (j) { remoteEntries = (j && j.regions) || {}; remoteUpdated = (j && j.updated) || ""; })
+      .catch(function () { remoteEntries = {}; remoteUpdated = ""; });
+  }
+  var remoteUpdated = "";
+  function remoteStats(regionId) {
+    var a = remoteEntries || {};
+    var months = TG.aggFrom(a, regionId);
+    var cm = TG.currentMonth();
+    var wk = TG.currentWeek();
+    var t = regionTotal(regionId), ct = collectTarget(regionId);
+    var mt = t / 12;
+    var mQ = TG.monthQtyAll(months, cm), mC = months[cm].money;
+    return {
+      wkQ: TG.weekQtyFrom(a, regionId, wk),
+      wkC: (((a[regionId] || {})[String(wk)]) || {}).c || 0,
+      mQ: mQ, mC: mC, yQ: TG.ytdQtyAll(months, cm), yC: TG.ytdMoney(months, cm),
+      mt: mt, mLeft: Math.max(0, mt - mQ), ct: ct.month, cLeft: Math.max(0, ct.month - mC)
+    };
+  }
+  function repRowsHtml() {
+    if (!remoteEntries) return '<p class="tg-hint">بنجيب أرقام المندوبين…</p>';
+    var any = false;
+    var h = "";
+    S.cfg.regions.forEach(function (r) {
+      var st = remoteStats(r.id);
+      var has = st.mQ > 0 || st.mC > 0 || st.yQ > 0 || st.yC > 0;
+      if (has) any = true;
+      h += '<div class="tg-p" style="margin-bottom:8px">' +
+        '<div class="tg-p__top"><b>' + esc(r.name) + '</b><span>' + (has ? 'الأسبوع ' + TG.currentWeek() : 'مفيش تسجيل لسه') + '</span></div>' +
+        (has
+          ? '<div class="tg-p__sub">الأسبوع: ' + fmt(st.wkQ) + ' وحدة · تحصيل ' + money(st.wkC) + '</div>' +
+            '<div class="tg-p__sub">الشهر: ' + fmt(st.mQ) + ' من ' + fmt(st.mt) + ' وحدة · فاضل <b>' + fmt(st.mLeft) + '</b> · تحصيل ' + money(st.mC) + ' من ' + money(st.ct) + ' · فاضل <b>' + money(st.cLeft) + '</b></div>' +
+            '<div class="tg-p__sub">من أول السنة: ' + fmt(st.yQ) + ' من ' + fmt(regionTotal(r.id)) + ' وحدة · تحصيل ' + money(st.yC) + '</div>'
+          : '<div class="tg-p__sub">مفيش أرقام متزامنة للمنطقة دي.</div>') +
+        '</div>';
+    });
+    if (!any) h += '<p class="tg-hint">مفيش أي مندوب سجل حاجة لحد دلوقتي.</p>';
+    return h;
+  }
+
   /* ---------- دخول الإدارة ---------- */
   /* كود الإدارة بس. أي كود مندوب بيترفض بنفس رسالة الكود الغلط. */
   function adminTryUnlock(c) {
@@ -337,7 +385,7 @@
   }
 
   TG.attachAdmin({
-    init: function () {},
+    init: function () { loadRemote().then(function () { render(); }); },
     render: adminRender,
     tryUnlock: adminTryUnlock,
     devPreview: adminDevPreview
