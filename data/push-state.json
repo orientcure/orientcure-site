@@ -1,9 +1,9 @@
 {
   "version": 1,
   "day": "2026-12-09",
-  "count": 1,
+  "count": 2,
   "adCount": 0,
-  "lastSentAt": "2026-12-09T04:03:32.819Z",
+  "lastSentAt": "2026-12-09T06:32:40.070Z",
   "slots": [],
   "marketHash": "2199102451-868",
   "news": [
@@ -34,7 +34,8 @@
     "necrotic-enteritis-gut-barrier",
     "newcastle-vaccination-biosecurity",
     "crd-e-coli-respiratory",
-    "salmonella-control"
+    "salmonella-control",
+    "eggshell-quality-calcium"
   ],
   "rotation": 1
 }
