@@ -25,7 +25,9 @@ process.on("uncaughtException", softFail);
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const STATE = path.join(ROOT, "target/data/push-state.json");
-const TARGETS = path.join(ROOT, "target/data/targets.json");
+/* الملف ده فيه تارجت المناطق وأكوادها، فمكانه في _data عشان GitHub Pages
+   مينشرُهوش (Jekyll بيستثني أي حاجة بتبدأ بـ _). التطبيق ليه نسخته. */
+const TARGETS = path.join(ROOT, "_data/targets.json");
 /* التطبيق على دومينه لوحده، فاللينك في التنبيه لازم يكون مطلق، وإلا هيفتح
    مكان الـworker القديم اللي اتشال من الموقع. */
 const APP_URL = "https://target-orientcure.surge.sh/";
