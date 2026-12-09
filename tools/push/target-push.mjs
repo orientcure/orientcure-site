@@ -83,8 +83,16 @@ const DAILY = [
 ];
 function pickDay(p) { return DAILY[(p.y * 372 + p.m * 31 + p.d) % DAILY.length]; }
 
+/* الملف العام مابقاش فيه تارجت ولا أكواد، وأغلب الأرقام بقت في Firestore.
+   فلو الملف مش موجود أو ناقص، بنبدأ من هيكل فاضي والدمج مع Firestore هو
+   اللي بيجيب المناطق والتارجت. */
 function loadTargets() {
-  try { return JSON.parse(fs.readFileSync(TARGETS, "utf8")); } catch (e) { return null; }
+  try {
+    const c = JSON.parse(fs.readFileSync(TARGETS, "utf8")) || {};
+    return Object.assign({ regions: [], targets: {} }, c);
+  } catch (e) {
+    return { regions: [], targets: {} };
+  }
 }
 function loadEntries() {
   try { return JSON.parse(fs.readFileSync(path.join(ROOT, "target/data/entries.json"), "utf8")); } catch (e) { return null; }
