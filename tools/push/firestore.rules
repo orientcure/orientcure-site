@@ -86,7 +86,7 @@ service cloud.firestore {
                 && request.resource.data.pay.v == 1
                 && request.resource.data.pay.iv is string
                 && request.resource.data.pay.ct is string
-                && request.resource.data.pay.ct.size() <= 4000))
+                && request.resource.data.pay.ct.size() <= 4000)
         && (!('payLegacy' in request.resource.data)
             || (request.resource.data.payLegacy is map
                 && request.resource.data.payLegacy.keys().hasOnly(['v', 'iv', 'ct'])
@@ -130,6 +130,30 @@ service cloud.firestore {
         && request.resource.data.v == 1
         && request.resource.data.created is timestamp
         && regionId.size() <= 12;
+
+      allow delete: if isManager();
+    }
+
+    // ===== تقارير الشهر =====
+    // مستند لكل شهر مقفول (reports/{YYYY-MM}): الأرقام المجمدة زي ما الشهر
+    // قفل. الإدارة والبوت بس — المندوب مابيشوفهاش خالص.
+    match /reports/{reportId} {
+      allow get, list: if isManager() || isBot();
+
+      allow create, update: if (isManager() || isBot())
+        && request.resource.data.keys().hasOnly(['month', 'week', 'label', 'closedAt', 'regions', 'company', 'v'])
+        && request.resource.data.week is int
+        && request.resource.data.week >= 1
+        && request.resource.data.week <= 52
+        && request.resource.data.month is string
+        && request.resource.data.month.size() == 7
+        && request.resource.data.label is string
+        && request.resource.data.label.size() <= 40
+        && request.resource.data.v == 1
+        && request.resource.data.regions is list
+        && request.resource.data.regions.size() <= 12
+        && request.resource.data.company is map
+        && reportId.size() == 7;
 
       allow delete: if isManager();
     }

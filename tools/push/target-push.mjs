@@ -13,27 +13,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import webpush from "web-push";
-/* المفتاح بقى مقيّد بـHTTP referrer، والسيرفر مش بيبعت Referer لوحده.
-   فبنبعته صريح بنفس دومين الموقع عشان الطلبات دي تفضل مقبولة. */
-const REF = process.env.OC_REFERER || "https://orientcure.github.io/orientcure-site/";
-
-/* الخطوة دي بتشتغل قبل "Save the counters" في الـworkflow، وأي throw هنا
-   بيمنع حفظ العدادات فيعيد نفس الإشعار للعملاء. فمهما حصل بنسجل ونخرج بـ0. */
-const softFail = (e) => {
-  console.log("target-push: اتخطى — " + (e && e.message ? String(e.message).split("\n")[0] : e));
-  process.exit(0);
-};
-process.on("unhandledRejection", softFail);
-process.on("uncaughtException", softFail);
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const STATE = path.join(ROOT, "target/data/push-state.json");
-/* الملف ده فيه تارجت المناطق وأكوادها، فمكانه في _data عشان GitHub Pages
-   مينشرُهوش (Jekyll بيستثني أي حاجة بتبدأ بـ _). التطبيق ليه نسخته. */
-const TARGETS = path.join(ROOT, "_data/targets.json");
-/* التطبيق على دومينه لوحده، فاللينك في التنبيه لازم يكون مطلق، وإلا هيفتح
-   مكان الـworker القديم اللي اتشال من الموقع. */
-const APP_URL = "https://target-orientcure.surge.sh/";
+const TARGETS = path.join(ROOT, "target/data/targets.json");
 const TZ = "Africa/Cairo";
 
 const argv = process.argv.slice(2);
@@ -59,22 +42,20 @@ function cairoParts(d) {
    اتأخر أو اشتغل مرتين مايبعتش مرتين. */
 function dueKinds(p, state) {
   const out = [];
-  if (p.wd === 5) return out;                       /* الجمعة: مفيش أي حاجة */
   if (p.h >= 22 || p.h < 6) return out;             /* هدوء 22:00–06:00 */
+  if (p.min > 9) return out;
   const day = `${p.y}-${String(p.m).padStart(2, "0")}-${String(p.d).padStart(2, "0")}`;
   const month = `${p.y}-${String(p.m).padStart(2, "0")}`;
-  /* مش شرط اللقطة تكون في أول 10 دقايق: جدولة GitHub بتأخر التشغيل أو
-     بتسيبه خالص، ورسالة الصبح وعد. فالقاعدة بقت: أي تشغيل بعد 9:00 وفي
-     وقت النهار يبعت اليومية لو لسه مابعتتهاش. الحالة (state.daily) هي اللي
-     بتمنع التكرار، فمفيش رسالة مرتين في نفس اليوم. */
-  const afterNine = p.h >= 9;
-  if (afterNine && state.daily !== day) out.push("daily");
-  /* الأسبوعي: الخميس 9 بالليل، وبرضه لو التأخير عدّى أول 10 دقايق. */
-  if (p.wd === 4 && p.h === 21 && state.weekly !== day) out.push("weekly");
-  /* الشهري: أول يوم، من 9 الصبح لحد الهدوء. */
-  if (p.d === 1 && afterNine && state.monthly !== month) out.push("monthly");
+  /* تقرير الإدارة بيطلع آخر يوم في الشهر 9:00 بالليل، حتى لو اليوم ده جمعة:
+     ده تقرير للإدارة مش رسالة تحفيزية للمندوبين. */
+  if (p.h === 21 && p.d === daysInMonth(p.y, p.m) && state.mgrreport !== month) out.push("mgrreport");
+  if (p.wd === 5) return out;                       /* الجمعة: مفيش رسائل مناديب */
+  if (p.h === 9 && state.daily !== day) out.push("daily");
+  if (p.h === 21 && p.wd === 4 && state.weekly !== day) out.push("weekly");
+  if (p.h === 9 && p.d === 1 && state.monthly !== month) out.push("monthly");
   return out;
 }
+function daysInMonth(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
 
 /* ---------- محتوى الرسائل ---------- */
 const DAILY = [
@@ -86,16 +67,8 @@ const DAILY = [
 ];
 function pickDay(p) { return DAILY[(p.y * 372 + p.m * 31 + p.d) % DAILY.length]; }
 
-/* الملف العام مابقاش فيه تارجت ولا أكواد، وأغلب الأرقام بقت في Firestore.
-   فلو الملف مش موجود أو ناقص، بنبدأ من هيكل فاضي والدمج مع Firestore هو
-   اللي بيجيب المناطق والتارجت. */
 function loadTargets() {
-  try {
-    const c = JSON.parse(fs.readFileSync(TARGETS, "utf8")) || {};
-    return Object.assign({ regions: [], targets: {} }, c);
-  } catch (e) {
-    return { regions: [], targets: {} };
-  }
+  try { return JSON.parse(fs.readFileSync(TARGETS, "utf8")); } catch (e) { return null; }
 }
 function loadEntries() {
   try { return JSON.parse(fs.readFileSync(path.join(ROOT, "target/data/entries.json"), "utf8")); } catch (e) { return null; }
@@ -141,17 +114,197 @@ function body(kind, p, cfg, lines, rid) {
   return { title: "تارجت أورينت كيور", body: bits.join(" "), tag: `target-${kind}` };
 }
 
+/* ---------- تقرير آخر الشهر (للإدارة) ----------
+   نفس حساب التطبيق بالحرف: السنة المالية من 1 ديسمبر، والأسبوع بيتحسب على
+   الشهر اللي نصه فيه، وتارجت الشهر = تارجت السنة / 12. */
+const DAY = 86400000;
+const MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+function periodStart() { return Date.UTC(2026, 11, 1); }
+function monthIndexOf(ts) {
+  const d = new Date(ts), s = new Date(periodStart());
+  const diff = (d.getUTCFullYear() - s.getUTCFullYear()) * 12 + (d.getUTCMonth() - s.getUTCMonth());
+  return Math.min(11, Math.max(0, diff));
+}
+function monthOfWeek(w) { return monthIndexOf(periodStart() + (w - 1) * 7 * DAY + 3 * DAY); }
+function mLabel(i) {
+  const s = new Date(periodStart());
+  const d = new Date(Date.UTC(s.getUTCFullYear(), s.getUTCMonth() + i, 1));
+  return `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
+function moneyText(n) { return `${Math.round(Number(n) || 0).toLocaleString("en-US")} جنيه`; }
+function pctText(part, whole) {
+  if (!whole || whole <= 0) return "—";
+  const p = (part / whole) * 100;
+  if (p <= 0) return "0%";
+  if (p < 0.1) return "أقل من 0.1%";
+  if (p < 10) return `${Math.round(p * 10) / 10}%`;
+  return `${Math.round(p)}%`;
+}
+const ALT = 0.5;   /* النص لتر = نص وحدة، زي التطبيق */
+
+async function listAll(token, coll) {
+  const out = [];
+  let pageToken = "";
+  for (let g = 0; g < 20; g++) {
+    const url = `${FS}/${coll}?pageSize=300${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ""}`;
+    const r = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+    if (r.status === 404) break;
+    if (!r.ok) throw new Error(`list ${coll} failed ${r.status}`);
+    const j = await r.json();
+    for (const d of j.documents || []) out.push(d);
+    if (!j.nextPageToken) break;
+    pageToken = j.nextPageToken;
+  }
+  return out;
+}
+
+/* أرقام كل منطقة من Firestore: كمية ومبلغ لكل شهر، وتارجت المنطقة من مستندها. */
+/* كميات ومحصّل كل أسبوع لكل منطقة، بتتجمّع مع regionStats. */
+let WEEKS = {};
+async function regionStats(token) {
+  const reps = await listAll(token, "reps");
+  const regionOf = {};
+  for (const d of reps) {
+    const id = String(d.name || "").split("/").pop();
+    const f = d.fields || {};
+    regionOf[id] = (f.region && f.region.stringValue) || "";
+  }
+  const entries = await listAll(token, "entries");
+  const months = {};
+  WEEKS = {};
+  for (const d of entries) {
+    const f = d.fields || {};
+    const k = (f.k && f.k.stringValue) || "";
+    const rid = regionOf[k];
+    if (!rid) continue;
+    const w = Number((f.week && f.week.integerValue) || 0);
+    if (!w || w < 1 || w > 52) continue;
+    const m = monthOfWeek(w);
+    if (!months[rid]) {
+      months[rid] = [];
+      for (let i = 0; i < 12; i++) months[rid].push({ qty: {}, money: 0 });
+    }
+    const arr = months[rid];
+    const qf = (f.q && f.q.mapValue && f.q.mapValue.fields) || {};
+    for (const pid of Object.keys(qf)) {
+      const val = Number(qf[pid].integerValue || 0);
+      if (pid.slice(-4) === ":alt") {
+        const base = pid.slice(0, -4);
+        arr[m].qty[base] = (arr[m].qty[base] || 0) + val * ALT;
+      } else {
+        arr[m].qty[pid] = (arr[m].qty[pid] || 0) + val;
+      }
+    }
+    arr[m].money += Number((f.c && f.c.integerValue) || 0);
+    if (!WEEKS[rid]) WEEKS[rid] = {};
+    if (!WEEKS[rid][w]) WEEKS[rid][w] = { qty: {}, money: 0 };
+    const wk = WEEKS[rid][w];
+    for (const pid of Object.keys(qf)) {
+      const val = Number(qf[pid].integerValue || 0);
+      if (pid.slice(-4) === ":alt") {
+        const base = pid.slice(0, -4);
+        wk.qty[base] = (wk.qty[base] || 0) + val * ALT;
+      } else {
+        wk.qty[pid] = (wk.qty[pid] || 0) + val;
+      }
+    }
+    wk.money += Number((f.c && f.c.integerValue) || 0);
+  }
+  return months;
+}
+
+/* الأسبوع اللي نصه في الشهر m — نفس قاعدة التطبيق. لو الشهر جاري والأسبوع
+   الحالي نصه فيه بناخده، وإلا آخر أسبوع نصه في الشهر. */
+function currentWeekFrom(p) {
+  const t = Date.UTC(p.y, p.m - 1, p.d);
+  return Math.min(52, Math.max(1, Math.floor((t - periodStart()) / DAY / 7) + 1));
+}
+function weekOfMonth(m) {
+  const cw = currentWeekFrom(p);
+  if (monthOfWeek(cw) === m) return cw;
+  for (let w = 52; w >= 1; w--) if (monthOfWeek(w) === m) return w;
+  return 1;
+}
+
+function regionFigures(cfg, months, rid, m) {
+  const arr = months[rid] || Array.from({ length: 12 }, () => ({ qty: {}, money: 0 }));
+  const tg = (cfg.targets && cfg.targets[rid]) || {};
+  const col = (cfg.collection && cfg.collection[rid]) || { month: 0, year: 0 };
+  const total = Object.keys(tg).reduce((s, pid) => s + (Number(tg[pid]) || 0), 0);
+  const monthT = total / 12;
+  const sumQ = (mm) => Object.keys(arr[mm].qty).reduce((s, pid) => s + arr[mm].qty[pid], 0);
+  const qM = sumQ(m);
+  let qY = 0, cY = 0;
+  for (let i = 0; i <= m; i++) { qY += sumQ(i); cY += arr[i].money; }
+  return { arr, tg, total, monthT, qM, qY, cM: arr[m].money, cY, col };
+}
+
+/* نص واحد لكل منطقة، جاهز للواتساب، بنفس أرقام شاشة التقرير في اللوحة. */
+function regionReportText(cfg, months, rid, m) {
+  const region = (cfg.regions || []).find((r) => r.id === rid) || { name: rid };
+  const f = regionFigures(cfg, months, rid, m);
+  const r1 = (n) => Math.round(Number(n) * 10) / 10;
+  const L = [];
+  L.push(`تقرير ${region.name} — ${mLabel(m)}`);
+  L.push(`مبيعات الشهر: ${pctText(f.qM, f.monthT)} (${r1(f.qM)} من ${r1(f.monthT)} وحدة)`);
+  L.push(`مبيعات من أول السنة: ${pctText(f.qY, f.total)} (${r1(f.qY)} من ${f.total} وحدة)`);
+  L.push(`تحصيل الشهر: ${pctText(f.cM, f.col.month)} (${moneyText(f.cM)} من ${moneyText(f.col.month)})`);
+  L.push(`تحصيل من أول السنة: ${pctText(f.cY, f.col.year)} (${moneyText(f.cY)} من ${moneyText(f.col.year)})`);
+  const rows = [];
+  for (const pid of Object.keys(f.tg)) {
+    const ty = Number(f.tg[pid]) || 0;
+    if (!(ty > 0)) continue;
+    const tm = ty / 12;
+    const sm = f.arr[m].qty[pid] || 0;
+    let sy = 0;
+    for (let i = 0; i <= m; i++) sy += f.arr[i].qty[pid] || 0;
+    const p = (cfg.products || []).find((x) => x.id === pid);
+    rows.push(`· ${p ? p.name : pid}: ${r1(sm)} من ${r1(tm)} (${pctText(sm, tm)} الشهر) · السنة ${r1(sy)} من ${ty} (${pctText(sy, ty)})`);
+  }
+  if (rows.length) { L.push(""); L.push("المنتجات:"); L.push(...rows); }
+  return L.join("\n");
+}
+
+function companyReportText(cfg, months, m, company) {
+  const cT = company.targets || {};
+  const total = Object.keys(cT).reduce((s, pid) => s + (Number(cT[pid]) || 0), 0);
+  let qM = 0, qY = 0, cM = 0, cY = 0;
+  for (const rid of Object.keys(months)) {
+    const f = regionFigures(cfg, months, rid, m);
+    qM += f.qM; qY += f.qY; cM += f.cM; cY += f.cY;
+  }
+  const r1 = (n) => Math.round(Number(n) * 10) / 10;
+  const L = [];
+  L.push(`تقرير الشركة — ${mLabel(m)}`);
+  L.push(`مبيعات الشهر: ${pctText(qM, total / 12)} (${r1(qM)} من ${r1(total / 12)} وحدة)`);
+  L.push(`مبيعات من أول السنة: ${pctText(qY, total)} (${r1(qY)} من ${total} وحدة)`);
+  L.push(`تحصيل الشهر: ${pctText(cM, company.collectionMonth)} (${moneyText(cM)} من ${moneyText(company.collectionMonth)})`);
+  L.push(`تحصيل من أول السنة: ${pctText(cY, company.collectionYear)} (${moneyText(cY)} من ${moneyText(company.collectionYear)})`);
+  L.push("");
+  L.push("المناطق:");
+  for (const r of cfg.regions || []) {
+    const f = regionFigures(cfg, months, r.id, m);
+    L.push(`· ${r.name}: ${pctText(f.qM, f.monthT)} مبيعات الشهر · ${pctText(f.cM, f.col.month)} تحصيل الشهر`);
+  }
+  return L.join("\n");
+}
+
 /* ---------- Firestore ---------- */
 let cfgFS = {};
 try { cfgFS = JSON.parse(process.env.OC_FIREBASE || "{}"); } catch (e) { cfgFS = {}; }
-const FS = cfgFS.projectId
-  ? `https://firestore.googleapis.com/v1/projects/${cfgFS.projectId}/databases/(default)/documents`
-  : "";
+/* OC_FS_BASE بيخلّي السكربت يقدر يتجرب على Firestore وهمي محلي. */
+const FS = process.env.OC_FS_BASE
+  || (cfgFS.projectId
+    ? `https://firestore.googleapis.com/v1/projects/${cfgFS.projectId}/databases/(default)/documents`
+    : "");
 const IDENTITY = process.env.OC_IDENTITY_BASE || "https://identitytoolkit.googleapis.com/v1";
 
+/* مفتاح Firebase على الويب مقيّد بالدومين، فالسيرفر لازم يبعت Referer
+   بتاع الموقع نفسه، وإلا Identity Toolkit بيرد Permission denied. */
+const SITE_ORIGIN = "https://target-orientcure.surge.sh";
 async function signIn() {
   const r = await fetch(`${IDENTITY}/accounts:signInWithPassword?key=${cfgFS.apiKey}`, {
-    method: "POST", headers: { "Content-Type": "application/json", Referer: REF },
+    method: "POST", headers: { "Content-Type": "application/json", Referer: SITE_ORIGIN + "/", Origin: SITE_ORIGIN },
     body: JSON.stringify({ email: cfgFS.senderEmail, password: cfgFS.senderPassword, returnSecureToken: true }),
   });
   if (!r.ok) throw new Error(`sign-in failed ${r.status}: ${await r.text()}`);
@@ -162,7 +315,7 @@ async function listSubs(token) {
   let pageToken = "";
   for (let g = 0; g < 20; g++) {
     const url = `${FS}/target-subs?pageSize=300${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ""}`;
-    const r = await fetch(url, { headers: { Authorization: `Bearer ${token}`, Referer: REF } });
+    const r = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
     if (r.status === 404) return out;
     if (!r.ok) throw new Error(`list target-subs failed ${r.status}: ${await r.text()}`);
     const j = await r.json();
@@ -189,13 +342,18 @@ async function listSubs(token) {
 }
 /* المناطق اللي الإدارة بتضيفها من التطبيق بتتخزن في Firestore. بنقراها هنا
    وبنحطها فوق اللي في الملف، عشان منطقة جديدة توصلها الرسائل من غير نشر. */
-async function mergeRegionsFromFS(token) {
+async function mergeRegionsFromFS(token, target) {
   if (!FS) return;
+  /* الملف العام مابقاش فيه مناطق ولا تارجت، فالمصدر الوحيد بقى Firestore. */
+  const C = target || cfg;
+  C.regions = C.regions || [];
+  C.targets = C.targets || {};
+  C.collection = C.collection || {};
   const docs = [];
   let pageToken = "";
   for (let g = 0; g < 10; g++) {
     const url = `${FS}/regions?pageSize=300${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ""}`;
-    const r = await fetch(url, { headers: { Authorization: `Bearer ${token}`, Referer: REF } });
+    const r = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
     if (r.status === 404) break;
     if (!r.ok) throw new Error(`list regions failed ${r.status}: ${await r.text()}`);
     const j = await r.json();
@@ -208,15 +366,19 @@ async function mergeRegionsFromFS(token) {
     const f = d.fields || {};
     const name = (f.name && f.name.stringValue) || "";
     if (!id || !name) continue;
-    if (!cfg.regions.some((x) => x.id === id)) {
-      cfg.regions.push({ id, name, sheet: (f.sheet && f.sheet.stringValue) || "" });
+    if (!C.regions.some((x) => x.id === id)) {
+      C.regions.push({ id, name, sheet: (f.sheet && f.sheet.stringValue) || "" });
     }
     const tf = (f.targets && f.targets.mapValue && f.targets.mapValue.fields) || {};
-    cfg.targets = cfg.targets || {};
-    cfg.targets[id] = {};
+    C.targets = C.targets || {};
+    C.collection = C.collection || {};
+    const cm = Number((f.collectionMonth && f.collectionMonth.integerValue) || 0);
+    const cy = Number((f.collectionYear && f.collectionYear.integerValue) || 0) || cm * 12;
+    C.collection[id] = { month: cm, year: cy };
+    C.targets[id] = {};
     for (const pid of Object.keys(tf)) {
       const n = Number(tf[pid].integerValue || 0);
-      if (n > 0) cfg.targets[id][pid] = n;
+      if (n > 0) C.targets[id][pid] = n;
     }
   }
 }
@@ -228,11 +390,49 @@ async function dropSub(token, id) {
 /* ---------- التشغيل ---------- */
 const now = FAKE ? new Date(`${FAKE}:00+02:00`) : new Date();
 const p = cairoParts(now);
-let state = { daily: "", weekly: "", monthly: "" };
+let state = { daily: "", weekly: "", monthly: "", mgrreport: "" };
 try { state = Object.assign(state, JSON.parse(fs.readFileSync(STATE, "utf8"))); } catch (e) {}
 const kinds = dueKinds(p, state);
 
 console.log(`target-push: القاهرة ${p.y}-${p.m}-${p.d} ${p.h}:${String(p.min).padStart(2, "0")} · يوم ${p.wd} · مستحق: ${kinds.join(",") || "مفيش"}`);
+
+/* --manager-report: بنطبع نصوص آخر الشهر بس، من غير أي إرسال ولا VAPID.
+   ده النص اللي بيتسلّم على الواتساب: رسالة لكل منطقة + رسالة الشركة. */
+if (argv.includes("--manager-report")) {
+  if (!cfgFS.projectId) { console.log("target-push: مفيش إعداد Firebase، مفيش تقرير."); process.exit(0); }
+  const cfgM = loadTargets();
+  const tokenM = await signIn();
+  await mergeRegionsFromFS(tokenM, cfgM);
+  const monthsM = await regionStats(tokenM);
+  const compDocM = await fetch(`${FS}/meta/company`, { headers: { Authorization: `Bearer ${tokenM}` } })
+    .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const companyM = companyFrom(compDocM);
+  const mIdx = monthIndexOf(Date.UTC(p.y, p.m - 1, 1));
+  const outM = [];
+  for (const r of cfgM.regions || []) outM.push(regionReportText(cfgM, monthsM, r.id, mIdx));
+  outM.push(companyReportText(cfgM, monthsM, mIdx, companyM));
+  console.log(outM.join("\n\n———\n\n"));
+  process.exit(0);
+}
+
+/* --test-report: بيكتب تقرير الشهر الحالي في reports بعلامة إنه تجريبي،
+   عشان المدير يشوف الصندوق شغال من غير ما يستنى آخر الشهر. الأرقام نفس
+   اللي الشاشة بتحسبها من الإدخالات، والعنوان بيقول إنه تجريبي. */
+if (argv.includes("--test-report")) {
+  if (!cfgFS.projectId) { console.log("target-push: مفيش إعداد Firebase، مفيش تقرير."); process.exit(1); }
+  const cfgT = loadTargets();
+  const tokenT = await signIn();
+  await mergeRegionsFromFS(tokenT, cfgT);
+  const monthsT = await regionStats(tokenT);
+  const compDocT = await fetch(`${FS}/meta/company`, { headers: { Authorization: `Bearer ${tokenT}` } })
+    .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const companyT = companyFrom(compDocT);
+  const mT = monthIndexOf(Date.UTC(p.y, p.m - 1, 1));
+  const docT = reportDoc(cfgT, monthsT, mT, companyT, "تجريبي — مش أرقام حقيقية");
+  await saveReport(tokenT, docT);
+  console.log(`target-push: تقرير تجريبي اتكتب في reports/${docT.key} · ${docT.fields.label.stringValue}`);
+  process.exit(0);
+}
 
 if (!kinds.length) process.exit(0);
 if (!cfgFS.projectId || !process.env.VAPID_PRIVATE_KEY) {
@@ -240,9 +440,24 @@ if (!cfgFS.projectId || !process.env.VAPID_PRIVATE_KEY) {
   process.exit(0);
 }
 
+function companyFrom(doc) {
+  const f = (doc && doc.fields) || {};
+  const tf = (f.targets && f.targets.mapValue && f.targets.mapValue.fields) || {};
+  const targets = {};
+  for (const pid of Object.keys(tf)) {
+    const n = Number(tf[pid].integerValue || 0);
+    if (n > 0) targets[pid] = n;
+  }
+  const cm = Number((f.collectionMonth && f.collectionMonth.integerValue) || 0);
+  const cy = Number((f.collectionYear && f.collectionYear.integerValue) || 0) || cm * 12;
+  return { targets, collectionMonth: cm, collectionYear: cy };
+}
+
+const MGMT = argv.includes("--manager-report");
 const cfg = loadTargets();
 const token = await signIn();
 try { await mergeRegionsFromFS(token); } catch (e) { console.log(`target-push: مناطق Firestore مش متاحة (${e.message})`); }
+
 const lines = regionLines(cfg);
 const subs = await listSubs(token);
 console.log(`target-push: ${subs.length} مشترك`);
@@ -251,10 +466,153 @@ if (subs.length) {
   webpush.setVapidDetails(process.env.VAPID_SUBJECT || "mailto:push-bot@orientcure.site",
     process.env.VAPID_PUBLIC_KEY, process.env.VAPID_PRIVATE_KEY);
 }
+/* ---------- كتابة تقرير الشهر في Firestore ----------
+   أرقام الشهر بتتجمد هنا وقت الإقفال، فأي حد يفتح التقرير بعد كده بيشوف
+   نفس الأرقام. المستند للإدارة والبوت بس حسب القواعد. */
+function intOrDouble(n) {
+  const v = Number(n) || 0;
+  return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
+}
+function intMap(o) {
+  const fields = {};
+  for (const k of Object.keys(o || {})) fields[k] = intOrDouble(o[k]);
+  return { mapValue: { fields } };
+}
+function monthKey(m) {
+  const s = new Date(periodStart());
+  const idx = s.getUTCMonth() + m;
+  const yr = s.getUTCFullYear() + Math.floor(idx / 12);
+  return `${yr}-${String((idx % 12) + 1).padStart(2, "0")}`;
+}
+function regionDocFields(cfg, months, rid, m) {
+  const f = regionFigures(cfg, months, rid, m);
+  const region = (cfg.regions || []).find((r) => r.id === rid) || { name: rid };
+  const qtyM = {}, qtyY = {};
+  for (const pid of Object.keys(f.tg)) {
+    qtyM[pid] = f.arr[m].qty[pid] || 0;
+    let s = 0;
+    for (let i = 0; i <= m; i++) s += f.arr[i].qty[pid] || 0;
+    qtyY[pid] = s;
+  }
+  return {
+    id: rid, name: region.name, targets: f.tg,
+    collectionMonth: f.col.month, collectionYear: f.col.year,
+    qtyM, qtyY, cM: Math.round(f.cM), cY: Math.round(f.cY),
+  };
+}
+function reportDoc(cfg, months, m, company, label) {
+  const w = weekOfMonth(m);
+  const regions = (cfg.regions || []).map((r) => {
+    const f = regionDocFields(cfg, months, r.id, m);
+    const wk = (WEEKS[r.id] || {})[w] || { qty: {}, money: 0 };
+    const qtyW = {};
+    for (const pid of Object.keys(f.targets)) qtyW[pid] = wk.qty[pid] || 0;
+    f.qtyW = qtyW;
+    f.cW = wk.money;
+    return f;
+  });
+  const cq = { qtyM: {}, qtyY: {}, qtyW: {} };
+  let cM = 0, cY = 0, cW = 0;
+  for (const r of regions) {
+    for (const pid of Object.keys(r.qtyM)) {
+      cq.qtyM[pid] = (cq.qtyM[pid] || 0) + r.qtyM[pid];
+      cq.qtyY[pid] = (cq.qtyY[pid] || 0) + r.qtyY[pid];
+      cq.qtyW[pid] = (cq.qtyW[pid] || 0) + (r.qtyW[pid] || 0);
+    }
+    cM += r.cM; cY += r.cY; cW += r.cW;
+  }
+  const key = monthKey(m);
+  return {
+    key,
+    fields: {
+      month: { stringValue: key },
+      week: { integerValue: String(w) },
+      label: { stringValue: label || mLabel(m) },
+      closedAt: { timestampValue: new Date().toISOString() },
+      v: { integerValue: "1" },
+      regions: { arrayValue: { values: regions.map((r) => ({ mapValue: { fields: {
+        id: { stringValue: r.id },
+        name: { stringValue: r.name },
+        targets: intMap(r.targets),
+        collectionMonth: intOrDouble(r.collectionMonth),
+        collectionYear: intOrDouble(r.collectionYear),
+        qtyM: intMap(r.qtyM),
+        qtyY: intMap(r.qtyY),
+        qtyW: intMap(r.qtyW),
+        cM: intOrDouble(r.cM),
+        cY: intOrDouble(r.cY),
+        cW: intOrDouble(r.cW),
+      } } })) } },
+      company: { mapValue: { fields: {
+        targets: intMap(company.targets || {}),
+        collectionMonth: intOrDouble(company.collectionMonth),
+        collectionYear: intOrDouble(company.collectionYear),
+        qtyM: intMap(cq.qtyM),
+        qtyY: intMap(cq.qtyY),
+        qtyW: intMap(cq.qtyW),
+        cM: intOrDouble(cM),
+        cY: intOrDouble(cY),
+        cW: intOrDouble(cW),
+      } } },
+    },
+  };
+}
+async function saveReport(token, doc) {
+  const r = await fetch(`${FS}/reports/${doc.key}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ fields: doc.fields }),
+  });
+  if (!r.ok) throw new Error(`report save ${r.status}: ${await r.text()}`);
+}
+
+/* تقرير الإدارة: رسالة مختصرة على الموبايل، والنص الكامل بيتسلّم على
+   الواتساب من --manager-report. */
+let mgrBody = null;
+if (kinds.includes("mgrreport")) {
+  try {
+    const months = await regionStats(token);
+    const compDoc = await fetch(`${FS}/meta/company`, { headers: { Authorization: `Bearer ${token}` } })
+      .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const company = companyFrom(compDoc);
+    const m = monthIndexOf(Date.UTC(p.y, p.m - 1, 1));
+    let qM = 0, cM = 0;
+    for (const rid of Object.keys(months)) {
+      const f = regionFigures(cfg, months, rid, m);
+      qM += f.qM; cM += f.cM;
+    }
+    const total = Object.keys(company.targets || {}).reduce((s, pid) => s + (Number(company.targets[pid]) || 0), 0);
+    try {
+      await saveReport(token, reportDoc(cfg, months, m, company));
+      console.log(`target-push: تقرير ${mLabel(m)} اتكتب في Firestore.`);
+    } catch (e) { console.log(`target-push: تقرير الشهر مش اتكتب (${e.message})`); }
+    mgrBody = {
+      title: "تقرير آخر الشهر",
+      body: `تقرير ${mLabel(m)}: مبيعات الشركة ${pctText(qM, total / 12)} من تارجت الشهر، والتحصيل ${pctText(cM, company.collectionMonth)}. التقرير الكامل لكل منطقة في لوحة الإدارة.`,
+      tag: "target-mgrreport",
+    };
+  } catch (e) { console.log(`target-push: تقرير الإدارة مش جاهز (${e.message})`); }
+}
+
 let sent = 0, dropped = 0;
 for (const kind of kinds) {
+  if (kind === "mgrreport") {
+    for (const s of subs.filter((x) => x.region === "manager")) {
+      if (!mgrBody) break;
+      const payload = JSON.stringify(Object.assign({}, mgrBody, { url: "./" }));
+      if (DRY) { console.log(`  [dry] mgrreport → manager: ${payload}`); sent++; continue; }
+      try { await webpush.sendNotification(s.sub, payload, { TTL: 3600 }); sent++; }
+      catch (e) {
+        if (e.statusCode === 404 || e.statusCode === 410) { await dropSub(token, s.id); dropped++; }
+        else console.log(`  ! manager ${e.statusCode || e.message}`);
+      }
+    }
+    state.mgrreport = `${p.y}-${String(p.m).padStart(2, "0")}`;
+    continue;
+  }
   for (const s of subs) {
-    const payload = JSON.stringify(Object.assign(body(kind, p, cfg, lines, s.region), { url: APP_URL }));
+    if (s.region === "manager") continue;      /* جهاز الإدارة مش بياخد رسائل المناديب */
+    const payload = JSON.stringify(Object.assign(body(kind, p, cfg, lines, s.region), { url: "./" }));
     if (DRY) { console.log(`  [dry] ${kind} → ${s.region || "?"}: ${payload}`); sent++; continue; }
     try {
       await webpush.sendNotification(s.sub, payload, { TTL: 3600 });
