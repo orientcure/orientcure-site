@@ -31,7 +31,10 @@ concurrency:
 
 jobs:
   send:
-    if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, '[push-state]')
+    if: >-
+      github.event_name != 'push'
+      || (!startsWith(github.event.head_commit.message, '[push-state]')
+          && !startsWith(github.event.head_commit.message, '[entries]'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -65,6 +68,36 @@ jobs:
           MODE: ${{ github.event.inputs.mode || 'auto' }}
           CHANGED: ${{ steps.changed.outputs.files }}
         run: node tools/push/send.mjs
+
+      # أرقام المندوبين: Firestore → target/data/entries.json
+      - name: Rep entries from Firestore
+        env:
+          OC_FIREBASE: ${{ secrets.OC_FIREBASE }}
+        run: node tools/push/entries.mjs
+
+      # تنبيهات المندوبين (صباح يومي، تقرير أسبوعي الخميس، شهري أول الشهر)
+      - name: Rep notifications
+        env:
+          OC_FIREBASE: ${{ secrets.OC_FIREBASE }}
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          VAPID_SUBJECT: ${{ secrets.VAPID_SUBJECT }}
+        run: node tools/push/target-push.mjs
+
+      - name: Save the rep numbers
+        run: |
+          git config user.name "orientcure-push-bot"
+          git config user.email "push-bot@users.noreply.github.com"
+          for f in target/data/entries.json target/data/push-state.json; do
+            [ -f "$f" ] && git add "$f"
+          done
+          if git diff --cached --quiet; then echo "no entry changes"; exit 0; fi
+          git commit -m "[entries] $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          for i in 1 2 3; do
+            if git push; then break; fi
+            git pull --rebase --autostash
+            sleep 3
+          done
 
       - name: Save the counters
         if: steps.send.outputs.changed == 'true'
