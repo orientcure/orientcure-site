@@ -1,10 +1,12 @@
 {
   "version": 1,
   "day": "2026-12-09",
-  "count": 2,
-  "adCount": 0,
-  "lastSentAt": "2026-12-09T06:32:40.070Z",
-  "slots": [],
+  "count": 3,
+  "adCount": 1,
+  "lastSentAt": "2026-12-09T10:37:08.623Z",
+  "slots": [
+    "12:30"
+  ],
   "marketHash": "2199102451-868",
   "news": [
     "2026-12-06|طلب إحاطة بالبرلمان لتسريع إنتاج بدائل محلية للأعلاف ووضع استراتيجية وطنية",
@@ -37,5 +39,5 @@
     "salmonella-control",
     "eggshell-quality-calcium"
   ],
-  "rotation": 1
+  "rotation": 2
 }
