@@ -1,6 +1,6 @@
 {
-  "name": "تارجت — الإدارة",
-  "short_name": "تارجت إدارة",
+  "name": "إدارة تارجت أورينت كيور",
+  "short_name": "إدارة التارجت",
   "description": "لوحة إدارة تارجت أورينت كيور: تارجت المناطق، الكميات، التحصيل، الرواتب والنشر.",
   "id": "./",
   "start_url": "./",
@@ -11,8 +11,24 @@
   "background_color": "#fbfaf7",
   "theme_color": "#072b25",
   "icons": [
-    { "src": "../../assets/img/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "../../assets/img/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "../../assets/img/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
-  ]
+    {
+      "src": "../../assets/img/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../../assets/img/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../../assets/img/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "handle_links": "preferred"
 }
