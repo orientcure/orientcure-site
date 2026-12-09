@@ -16,6 +16,15 @@ const REF = process.env.OC_REFERER || "https://orientcure.github.io/orientcure-s
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const OUT = path.join(ROOT, "target/data/entries.json");
 
+/* التصدير للمستودع متوقف عن قصد: الملف كان بيتنشر على الإنترنت (GitHub Pages
+   وraw.githubusercontent) وفيه أرقام مناديب — دي حاجة تخصهم ومش المفروض تبقى
+   عامة. الخطوة في الـworkflow لسه بتشتغل وبتخرج من هنا بنجاح من غير ما تكتب
+   أي ملف. لو احتجنا نرجّعه: حط OC_EXPORT_ENTRIES=1 في الخطوة. */
+if (process.env.OC_EXPORT_ENTRIES !== "1") {
+  console.log("entries: التصدير متوقف، مفيش ملف بيتكتب (OC_EXPORT_ENTRIES مش مضبوط).");
+  process.exit(0);
+}
+
 let cfg = {};
 try { cfg = JSON.parse(process.env.OC_FIREBASE || "{}"); } catch (e) { cfg = {}; }
 if (!cfg.projectId || !cfg.apiKey || !cfg.senderEmail || !cfg.senderPassword) {
