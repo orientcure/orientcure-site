@@ -298,7 +298,7 @@
     return ((p && p.bonus) || []).filter(function (t) { return Number(t.at) > 0; })
       .sort(function (a, b) { return Number(a.at) - Number(b.at); });
   }
-  /* جملة البانص في الرسالة اليومية، على أرقام المندوب نفسه. */
+  /* جملة البونص في الرسالة اليومية، على أرقام المندوب نفسه. */
   function paySentence(collected) {
     var p = payState;
     if (!p) return "";
@@ -309,10 +309,10 @@
     var basic = Number(p.basic) > 0 ? " فوق راتبك " + money(p.basic) : "";
     if (!next) {
       var last = tiers[tiers.length - 1];
-      return "أنت فوق أعلى شريحة في البانص: " + money(last.amount) + basic + " — حافظ على التحصيل لحد آخر الشهر.";
+      return "أنت فوق أعلى شريحة في البونص: " + money(last.amount) + basic + " — حافظ على التحصيل لحد آخر الشهر.";
     }
     var left = Math.max(0, Number(next.at) - collected);
-    return "لو حصّلت " + money(next.at) + " الشهر ده، البانص بتاعك يبقى " + money(next.amount) + basic +
+    return "لو حصّلت " + money(next.at) + " الشهر ده، البونص بتاعك يبقى " + money(next.amount) + basic +
       (left > 0 ? "، فاضل عليك " + money(left) + " تحصيل." : ".");
   }
 
@@ -724,7 +724,7 @@
 
       var pb = payState;
       if (pb && (Number(pb.basic) > 0 || Number(pb.car) > 0 || payTiers(pb).length)) {
-        html += '<h2 class="tg-h2">راتبك وبانصك</h2><div class="tg-rows">';
+        html += '<h2 class="tg-h2">راتبك وبونصك</h2><div class="tg-rows">';
         if (Number(pb.basic) > 0) html += '<div class="tg-row"><span class="tg-row__main"><b>راتبك الشهري</b><small>بيظهرلك انت بس</small></span>' +
           '<span class="tg-row__v">' + money(pb.basic) + '</span></div>';
         if (Number(pb.car) > 0) html += '<div class="tg-row"><span class="tg-row__main"><b>بدل السيارة</b><small>شهري</small></span>' +
@@ -918,10 +918,10 @@
     html += '<div class="tg-list">';
     for (var bi = 0; bi < 4; bi++) {
       var bt = payTiers(pv)[bi] || {};
-      html += '<div class="tg-p"><div class="tg-p__top"><b>بانص ' + (bi + 1) + '</b><span>لو حصّل / البانص / النسبة</span></div>' +
+      html += '<div class="tg-p"><div class="tg-p__top"><b>بونص ' + (bi + 1) + '</b><span>لو حصّل / البونص / النسبة</span></div>' +
         '<div class="tg-tiers">' +
         '<label class="tg-p__in"><span>لو حصّل</span><input class="tg-input" type="text" inputmode="decimal" dir="ltr" data-bt="' + bi + '" value="' + (Number(bt.at) > 0 ? bt.at : "") + '" placeholder="0"></label>' +
-        '<label class="tg-p__in"><span>البانص</span><input class="tg-input" type="text" inputmode="decimal" dir="ltr" data-ba="' + bi + '" value="' + (Number(bt.amount) > 0 ? bt.amount : "") + '" placeholder="0"></label>' +
+        '<label class="tg-p__in"><span>البونص</span><input class="tg-input" type="text" inputmode="decimal" dir="ltr" data-ba="' + bi + '" value="' + (Number(bt.amount) > 0 ? bt.amount : "") + '" placeholder="0"></label>' +
         '<label class="tg-p__in"><span>نسبة %</span><input class="tg-input" type="text" inputmode="decimal" dir="ltr" data-bp="' + bi + '" value="' + (Number(bt.pct) > 0 ? bt.pct : "") + '" placeholder="0"></label></div></div>';
     }
     html += "</div>";
