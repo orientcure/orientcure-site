@@ -2,6 +2,19 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // ===== من بيقدر يقرا أرقام المناديب =====
+    // المدير بس. الحساب ده اتعمل على Firebase Auth بكوده، والـUID بتاعه هنا.
+    function isManager() {
+      return request.auth != null
+        && request.auth.uid == 'EUv9yiQNpNSjjPhAapJVVo7YYh62';
+    }
+
+    // حساب البوت اللي بيجهز الملفات وبيبعت الإشعارات.
+    function isBot() {
+      return request.auth != null
+        && request.auth.token.email == 'push-bot-7f3a91c2@orientcure.site';
+    }
+
     // Subscribers who tapped "enable notifications" on the site.
     match /subs/{docId} {
 
@@ -35,45 +48,65 @@ service cloud.firestore {
         && request.resource.data.v == 1
         && docId.size() <= 64;
 
-      allow read, delete: if request.auth != null
-        && request.auth.token.email == 'push-bot-7f3a91c2@orientcure.site';
+      allow read, delete: if isBot();
     }
 
-    // أرقام المندوبين الأسبوعية: مستند واحد لكل منطقة وأسبوع.
-    // الجهاز بيكتب من غير تسجيل دخول، فالقواعد بتقفل الشكل والحجم:
-    // اسم المستند لازم يطابق المنطقة والأسبوع، والحقول هي هي، ومفيش حذف،
-    // والقراءة للبوت بس.
+    // ===== المناديب =====
+    // مستند لكل مندوب، واسم المستند هو هاش كوده الشخصي.
+    // يعني اللي يعرف المستند ده هو اللي معاه الكود. القائمة للمدير بس،
+    // فمحدش يقدر يعدّ المناديب ولا يشوف أسماءهم.
+    match /reps/{repId} {
+      allow get: if true;
+      allow list: if isManager() || isBot();
+
+      allow create, update: if isManager()
+        && request.resource.data.keys().hasOnly(['name', 'region', 'active', 'created', 'pay'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 40
+        && request.resource.data.region is string
+        && request.resource.data.region.size() <= 12
+        && request.resource.data.active is bool
+        && (!('pay' in request.resource.data)
+            || (request.resource.data.pay is map
+                && request.resource.data.pay.keys().hasOnly(['v', 'iv', 'ct'])
+                && request.resource.data.pay.v == 1
+                && request.resource.data.pay.iv is string
+                && request.resource.data.pay.ct is string
+                && request.resource.data.pay.ct.size() <= 4000));
+
+      allow delete: if isManager();
+    }
+
+    // ===== أرقام كل مندوب =====
+    // مستند لكل مندوب وأسبوع، واسمه: هاش الكود _ رقم الأسبوع.
+    // الكتابة من موبايل المندوب من غير تسجيل دخول، بس القواعد بتتأكد إن
+    // الهاش بتاع مستند مندوب موجود، وإن المنطقة في المستند هي منطقته،
+    // وإن اسم المستند مطابق. مفيش حذف، ومحدش بيقرا غير المدير والبوت.
     match /entries/{docId} {
 
       allow create, update: if request.auth == null
         && request.resource.data.keys().hasOnly(['region', 'week', 'c', 'q', 'v', 'k', 'updated'])
+        && request.resource.data.k is string
+        && request.resource.data.k.size() == 64
         && request.resource.data.region is string
         && request.resource.data.region.size() <= 12
         && request.resource.data.week is int
         && request.resource.data.week >= 1
         && request.resource.data.week <= 52
-        && docId == request.resource.data.region + '_' + string(request.resource.data.week)
+        && docId == request.resource.data.k + '_' + string(request.resource.data.week)
         && request.resource.data.c is int
         && request.resource.data.c >= 0
         && request.resource.data.c <= 100000000
         && request.resource.data.q is map
         && request.resource.data.q.size() <= 24
         && request.resource.data.v == 1
-        && request.resource.data.k is string
-        && request.resource.data.k.size() == 64
-        && (
-          request.resource.data.region == 'fayoum' && request.resource.data.k == '5ce89ed34599a6cfcd1c266ea27fb09a7e343c1b0a5d1b151cd8e6f351f44376'
-          || request.resource.data.region == 'cairo' && request.resource.data.k == '62102c473751f11a5fc620ffad0449677bd3490e5635e881d0af3513a9219a06'
-          || request.resource.data.region == 'assiut' && request.resource.data.k == '97d7ce4e8624a685d2607adfd72772352b21d57f982f9d9a642e5ecfc76df080'
-          || request.resource.data.region == 'minya' && request.resource.data.k == 'd3a564e4aee246f3bba518e74008ff3647e452eca44df0712716371c063a10c9'
-          || request.resource.data.region == 'bahira' && request.resource.data.k == 'b5d4bdd553c404656303b80ed7f4ad26934add07fe578362fb4dd6580e2a5109'
-        )
+        && exists(/databases/$(database)/documents/reps/$(request.resource.data.k))
+        && get(/databases/$(database)/documents/reps/$(request.resource.data.k)).data.region == request.resource.data.region
+        && get(/databases/$(database)/documents/reps/$(request.resource.data.k)).data.active == true
         && request.resource.data.updated is timestamp;
 
-      allow delete: if false;
-
-      allow read: if request.auth != null
-        && request.auth.token.email == 'push-bot-7f3a91c2@orientcure.site';
+      allow read: if isManager() || isBot();
+      allow delete: if isManager();
     }
 
     // Devices that opened the site as an installed app. One document per

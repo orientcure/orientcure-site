@@ -1,7 +1,7 @@
-/* Orient Cure — يزامن أرقام المندوبين الأسبوعية من Firestore إلى
-   target/data/entries.json عشان صفحة الإدارة تقراها.
-   بيشتغل جوه GitHub Actions. آمن لو اشتغل مرتين: الملف مش بيتكتب
-   غير لما الأرقام نفسها تتغير (الوقت لوحده مش تغيير).
+/* Orient Cure — يزامن أرقام المناديب من Firestore إلى target/data/entries.json
+   عشان صفحة الإدارة تقراها لو الحساب مش مفتوح. الأرقام في الملف مجمّعة
+   على المنطقة، وكل مندوب ليه مستنداته لوحده في Firestore.
+   آمن لو اشتغل مرتين: الملف مش بيتكتب غير لما الأرقام نفسها تتغير.
 
    Environment:
      OC_FIREBASE  JSON: {projectId, apiKey, senderEmail, senderPassword}
@@ -33,43 +33,25 @@ async function signIn() {
   return (await r.json()).idToken;
 }
 
-function intOf(f) {
-  const n = Number((f && (f.integerValue || f.doubleValue)) || 0);
-  return isFinite(n) && n > 0 ? Math.round(n * 1000) / 1000 : 0;
-}
-
-async function listEntries(token) {
+async function listDocs(coll, token) {
   const out = [];
   let pageToken = "";
   for (let guard = 0; guard < 40; guard++) {
-    const url = `${FS}/entries?pageSize=300${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ""}`;
+    const url = `${FS}/${coll}?pageSize=300${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ""}`;
     const r = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
     if (r.status === 404) return out;
-    if (!r.ok) throw new Error(`firestore list failed ${r.status}: ${await r.text()}`);
+    if (!r.ok) throw new Error(`${coll} list failed ${r.status}: ${await r.text()}`);
     const j = await r.json();
-    for (const doc of j.documents || []) {
-      const f = doc.fields || {};
-      const region = (f.region && f.region.stringValue) || "";
-      const week = Number((f.week && f.week.integerValue) || 0);
-      if (!region || !week) continue;
-      const q = {};
-      const qf = (f.q && f.q.mapValue && f.q.mapValue.fields) || {};
-      for (const k of Object.keys(qf)) {
-        const v = intOf(qf[k]);
-        if (v > 0) q[k] = v;
-      }
-      out.push({
-        region,
-        week,
-        q,
-        c: intOf(f.c),
-        u: (f.updated && f.updated.timestampValue) || "",
-      });
-    }
+    for (const doc of j.documents || []) out.push(doc);
     if (!j.nextPageToken) break;
     pageToken = j.nextPageToken;
   }
   return out;
+}
+
+function intOf(f) {
+  const n = Number((f && (f.integerValue || f.doubleValue)) || 0);
+  return isFinite(n) && n > 0 ? Math.round(n * 1000) / 1000 : 0;
 }
 
 function strip(text) {
@@ -77,21 +59,48 @@ function strip(text) {
 }
 
 const token = await signIn();
-const docs = await listEntries(token);
-const regions = {};
-for (const d of docs) {
-  if (!regions[d.region]) regions[d.region] = {};
-  regions[d.region][String(d.week)] = { q: d.q, c: d.c, u: d.u };
+
+/* المناديب: هاش الكود → المنطقة. أي مستند أرقام مش تابع لمندوب معروف
+   بيتم تجاهله (دي مستندات النظام القديم بنظام المناطق). */
+const reps = {};
+for (const doc of await listDocs("reps", token)) {
+  const f = doc.fields || {};
+  const id = doc.name.split("/").pop();
+  const region = (f.region && f.region.stringValue) || "";
+  if (region) reps[id] = region;
 }
+
+const regions = {};
+let used = 0;
+for (const doc of await listDocs("entries", token)) {
+  const f = doc.fields || {};
+  const k = (f.k && f.k.stringValue) || "";
+  const region = reps[k];
+  if (!region) continue;
+  const week = Number((f.week && f.week.integerValue) || 0);
+  if (!week) continue;
+  used++;
+  if (!regions[region]) regions[region] = {};
+  const cell = regions[region][String(week)] || (regions[region][String(week)] = { q: {}, c: 0, u: "" });
+  const qf = (f.q && f.q.mapValue && f.q.mapValue.fields) || {};
+  for (const pid of Object.keys(qf)) {
+    const n = intOf(qf[pid]);
+    if (n > 0) cell.q[pid] = (cell.q[pid] || 0) + n;
+  }
+  cell.c += intOf(f.c);
+  const u = (f.updated && f.updated.timestampValue) || "";
+  if (u > cell.u) cell.u = u;
+}
+
 const payload = { updated: new Date().toISOString().replace(/\.\d+Z$/, "Z"), regions };
 const text = JSON.stringify(payload, null, 2) + "\n";
 
 let prev = "";
 try { prev = fs.readFileSync(OUT, "utf8"); } catch (e) {}
 if (prev && strip(prev) === strip(text)) {
-  console.log(`entries: مفيش تغيير (${docs.length} مستند)`);
+  console.log(`entries: مفيش تغيير (${used} مستند)`);
   process.exit(0);
 }
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, text);
-console.log(`entries: كتبت ${docs.length} مستند في target/data/entries.json`);
+console.log(`entries: كتبت ${used} مستند في target/data/entries.json`);

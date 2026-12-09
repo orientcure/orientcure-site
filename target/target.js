@@ -26,8 +26,10 @@
   /* نفس مشروع Firebase بتاع الموقع. المفتاح عام بطبيعته. */
   var FS_KEY = "AIzaSyA-0rBoT0PoOE2qcgmddPjQ3_u4tZ2Koi0";
   var FS_URL = "https://firestore.googleapis.com/v1/projects/orient-cure-97333/databases/(default)/documents/entries";
+  var REPS_URL = "https://firestore.googleapis.com/v1/projects/orient-cure-97333/databases/(default)/documents/reps";
   var ADMIN = null;
   var unlock = loadUnlock();
+  var REP_ID = (unlock && unlock.rep) || "";   /* هاش كود المندوب، ومعرّف مستنداته */
   var week = 1;
   var S = { cfg: null, view: { screen: "main", tab: "home", editRegion: null, reportMonth: 0, err: null, msg: null, busy: false, pending: null } };
   var payState = null;      /* راتب المندوب الحالي، بعد فك التشفير على جهازه */
@@ -288,7 +290,7 @@
         c: { integerValue: String(Math.round(Number(c) || 0)) },
         q: { mapValue: { fields: f } },
         v: { integerValue: "1" },
-        k: { stringValue: lsGet(WKEY_KEY + regionId) || "" },
+        k: { stringValue: REP_ID },
         updated: { timestampValue: new Date().toISOString() }
       }
     };
@@ -312,15 +314,13 @@
       .catch(function () { return false; });
   }
   function syncWeek(regionId, w) {
-    if (!FS_URL || !navigator.onLine) { markPending(regionId + "_" + w, true); return; }
-    ensureWkey(regionId).then(function (ok) {
-      if (!ok) { markPending(regionId + "_" + w, true); return; }
-      syncWeekNow(regionId, w);
-    });
+    if (!REP_ID) return;                                   /* من غير كود مندوب مفيش كتابة */
+    if (!FS_URL || !navigator.onLine) { markPending(REP_ID + "_" + w, true); return; }
+    syncWeekNow(regionId, w);
   }
   function syncWeekNow(regionId, w) {
     var e = weekEntry(regionId, w) || {};
-    var id = regionId + "_" + w;
+    var id = REP_ID + "_" + w;
     markPending(id, true);
     fetch(FS_URL + "/" + id + "?key=" + FS_KEY, {
       method: "PATCH",
@@ -430,24 +430,54 @@
     if (!c) { S.view.err = "اكتب الكود الأول."; render(); return; }
     S.view.err = null;
     if (ADMIN && ADMIN.tryUnlock) { ADMIN.tryUnlock(c); return; }
-    sha256hex(c).then(function (h) {
-      for (var i = 0; i < S.cfg.regions.length; i++) {
-        if (S.cfg.regions[i].codeHash === h) {
-          var rid = S.cfg.regions[i].id;
-          lsSet(CODE_KEY + rid, c);
-          lsDel(WKEY_KEY + rid);
-          sha256hex("oc-target-write:" + String(c).toUpperCase())
-            .then(function (h) { lsSet(WKEY_KEY + rid, h); syncPending(); })
-            .catch(function () {});
-          setUnlock({ role: "region", region: rid });
-          decryptPay(c, rid, payBlob(rid)).then(function (p) { payState = p; render(); });
-          return;
-        }
-      }
-      S.view.err = "الكود مش مظبوط. راجعه مع الإدارة.";
-      render();
-    }).catch(function () {
+    if (!(window.crypto && window.crypto.subtle)) {
       S.view.err = "المتصفح مش قادر يتحقق من الكود. افتح الصفحة من لينك https.";
+      render();
+      return;
+    }
+    sha256hex(c).then(function (h) {
+      /* كود الإدارة بيترفض هنا من غير ما نروح للسيرفر */
+      if (S.cfg.manager && S.cfg.manager.codeHash === h) throw new Error("bad");
+      /* كود منطقة قديم: ليه رسالة واضحة بدل "الكود مش مظبوط" */
+      for (var i = 0; i < S.cfg.regions.length; i++) {
+        if (S.cfg.regions[i].codeHash === h) throw new Error("old");
+      }
+      return sha256hex("oc-target-rep:" + c);
+    }).then(function (repId) {
+      return fetch(REPS_URL + "/" + repId + "?key=" + FS_KEY, { cache: "no-store" })
+        .then(function (r) {
+          if (!r.ok) throw new Error("bad");
+          return r.json().then(function (d) { return { repId: repId, doc: d }; });
+        });
+    }).then(function (x) {
+      var f = (x.doc && x.doc.fields) || {};
+      var region = (f.region && f.region.stringValue) || "";
+      var name = (f.name && f.name.stringValue) || "";
+      if (f.active && f.active.booleanValue === false) throw new Error("off");
+      if (!region || !regionById(region)) throw new Error("bad");
+      REP_ID = x.repId;
+      lsSet(CODE_KEY + region, c);        /* لسه بيتستخدم لفك تشفير الراتب */
+      lsDel(WKEY_KEY + region);
+      if (name) {
+        try {
+          var nm = JSON.parse(lsGet(K_NAME) || "{}") || {};
+          if (!nm[region]) { nm[region] = name; lsSet(K_NAME, JSON.stringify(nm)); }
+        } catch (e2) {}
+      }
+      setUnlock({ role: "region", region: region, rep: x.repId, name: name });
+      /* الراتب بقى مربوط بالمندوب ومشفر بكوده هو. لو مفيش، بنجرب راتب
+         المنطقة القديم (أسيوط) عشان اللي اتسجل قبل كده مايضيعش. */
+      var payMap = f.pay && f.pay.mapValue && f.pay.mapValue.fields;
+      var blob = (payMap && payMap.iv && payMap.ct)
+        ? { v: 1, iv: payMap.iv.stringValue, ct: payMap.ct.stringValue } : null;
+      decryptPay(c, x.repId, blob).then(function (p) {
+        if (p) { payState = p; render(); return; }
+        decryptPay(c, region, payBlob(region)).then(function (q) { payState = q; render(); });
+      });
+    }).catch(function (e) {
+      S.view.err = (e && e.message === "off") ? "الكود ده متوقف. كلّم الإدارة."
+        : (e && e.message === "old") ? "الكود ده كود منطقة قديم. كل مندوب بقى ليه كود خاص بيه، اطلب كودك من الإدارة."
+        : "الكود مش مظبوط. راجعه مع الإدارة.";
       render();
     });
   }
@@ -1025,6 +1055,7 @@
     currentMonth: function () { return currentMonth(); }, monthQtyAll: monthQtyAll, ytdQtyAll: ytdQtyAll,
     ytdMoney: ytdMoney, monthQty: monthQty, mLabel: mLabel,
     K_PAYCODES: K_PAYCODES,
+    FS_KEY: FS_KEY, FS_URL: FS_URL, REPS_URL: REPS_URL,
     attachAdmin: function (a) {
       ADMIN = a;
       if (!BOOTED) return;
