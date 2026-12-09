@@ -1739,6 +1739,11 @@ html[lang="en"] .oc-foot h2 { letter-spacing: 0.1em; text-transform: uppercase; 
 @media (max-width: 420px) { .oc-install { font-size: 12px; padding: 8px 9px; gap: 4px; } .oc-install svg { width: 16px; height: 16px; } }
 .oc-install[hidden] { display: none; }
 .oc-install__label { display: inline; }
+.oc-invite { white-space: nowrap; flex: 0 0 auto; }
+@media (max-width: 379px) { .oc-invite { padding: 9px 10px; } .oc-invite .oc-install__label { display: none; } }
+.oc-invite__short { display: none; }
+@media (max-width: 479px) { html[lang^="en"] .oc-invite__long { display: none; } html[lang^="en"] .oc-invite__short { display: inline; } }
+@media (min-width: 1200px) { .oc-invite { display: none; } }
 .oc-ios-hint {
   position: fixed; inset-inline: 10px;
   inset-block-end: calc(10px + env(safe-area-inset-bottom, 0px));
