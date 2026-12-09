@@ -140,7 +140,9 @@ if (MODE === "audit") {
 /* ---- send: جهاز واحد بالظبط أو مفيش ---- */
 let picked;
 if (APP === "site") {
-  picked = all.filter((s) => s.test);
+  /* With a doc id we address that exact device; without one we take the
+     test-flagged device. Either way it has to be exactly one, or nothing. */
+  picked = DOC ? all.filter((s) => s.id === DOC) : all.filter((s) => s.test);
 } else if (DOC) {
   picked = all.filter((s) => s.id === DOC);
 } else {

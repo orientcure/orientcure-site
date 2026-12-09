@@ -332,7 +332,22 @@ if (MODE === "articles-baseline") {
 const wantMarket = MODE === "market" || MODE === "auto";
 const wantNews = MODE === "news" || MODE === "auto";
 const wantOffers = MODE === "offers" || MODE === "auto";
-const wantArticles = MODE === "articles" || MODE === "auto";
+/* تنبيهات المقالات موقوفة لحد ما صاحب الموقع يقول "ابعت". نشر مقال مش
+   المفروض يصحّي قايمة العملاء لوحده. MODE=articles هو الإذن الصريح: شغّله
+   من صفحة Actions لما تحب المقال يتبعت. الافتراضي في auto: موقوف. */
+const ARTICLES_GO = MODE === "articles";
+const wantArticles = ARTICLES_GO;
+
+if (MODE === "auto") {
+  const seenAuto = new Set(today.articles || []);
+  const waiting = readArticles().filter((a) => !seenAuto.has(articleKey(a)));
+  if (waiting.length) {
+    note(
+      `article: ${waiting.length} held (notifications paused until an explicit go): ` +
+        waiting.map((a) => a.slug).join(", "),
+    );
+  }
+}
 
 const candidates = [];
 
