@@ -14,6 +14,15 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import webpush from "web-push";
 
+/* الخطوة دي بتشتغل قبل "Save the counters" في الـworkflow، وأي throw هنا
+   بيمنع حفظ العدادات فيعيد نفس الإشعار للعملاء. فمهما حصل بنسجل ونخرج بـ0. */
+const softFail = (e) => {
+  console.log("target-push: اتخطى — " + (e && e.message ? String(e.message).split("\n")[0] : e));
+  process.exit(0);
+};
+process.on("unhandledRejection", softFail);
+process.on("uncaughtException", softFail);
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const STATE = path.join(ROOT, "target/data/push-state.json");
 const TARGETS = path.join(ROOT, "target/data/targets.json");
