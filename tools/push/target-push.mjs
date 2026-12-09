@@ -51,6 +51,7 @@ function dueKinds(p, state) {
   if (p.h === 21 && p.d === daysInMonth(p.y, p.m) && state.mgrreport !== month) out.push("mgrreport");
   if (p.wd === 5) return out;                       /* الجمعة: مفيش رسائل مناديب */
   if (p.h === 9 && state.daily !== day) out.push("daily");
+  if (p.h === 14 && state.daily2 !== day) out.push("daily2");
   if (p.h === 21 && p.wd === 4 && state.weekly !== day) out.push("weekly");
   if (p.h === 9 && p.d === 1 && state.monthly !== month) out.push("monthly");
   return out;
@@ -102,14 +103,19 @@ function regionLines(cfg) {
 
 function body(kind, p, cfg, lines, rid) {
   const st = lines[rid];
-  const head = kind === "weekly" ? "تقرير الأسبوع" : kind === "monthly" ? "تقرير الشهر" : "صباح الخير";
+  const head = kind === "weekly" ? "تقرير الأسبوع" : kind === "monthly" ? "تقرير الشهر" : kind === "daily2" ? "مساء الخير" : "صباح الخير";
   const bits = [head];
   if (st) {
-    if (kind === "daily") bits.push(`أسبوعك ${st.pct}% من تارجت الأسبوع. فاضل ${st.left} وحدة.`);
+    if (kind === "daily" || kind === "daily2") bits.push(`أسبوعك ${st.pct}% من تارجت الأسبوع. فاضل ${st.left} وحدة.`);
     if (kind === "weekly") bits.push(`قفلت الأسبوع على ${st.pct}% من التارجت${st.pct < 100 ? ` · فاضل ${st.left} وحدة` : " · كده تمام"}.`);
     if (kind === "monthly") bits.push(`الشهر بدأ. أسبوعك ${st.pct}% من تارجت الأسبوع.`);
   } else {
     bits.push(pickDay(p));
+  }
+  /* تذكير البانص في الرسالتين. الشريحة بالأرقام في شريط البانص جوه التطبيق،
+     لأن الراتب والبونص مشفرين بكود كل منطقة ومحدش بيقراهم غير صاحبها. */
+  if (kind === "daily" || kind === "daily2") {
+    bits.push("افتكر البانص: كل ما التحصيل يزيد، الشريحة اللي بعدها بتبقى أقرب. افتح التطبيق وشوف فاضل كام على شريط البانص.");
   }
   return { title: "تارجت أورينت كيور", body: bits.join(" "), tag: `target-${kind}` };
 }
@@ -390,7 +396,7 @@ async function dropSub(token, id) {
 /* ---------- التشغيل ---------- */
 const now = FAKE ? new Date(`${FAKE}:00+02:00`) : new Date();
 const p = cairoParts(now);
-let state = { daily: "", weekly: "", monthly: "", mgrreport: "" };
+let state = { daily: "", daily2: "", weekly: "", monthly: "", mgrreport: "" };
 try { state = Object.assign(state, JSON.parse(fs.readFileSync(STATE, "utf8"))); } catch (e) {}
 const kinds = dueKinds(p, state);
 
@@ -628,6 +634,7 @@ for (const kind of kinds) {
   }
   const day = `${p.y}-${String(p.m).padStart(2, "0")}-${String(p.d).padStart(2, "0")}`;
   if (kind === "daily") state.daily = day;
+  if (kind === "daily2") state.daily2 = day;
   if (kind === "weekly") state.weekly = day;
   if (kind === "monthly") state.monthly = `${p.y}-${String(p.m).padStart(2, "0")}`;
 }
