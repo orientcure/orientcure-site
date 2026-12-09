@@ -1,9 +1,9 @@
 {
   "version": 1,
   "day": "2026-12-09",
-  "count": 3,
+  "count": 4,
   "adCount": 1,
-  "lastSentAt": "2026-12-09T10:37:08.623Z",
+  "lastSentAt": "2026-12-09T14:08:22.916Z",
   "slots": [
     "12:30"
   ],
@@ -37,7 +37,8 @@
     "newcastle-vaccination-biosecurity",
     "crd-e-coli-respiratory",
     "salmonella-control",
-    "eggshell-quality-calcium"
+    "eggshell-quality-calcium",
+    "litter-ammonia"
   ],
   "rotation": 2
 }
