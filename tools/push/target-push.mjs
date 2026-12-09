@@ -396,11 +396,16 @@ const kinds = dueKinds(p, state);
 
 console.log(`target-push: القاهرة ${p.y}-${p.m}-${p.d} ${p.h}:${String(p.min).padStart(2, "0")} · يوم ${p.wd} · مستحق: ${kinds.join(",") || "مفيش"}`);
 
+/* المنطقة والتارجت بقوا في Firestore، وtarget/data/targets.json ممكن مايكونش
+   موجود أصلًا. بنجهّز الكائن هنا فوق أي وضع تشغيل، لأن mergeRegionsFromFS
+   بيرجع له (target || cfg)، وأي قراءة له قبل تعريفه بترمي ReferenceError. */
+const cfg = loadTargets() || {};
+
 /* --manager-report: بنطبع نصوص آخر الشهر بس، من غير أي إرسال ولا VAPID.
    ده النص اللي بيتسلّم على الواتساب: رسالة لكل منطقة + رسالة الشركة. */
 if (argv.includes("--manager-report")) {
   if (!cfgFS.projectId) { console.log("target-push: مفيش إعداد Firebase، مفيش تقرير."); process.exit(0); }
-  const cfgM = loadTargets();
+  const cfgM = loadTargets() || {};
   const tokenM = await signIn();
   await mergeRegionsFromFS(tokenM, cfgM);
   const monthsM = await regionStats(tokenM);
@@ -420,7 +425,7 @@ if (argv.includes("--manager-report")) {
    اللي الشاشة بتحسبها من الإدخالات، والعنوان بيقول إنه تجريبي. */
 if (argv.includes("--test-report")) {
   if (!cfgFS.projectId) { console.log("target-push: مفيش إعداد Firebase، مفيش تقرير."); process.exit(1); }
-  const cfgT = loadTargets();
+  const cfgT = loadTargets() || {};
   const tokenT = await signIn();
   await mergeRegionsFromFS(tokenT, cfgT);
   const monthsT = await regionStats(tokenT);
@@ -454,7 +459,6 @@ function companyFrom(doc) {
 }
 
 const MGMT = argv.includes("--manager-report");
-const cfg = loadTargets();
 const token = await signIn();
 try { await mergeRegionsFromFS(token); } catch (e) { console.log(`target-push: مناطق Firestore مش متاحة (${e.message})`); }
 
