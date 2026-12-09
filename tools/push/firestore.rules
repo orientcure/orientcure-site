@@ -86,7 +86,7 @@ service cloud.firestore {
                 && request.resource.data.pay.v == 1
                 && request.resource.data.pay.iv is string
                 && request.resource.data.pay.ct is string
-                && request.resource.data.pay.ct.size() <= 4000)
+                && request.resource.data.pay.ct.size() <= 4000))
         && (!('payLegacy' in request.resource.data)
             || (request.resource.data.payLegacy is map
                 && request.resource.data.payLegacy.keys().hasOnly(['v', 'iv', 'ct'])
