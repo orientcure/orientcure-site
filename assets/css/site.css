@@ -728,6 +728,7 @@ html[lang="en"] .oc-eyebrow {
 
 .oc-board {
   background: #fff;
+  color: var(--oc-ink);
   border: 1px solid var(--oc-line);
   border-radius: var(--oc-radius);
   overflow: hidden;
