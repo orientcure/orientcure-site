@@ -126,6 +126,18 @@ function body(kind, p, cfg, lines, rid) {
   return { title: "تارجت أورينت كيور", body: bits.join(" "), tag: `target-${kind}` };
 }
 
+/* رسالة تحفيزية بتتبعت يدوي لما المدير يطلبها. نفس قاعدة الجلسة: جهاز
+   المندوب بياخد تذكير البانص، وجهاز صفحة المدير تحفيز بس. */
+function manualBody(p, cfg, lines, rid) {
+  const st = noRegionDevice(rid) ? null : lines[rid];
+  const bits = ["رسالة من أورينت كيور:", pickDay(p)];
+  if (st) bits.push(`أسبوعك ${st.pct}% من تارجت الأسبوع. فاضل ${st.left} وحدة.`);
+  if (!noRegionDevice(rid)) {
+    bits.push("افتكر البانص: كل ما التحصيل يزيد، الشريحة اللي بعدها بتبقى أقرب. افتح التطبيق وشوف فاضل كام على شريط البانص.");
+  }
+  return { title: "تارجت أورينت كيور", body: bits.join(" "), tag: "target-manual" };
+}
+
 /* ---------- تقرير آخر الشهر (للإدارة) ----------
    نفس حساب التطبيق بالحرف: السنة المالية من 1 ديسمبر، والأسبوع بيتحسب على
    الشهر اللي نصه فيه، وتارجت الشهر = تارجت السنة / 12. */
@@ -338,6 +350,9 @@ async function listSubs(token) {
       out.push({
         id: doc.name.split("/").pop(),
         region: (f.region && f.region.stringValue) || "",
+        created: (f.created && (f.created.timestampValue || f.created.stringValue)) || "",
+        v: (f.v && f.v.integerValue) || "",
+        fields: Object.keys(f).join(","),
         sub: {
           endpoint: sub.endpoint.stringValue,
           keys: {
@@ -408,6 +423,14 @@ const kinds = dueKinds(p, state);
 
 console.log(`target-push: القاهرة ${p.y}-${p.m}-${p.d} ${p.h}:${String(p.min).padStart(2, "0")} · يوم ${p.wd} · مستحق: ${kinds.join(",") || "مفيش"}`);
 
+/* رسالة يدوية: ملف target/data/manual-send.json فيه id. بتتبعت مرة واحدة،
+   والـid بيتحفظ في push-state عشان مفيش تكرار، ومابتلمسش علم اليومية. */
+let manual = null;
+try {
+  const m = JSON.parse(fs.readFileSync(path.join(ROOT, "target/data/manual-send.json"), "utf8"));
+  if (m && m.id && state.manual !== m.id) manual = m;
+} catch (e) {}
+
 /* المنطقة والتارجت بقوا في Firestore، وtarget/data/targets.json ممكن مايكونش
    موجود أصلًا. بنجهّز الكائن هنا فوق أي وضع تشغيل، لأن mergeRegionsFromFS
    بيرجع له (target || cfg)، وأي قراءة له قبل تعريفه بترمي ReferenceError. */
@@ -451,7 +474,7 @@ if (argv.includes("--test-report")) {
   process.exit(0);
 }
 
-if (!kinds.length) process.exit(0);
+if (!kinds.length && !manual) process.exit(0);
 if (!cfgFS.projectId || !process.env.VAPID_PRIVATE_KEY) {
   console.log("target-push: مفاتيح ناقصة، مفيش إرسال.");
   process.exit(0);
@@ -478,9 +501,32 @@ const lines = regionLines(cfg);
 const subs = await listSubs(token);
 console.log(`target-push: ${subs.length} مشترك`);
 
+let sent = 0, dropped = 0;
 if (subs.length) {
   webpush.setVapidDetails(process.env.VAPID_SUBJECT || "mailto:push-bot@orientcure.site",
     process.env.VAPID_PUBLIC_KEY, process.env.VAPID_PRIVATE_KEY);
+}
+
+/* اللي في القائمة دلوقتي: مستند لكل جهاز، بنطبع الميتاداتا بس (مفيش endpoint
+   ولا مفاتيح) عشان يتعرف الجهاز ده إيه واتعمل إمتى. */
+for (const s of subs) {
+  console.log(`  جهاز ${s.id.slice(0, 10)} · منطقة=${s.region || "?"} · اتعمل=${s.created || "?"} · v=${s.v || "?"} · حقول=${s.fields || "?"}`);
+}
+
+if (manual) {
+  console.log(`target-push: رسالة يدوية ${manual.id}`);
+  let sentManual = 0;
+  for (const s of subs) {
+    const payload = JSON.stringify(Object.assign(manualBody(p, cfg, lines, s.region), { url: "./" }));
+    if (DRY) { console.log(`  [dry] manual → ${s.region || "?"}: ${payload}`); sentManual++; continue; }
+    try { await webpush.sendNotification(s.sub, payload, { TTL: 3600 }); sentManual++; sent++; }
+    catch (e) {
+      if (e.statusCode === 404 || e.statusCode === 410) { await dropSub(token, s.id); dropped++; }
+      else console.log(`  ! manual ${s.region || "?"} ${e.statusCode || e.message}`);
+    }
+  }
+  if (sentManual) { state.manual = manual.id; console.log(`target-push: الرسالة اليدوية وصلت ${sentManual} جهاز`); }
+  else console.log("target-push: الرسالة اليدوية مستحقة بس مفيش رسالة طلعت");
 }
 /* ---------- كتابة تقرير الشهر في Firestore ----------
    أرقام الشهر بتتجمد هنا وقت الإقفال، فأي حد يفتح التقرير بعد كده بيشوف
@@ -610,7 +656,6 @@ if (kinds.includes("mgrreport")) {
   } catch (e) { console.log(`target-push: تقرير الإدارة مش جاهز (${e.message})`); }
 }
 
-let sent = 0, dropped = 0;
 for (const kind of kinds) {
   /* كام رسالة طلعت فعلًا للنوع ده. لو صفر، الحالة مش بتتقدم: الجوب اللي بعد
      كده في نفس النافذة بيحاول تاني، واليوم مبيتحرقش على الفاضي. */
