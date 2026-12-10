@@ -4,5 +4,31 @@
   "weekly": "",
   "monthly": "",
   "mgrreport": "",
-  "manual": "2026-12-10T10:55Z-manual-1"
+  "lines": {
+    "205b3b1e66ea26419aeff877ba7b20a41acadbe5d9e5536830669d519c49991d": [
+      {
+        "id": "e11",
+        "day": "2026-12-10",
+        "kind": "daily"
+      },
+      {
+        "id": "e05",
+        "day": "2026-12-10",
+        "kind": "daily2"
+      }
+    ],
+    "98d5945b87ed25afebb1784874c8f5209b287b30d3bdd70e3624b1954ead61ee": [
+      {
+        "id": "l10",
+        "day": "2026-12-10",
+        "kind": "daily"
+      },
+      {
+        "id": "l01",
+        "day": "2026-12-10",
+        "kind": "daily2"
+      }
+    ]
+  },
+  "manual": "verify-lines-20261210"
 }
