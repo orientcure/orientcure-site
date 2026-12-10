@@ -99,6 +99,32 @@ function regionLines(cfg) {
   return lines;
 }
 
+/* نسبة الأسبوع من Firestore مباشرة. الملف المحلي target/data/entries.json
+   مش موجود أصلًا، فكانت أرقام المناديب عمرها ما وصلتهم. الحساب هنا نفس حساب
+   التطبيق في لوحة الإدارة بالحرف: مجموع كميات الأسبوع لمنتجات التارجت بس،
+   على تارجت الأسبوع (تارجت السنة / 52)، والأسبوع من currentWeekFrom. */
+function regionLinesFS(cfg, p) {
+  const out = {};
+  const w = currentWeekFrom(p);
+  for (const r of cfg.regions || []) {
+    const rt = (cfg.targets && cfg.targets[r.id]) || {};
+    const pids = Object.keys(rt);
+    if (!pids.length) continue;
+    const tot = pids.reduce((s, pid) => s + (Number(rt[pid]) || 0), 0);
+    const weekTarget = tot / 52;
+    if (!weekTarget) continue;
+    const wk = (WEEKS[r.id] || {})[w] || { qty: {}, money: 0 };
+    const q = pids.reduce((s, pid) => s + (Number(wk.qty[pid]) || 0), 0);
+    out[r.id] = {
+      week: w,
+      pct: Math.round((q / weekTarget) * 100),
+      q: Math.round(q * 10) / 10,
+      left: Math.round(Math.max(0, weekTarget - q) * 10) / 10,
+    };
+  }
+  return out;
+}
+
 /* جهاز صفحة المدير، وجهاز لسه مسجلش منطقته: مفيش أرقام منطقة، ومفيش كلام
    عن البونص ولا الراتب. تحفيز بس. */
 function noRegionDevice(rid) { return !rid || rid === "manager" || rid === "any"; }
@@ -522,7 +548,23 @@ const MGMT = argv.includes("--manager-report");
 const token = await signIn();
 try { await mergeRegionsFromFS(token); } catch (e) { console.log(`target-push: مناطق Firestore مش متاحة (${e.message})`); }
 
-const lines = regionLines(cfg);
+/* أرقام الأسبوع من Firestore. لو فشلت القراءة، مفيش أرقام في الرسالة —
+   مبنخترعش رقم، والسطور بترجع تحفيز من غير أي حساب. */
+/* أرقام الأسبوع بتتحسب من Firestore، بس مبتطلعش في رسالة حد غير لما تتقارن
+   برقم التطبيق لنفس المنطقة (طلب صاحب الشغل: رقم غلط في إشعار أسوأ من
+   مفيش رقم). الحساب شغال ومطبوع عدده في اللوج، والقفل ده هو اللي بيمنع
+   ظهوره في الرسالة. يتحول لـ true بعد المقارنة. */
+const FIGURES = false;
+let lines = {};
+try {
+  await regionStats(token);
+  const computed = regionLinesFS(cfg, p);
+  console.log(`target-push: أرقام الأسبوع اتحسبت لـ ${Object.keys(computed).length} منطقة · الأرقام في الرسالة: ${FIGURES ? "شغالة" : "مقفولة"}`);
+  lines = FIGURES ? computed : {};
+} catch (e) {
+  console.log(`target-push: أرقام الأسبوع مش متاحة (${e.message})`);
+  lines = FIGURES ? regionLines(cfg) : {};
+}
 const subs = await listSubs(token);
 console.log(`target-push: ${subs.length} مشترك`);
 
@@ -549,7 +591,9 @@ if (manual) {
     for (const s of subs) {
       const built = mk === "manual" ? manualBody(p, cfg, lines, s.region, s.id) : body(mk, p, cfg, lines, s.region, s.id);
       const payload = JSON.stringify({ title: built.title, body: built.body, tag: built.tag, url: "./" });
-      console.log(`  ${mk} → ${s.region || "?"} · ${s.id.slice(0, 10)} · ${built.line ? built.line.id : "بدون سطر"} · ${built.body}`);
+      /* المستودع عام واللوج بيتقرا من بره، فبنطبع النص بأرقام مقنّعة. */
+      const shown = String(built.body).replace(/[0-9٠-٩]+(?:[.,][0-9٠-٩]+)?/g, "#");
+      console.log(`  ${mk} → ${s.region || "?"} · ${s.id.slice(0, 10)} · ${built.line ? built.line.id : "بدون سطر"} · ${shown}`);
       if (DRY) { console.log(`  [dry] ${mk} → ${s.region || "?"}: ${payload}`); sentManual++; continue; }
       try {
         await webpush.sendNotification(s.sub, payload, { TTL: 3600 });
