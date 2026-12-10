@@ -9,6 +9,7 @@
    Environment: OC_FIREBASE, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT
    Test: node tools/push/target-push.mjs --dry 2026-12-11T09:00  (وقت القاهرة)
 */
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -103,23 +104,23 @@ function regionLines(cfg) {
    مش موجود أصلًا، فكانت أرقام المناديب عمرها ما وصلتهم. الحساب هنا نفس حساب
    التطبيق في لوحة الإدارة بالحرف: مجموع كميات الأسبوع لمنتجات التارجت بس،
    على تارجت الأسبوع (تارجت السنة / 52)، والأسبوع من currentWeekFrom. */
-function regionLinesFS(cfg, p) {
+function regionLinesFS(cfg, months, p) {
   const out = {};
-  const w = currentWeekFrom(p);
+  const m = monthIndexOf(Date.UTC(p.y, p.m - 1, p.d));
   for (const r of cfg.regions || []) {
     const rt = (cfg.targets && cfg.targets[r.id]) || {};
     const pids = Object.keys(rt);
     if (!pids.length) continue;
     const tot = pids.reduce((s, pid) => s + (Number(rt[pid]) || 0), 0);
-    const weekTarget = tot / 52;
-    if (!weekTarget) continue;
-    const wk = (WEEKS[r.id] || {})[w] || { qty: {}, money: 0 };
-    const q = pids.reduce((s, pid) => s + (Number(wk.qty[pid]) || 0), 0);
+    const monthTarget = tot / 12;
+    if (!monthTarget) continue;
+    const rec = ((months && months[r.id]) || [])[m] || { qty: {}, money: 0 };
+    const q = pids.reduce((s, pid) => s + (Number(rec.qty[pid]) || 0), 0);
     out[r.id] = {
-      week: w,
-      pct: Math.round((q / weekTarget) * 100),
+      m,
+      pct: Math.round((q / monthTarget) * 100),
       q: Math.round(q * 10) / 10,
-      left: Math.round(Math.max(0, weekTarget - q) * 10) / 10,
+      left: Math.round(Math.max(0, monthTarget - q) * 10) / 10,
     };
   }
   return out;
@@ -134,7 +135,7 @@ function body(kind, p, cfg, lines, rid, dev) {
   const head = kind === "weekly" ? "تقرير الأسبوع" : kind === "monthly" ? "تقرير الشهر" : kind === "daily2" ? "مساء الخير" : "صباح الخير";
   const bits = [head];
   if (st) {
-    if (kind === "daily" || kind === "daily2") bits.push(`أسبوعك ${st.pct}% من تارجت الأسبوع. فاضل ${st.left} وحدة.`);
+    if (kind === "daily" || kind === "daily2") bits.push(`${mLabel(st.m)}: ${st.pct}% من التارجت، فاضل ${st.left} وحدة.`);
     if (kind === "weekly") bits.push(`قفلت الأسبوع على ${st.pct}% من التارجت${st.pct < 100 ? ` · فاضل ${st.left} وحدة` : " · كده تمام"}.`);
     if (kind === "monthly") bits.push(`الشهر بدأ. أسبوعك ${st.pct}% من تارجت الأسبوع.`);
   }
@@ -163,7 +164,7 @@ function manualBody(p, cfg, lines, rid, dev) {
   const word = st ? leftWord(st.pct) : null;
   const line = pickLine({ dev, day, kind: "manual", word, state, flavour: flavourFor({ dev, day, kind: "manual", word }) });
   const bits = ["رسالة من أورينت كيور:", fillLine(line, word) + "."];
-  if (st) bits.push(`أسبوعك ${st.pct}% من تارجت الأسبوع. فاضل ${st.left} وحدة.`);
+  if (st) bits.push(`${mLabel(st.m)}: ${st.pct}% من التارجت، فاضل ${st.left} وحدة.`);
   if (!noRegionDevice(rid)) {
     bits.push("افتكر البونص: كل ما التحصيل يزيد، الشريحة اللي بعدها بتبقى أقرب. افتح التطبيق وشوف فاضل كام على شريط البونص.");
   }
@@ -462,7 +463,7 @@ if (argv.includes("--preview")) {
   const cfgP = loadTargets() || {};
   const rid = (cfgP.regions && cfgP.regions[0] && cfgP.regions[0].id) || "preview";
   const demo = {};
-  demo[rid] = { pct: 60, left: 12.5 };
+  demo[rid] = { m: 0, pct: 60, left: 12.5 };
   const pv = { y: 2026, m: 12, d: 12, h: 9, wd: 6 };
   for (const [dev, rg] of [["demo-rep", rid], ["demo-manager", "manager"]]) {
     for (const k of ["daily", "daily2"]) {
@@ -557,12 +558,18 @@ try { await mergeRegionsFromFS(token); } catch (e) { console.log(`target-push: �
 const FIGURES = false;
 let lines = {};
 try {
-  await regionStats(token);
-  const computed = regionLinesFS(cfg, p);
-  console.log(`target-push: أرقام الأسبوع اتحسبت لـ ${Object.keys(computed).length} منطقة · الأرقام في الرسالة: ${FIGURES ? "شغالة" : "مقفولة"}`);
+  const monthsFS = await regionStats(token);
+  const computed = regionLinesFS(cfg, monthsFS, p);
+  /* بصمة مش الأرقام: المستودع عام، فبنطلع هاش لكل منطقة بدل نسبتها. الرقم
+     اللي يتقال من التطبيق بيتقارن بالبصمة من غير ما الرقم ينشر. */
+  const fp = Object.keys(computed)
+    .sort()
+    .map((rid) => `${rid}=${crypto.createHash("sha256").update(`${rid}:${computed[rid].pct}`).digest("hex").slice(0, 12)}`)
+    .join(" · ");
+  console.log(`target-push: أرقام الشهر ${Object.keys(computed).length} منطقة · في الرسالة: ${FIGURES ? "شغالة" : "مقفولة"} · بصمة: ${fp || "مفيش"}`);
   lines = FIGURES ? computed : {};
 } catch (e) {
-  console.log(`target-push: أرقام الأسبوع مش متاحة (${e.message})`);
+  console.log(`target-push: أرقام الشهر مش متاحة (${e.message})`);
   lines = FIGURES ? regionLines(cfg) : {};
 }
 const subs = await listSubs(token);
@@ -594,6 +601,7 @@ if (manual) {
       /* المستودع عام واللوج بيتقرا من بره، فبنطبع النص بأرقام مقنّعة. */
       const shown = String(built.body).replace(/[0-9٠-٩]+(?:[.,][0-9٠-٩]+)?/g, "#");
       console.log(`  ${mk} → ${s.region || "?"} · ${s.id.slice(0, 10)} · ${built.line ? built.line.id : "بدون سطر"} · ${shown}`);
+      if (manual.dry) { console.log(`  [جاف] ${mk} → ${s.region || "?"} · ${built.line ? built.line.id : "بدون سطر"} · ${shown}`); continue; }
       if (DRY) { console.log(`  [dry] ${mk} → ${s.region || "?"}: ${payload}`); sentManual++; continue; }
       try {
         await webpush.sendNotification(s.sub, payload, { TTL: 3600 });
@@ -606,7 +614,8 @@ if (manual) {
       }
     }
   }
-  if (sentManual) { state.manual = manual.id; console.log(`target-push: الرسالة اليدوية وصلت ${sentManual} جهاز`); }
+  if (manual.dry) { state.manual = manual.id; console.log("target-push: تجربة جافة، مفيش أي إرسال"); }
+  else if (sentManual) { state.manual = manual.id; console.log(`target-push: الرسالة اليدوية وصلت ${sentManual} جهاز`); }
   else console.log("target-push: الرسالة اليدوية مستحقة بس مفيش رسالة طلعت");
 }
 /* ---------- كتابة تقرير الشهر في Firestore ----------
