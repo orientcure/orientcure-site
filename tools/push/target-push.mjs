@@ -13,6 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import webpush from "web-push";
+import { leftWord, fillLine, pickLine, markLine, flavourFor, ymd } from "./lines.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const STATE = path.join(ROOT, "target/data/push-state.json");
@@ -61,14 +62,9 @@ function dueKinds(p, state) {
 function daysInMonth(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
 
 /* ---------- محتوى الرسائل ---------- */
-const DAILY = [
-  "صباح الخير. التارجت مش رقم بعيد، هو شغل النهاردة. ابدأ بأقرب عميل.",
-  "كل يوم بيعدي من غير زيارة هو فرصة حد تاني بياخدها. النهاردة دورك.",
-  "الفرق بين اللي وصل واللي لسه، إنه كمل لما تعب. كمل النهاردة.",
-  "مش مهم تبدأ قوي، المهم ماتقفش. خطوة النهاردة أهم من خطة الشهر.",
-  "التارجت بيتقسم أيام. خد يومك وخليه يعدي بحاجة.",
-];
-function pickDay(p) { return DAILY[(p.y * 372 + p.m * 31 + p.d) % DAILY.length]; }
+/* سطور التحفيز في tools/push/lines.mjs: ٣٦ سطر على تلات نكهات، ومعاها
+   قواعد التوزيع (الصبح غير العصر، مفيش تكرار في الأسبوع، والحالة في
+   push-state). الاختبار في tools/push/lines-test.mjs. */
 
 function loadTargets() {
   try { return JSON.parse(fs.readFileSync(TARGETS, "utf8")); } catch (e) { return null; }
@@ -107,7 +103,7 @@ function regionLines(cfg) {
    عن البونص ولا الراتب. تحفيز بس. */
 function noRegionDevice(rid) { return !rid || rid === "manager" || rid === "any"; }
 
-function body(kind, p, cfg, lines, rid) {
+function body(kind, p, cfg, lines, rid, dev) {
   const st = noRegionDevice(rid) ? null : lines[rid];
   const head = kind === "weekly" ? "تقرير الأسبوع" : kind === "monthly" ? "تقرير الشهر" : kind === "daily2" ? "مساء الخير" : "صباح الخير";
   const bits = [head];
@@ -115,27 +111,37 @@ function body(kind, p, cfg, lines, rid) {
     if (kind === "daily" || kind === "daily2") bits.push(`أسبوعك ${st.pct}% من تارجت الأسبوع. فاضل ${st.left} وحدة.`);
     if (kind === "weekly") bits.push(`قفلت الأسبوع على ${st.pct}% من التارجت${st.pct < 100 ? ` · فاضل ${st.left} وحدة` : " · كده تمام"}.`);
     if (kind === "monthly") bits.push(`الشهر بدأ. أسبوعك ${st.pct}% من تارجت الأسبوع.`);
-  } else {
-    bits.push(pickDay(p));
+  }
+  /* سطر التحفيز لكل الأجهزة. جهاز المندوب بياخد الرقم اللي فاضله هو، وجهاز
+     صفحة المدير بياخد كلام من غير أي رقم. */
+  let line = null;
+  if (kind === "daily" || kind === "daily2") {
+    const day = ymd(p);
+    const word = st ? leftWord(st.pct) : null;
+    line = pickLine({ dev, day, kind, word, state, flavour: flavourFor({ dev, day, kind, word }) });
+    bits.push(fillLine(line, word) + ".");
   }
   /* تذكير البونص في الرسالتين. الشريحة بالأرقام في شريط البونص جوه التطبيق،
      لأن الراتب والبونص مشفرين بكود كل منطقة ومحدش بيقراهم غير صاحبها. */
   if (!noRegionDevice(rid) && (kind === "daily" || kind === "daily2")) {
     bits.push("افتكر البونص: كل ما التحصيل يزيد، الشريحة اللي بعدها بتبقى أقرب. افتح التطبيق وشوف فاضل كام على شريط البونص.");
   }
-  return { title: "تارجت أورينت كيور", body: bits.join(" "), tag: `target-${kind}` };
+  return { title: "تارجت أورينت كيور", body: bits.join(" "), tag: `target-${kind}`, line };
 }
 
 /* رسالة تحفيزية بتتبعت يدوي لما المدير يطلبها. نفس قاعدة الجلسة: جهاز
    المندوب بياخد تذكير البونص، وجهاز صفحة المدير تحفيز بس. */
-function manualBody(p, cfg, lines, rid) {
+function manualBody(p, cfg, lines, rid, dev) {
   const st = noRegionDevice(rid) ? null : lines[rid];
-  const bits = ["رسالة من أورينت كيور:", pickDay(p)];
+  const day = ymd(p);
+  const word = st ? leftWord(st.pct) : null;
+  const line = pickLine({ dev, day, kind: "manual", word, state, flavour: flavourFor({ dev, day, kind: "manual", word }) });
+  const bits = ["رسالة من أورينت كيور:", fillLine(line, word) + "."];
   if (st) bits.push(`أسبوعك ${st.pct}% من تارجت الأسبوع. فاضل ${st.left} وحدة.`);
   if (!noRegionDevice(rid)) {
     bits.push("افتكر البونص: كل ما التحصيل يزيد، الشريحة اللي بعدها بتبقى أقرب. افتح التطبيق وشوف فاضل كام على شريط البونص.");
   }
-  return { title: "تارجت أورينت كيور", body: bits.join(" "), tag: "target-manual" };
+  return { title: "تارجت أورينت كيور", body: bits.join(" "), tag: "target-manual", line };
 }
 
 /* ---------- تقرير آخر الشهر (للإدارة) ----------
@@ -417,11 +423,29 @@ async function dropSub(token, id) {
 /* ---------- التشغيل ---------- */
 const now = FAKE ? new Date(`${FAKE}:00+02:00`) : new Date();
 const p = cairoParts(now);
-let state = { daily: "", daily2: "", weekly: "", monthly: "", mgrreport: "" };
+let state = { daily: "", daily2: "", weekly: "", monthly: "", mgrreport: "", lines: {} };
 try { state = Object.assign(state, JSON.parse(fs.readFileSync(STATE, "utf8"))); } catch (e) {}
 const kinds = dueKinds(p, state);
 
 console.log(`target-push: القاهرة ${p.y}-${p.m}-${p.d} ${p.h}:${String(p.min).padStart(2, "0")} · يوم ${p.wd} · مستحق: ${kinds.join(",") || "مفيش"}`);
+
+/* --preview: بيطبع نص الصبح ونص العصر لجهاز مندوب وجهاز مدير من غير Firestore
+   ومن غير أي إرسال. عشان صاحب الشغل يشوف الكلام قبل ما يوصل لحد.
+   node tools/push/target-push.mjs --preview */
+if (argv.includes("--preview")) {
+  const cfgP = loadTargets() || {};
+  const rid = (cfgP.regions && cfgP.regions[0] && cfgP.regions[0].id) || "preview";
+  const demo = {};
+  demo[rid] = { pct: 60, left: 12.5 };
+  const pv = { y: 2026, m: 12, d: 12, h: 9, wd: 6 };
+  for (const [dev, rg] of [["demo-rep", rid], ["demo-manager", "manager"]]) {
+    for (const k of ["daily", "daily2"]) {
+      const b = body(k, pv, cfgP, demo, rg, dev);
+      console.log(`\n[${k} · ${rg} · ${b.line ? b.line.id : "-"}]\n${b.body}`);
+    }
+  }
+  process.exit(0);
+}
 
 /* رسالة يدوية: ملف target/data/manual-send.json فيه id. بتتبعت مرة واحدة،
    والـid بيتحفظ في push-state عشان مفيش تكرار، ومابتلمسش علم اليومية. */
@@ -494,6 +518,7 @@ function companyFrom(doc) {
 }
 
 const MGMT = argv.includes("--manager-report");
+
 const token = await signIn();
 try { await mergeRegionsFromFS(token); } catch (e) { console.log(`target-push: مناطق Firestore مش متاحة (${e.message})`); }
 
@@ -514,15 +539,27 @@ for (const s of subs) {
 }
 
 if (manual) {
-  console.log(`target-push: رسالة يدوية ${manual.id}`);
+  /* manual.kinds بتخلي المدير يطلب نوع معين بالاسم (daily/daily2) عشان
+     يشوف نص الصبح ونص العصر من غير ما يلمس علم اليومية. من غيرها بتتبعت
+     رسالة تحفيزية واحدة زي الأول. */
+  const mkinds = Array.isArray(manual.kinds) && manual.kinds.length ? manual.kinds : ["manual"];
+  console.log(`target-push: رسالة يدوية ${manual.id} · ${mkinds.join("+")}`);
   let sentManual = 0;
-  for (const s of subs) {
-    const payload = JSON.stringify(Object.assign(manualBody(p, cfg, lines, s.region), { url: "./" }));
-    if (DRY) { console.log(`  [dry] manual → ${s.region || "?"}: ${payload}`); sentManual++; continue; }
-    try { await webpush.sendNotification(s.sub, payload, { TTL: 3600 }); sentManual++; sent++; }
-    catch (e) {
-      if (e.statusCode === 404 || e.statusCode === 410) { await dropSub(token, s.id); dropped++; }
-      else console.log(`  ! manual ${s.region || "?"} ${e.statusCode || e.message}`);
+  for (const mk of mkinds) {
+    for (const s of subs) {
+      const built = mk === "manual" ? manualBody(p, cfg, lines, s.region, s.id) : body(mk, p, cfg, lines, s.region, s.id);
+      const payload = JSON.stringify({ title: built.title, body: built.body, tag: built.tag, url: "./" });
+      console.log(`  ${mk} → ${s.region || "?"} · ${s.id.slice(0, 10)} · ${built.line ? built.line.id : "بدون سطر"} · ${built.body}`);
+      if (DRY) { console.log(`  [dry] ${mk} → ${s.region || "?"}: ${payload}`); sentManual++; continue; }
+      try {
+        await webpush.sendNotification(s.sub, payload, { TTL: 3600 });
+        sentManual++;
+        sent++;
+        markLine({ dev: s.id, day: ymd(p), kind: mk, line: built.line, state });
+      } catch (e) {
+        if (e.statusCode === 404 || e.statusCode === 410) { await dropSub(token, s.id); dropped++; }
+        else console.log(`  ! manual ${s.region || "?"} ${e.statusCode || e.message}`);
+      }
     }
   }
   if (sentManual) { state.manual = manual.id; console.log(`target-push: الرسالة اليدوية وصلت ${sentManual} جهاز`); }
@@ -680,12 +717,14 @@ for (const kind of kinds) {
        (زي الفيوم)، وصفحة المدير بتسجّل "manager"، والتفعيل قبل الدخول "any".
        جهاز الإدارة بياخد التحفيز بس — مفيش تقارير منطقة ولا أرقام ولا بونص. */
     if (noRegionDevice(s.region) && kind !== "daily" && kind !== "daily2") continue;
-    const payload = JSON.stringify(Object.assign(body(kind, p, cfg, lines, s.region), { url: "./" }));
-    if (DRY) { console.log(`  [dry] ${kind} → ${s.region || "?"}: ${payload}`); sent++; sentKind++; continue; }
+    const built = body(kind, p, cfg, lines, s.region, s.id);
+    const payload = JSON.stringify({ title: built.title, body: built.body, tag: built.tag, url: "./" });
+    if (DRY) { console.log(`  [dry] ${kind} → ${s.region || "?"} · ${built.line ? built.line.id : "بدون سطر"}: ${payload}`); sent++; sentKind++; continue; }
     try {
       await webpush.sendNotification(s.sub, payload, { TTL: 3600 });
       sent++;
       sentKind++;
+      markLine({ dev: s.id, day: ymd(p), kind, line: built.line, state });
     } catch (e) {
       if (e.statusCode === 404 || e.statusCode === 410) { await dropSub(token, s.id); dropped++; }
       else console.log(`  ! ${s.region || "?"} ${e.statusCode || e.message}`);
