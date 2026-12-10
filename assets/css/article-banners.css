@@ -1,0 +1,78 @@
+/* Mid-article product strip: the four product banners in one horizontal row.
+   Native scroll-snap does the sliding, so it works on touch and with a mouse
+   and needs no JavaScript. Scoped to .ax so nothing outside article pages is
+   affected. */
+.ax .art-strip-wrap{margin-block:clamp(32px,4vw,50px)}
+.ax .art-strip__eyebrow{
+  display:block;
+  margin-block-end:10px;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.06em;
+  color:var(--oc-bronze,#a9762f);
+}
+.ax .art-strip{
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  scrollbar-color:var(--oc-line,#e3dfd5) transparent;
+  padding-block-end:6px;
+  overscroll-behavior-x:contain;
+}
+.ax .art-strip:focus-visible{outline:2px solid var(--oc-green-800,#0b3a33);outline-offset:4px;border-radius:14px}
+.ax .art-strip.is-js{scrollbar-width:none}
+.ax .art-strip.is-js::-webkit-scrollbar{display:none}
+.ax .art-strip__track{display:flex;gap:14px;margin:0;padding:0;list-style:none}
+.ax .art-strip__slide{
+  flex:0 0 clamp(232px,70%,292px);
+  display:flex;
+  scroll-snap-align:start;
+  scroll-snap-stop:always;
+}
+.ax .art-strip__slide .mkt-bn__card{
+  flex:1;
+  padding:14px;
+  background:var(--oc-white,#fff);
+  box-shadow:none;
+  gap:12px;
+}
+.ax .art-strip__slide .mkt-bn__title{font-size:15px}
+.ax .art-strip__slide .mkt-bn__name{font-size:11.5px}
+.ax .art-strip__slide .mkt-bn__thumb{padding:6px}
+.ax .art-strip__slide .mkt-bn__actions{gap:8px}
+.ax .art-strip__slide .mkt-bn__actions .oc-btn{flex:1 1 100%;min-block-size:44px;font-size:13.5px;padding-inline:14px}
+/* the article's .ax a colour rule outranks .oc-btn--primary, which left the
+   order button dark on dark */
+.ax .art-strip .oc-btn--primary,
+.ax .art-strip .oc-btn--primary:link,
+.ax .art-strip .oc-btn--primary:visited,
+.ax .art-strip .oc-btn--primary:hover{color:#fff}
+.ax .art-strip .oc-btn--outline,
+.ax .art-strip .oc-btn--outline:link,
+.ax .art-strip .oc-btn--outline:visited{color:var(--oc-green-800,#0b3a33)}
+.ax .art-strip__nav{display:flex;gap:8px;justify-content:flex-end;margin-block-start:8px}
+.ax .art-strip__btn{
+  inline-size:36px;
+  block-size:36px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:20px;
+  line-height:1;
+  color:var(--oc-green-800,#0b3a33);
+  background:var(--oc-white,#fff);
+  border:1px solid var(--oc-line,#e3dfd5);
+  border-radius:999px;
+  cursor:pointer;
+}
+.ax .art-strip__btn:hover{border-color:var(--oc-bronze,#a9762f)}
+.ax .art-strip__btn:focus-visible{outline:2px solid var(--oc-green-800,#0b3a33);outline-offset:2px}
+@media (max-width:560px){
+  .ax .art-strip-wrap{margin-block:26px}
+  .ax .art-strip__track{gap:10px}
+  .ax .art-strip__slide{flex:0 0 78%}
+  .ax .art-strip__slide .mkt-bn__card{padding:12px;gap:10px}
+  .ax .art-strip__slide .mkt-bn__name{font-size:11px}
+}
