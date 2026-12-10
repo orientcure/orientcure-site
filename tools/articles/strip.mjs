@@ -58,7 +58,7 @@ function cards(lang) {
   // repoint the market page's relative paths at the article page's depth
   return found.map((card) =>
     card.replace(/(href|src)="(?:\.\.\/)+(assets|products)\//g, (m, attr, kind) =>
-      `${attr}="${kind === "assets" ? lang.assets : lang.products}${kind}/"`,
+      `${attr}="${kind === "assets" ? lang.assets : lang.products}${kind}/`,
     ),
   );
 }
@@ -101,7 +101,11 @@ function insert(html, lang, cardList) {
   const slots = h2Slots(body);
   if (!slots.length) return { html, skipped: "no sections" };
   const at = slots[Math.min(2, slots.length - 1)];
-  let next = html.slice(0, artStart) + body.slice(0, at) + block(lang, cardList) + body.slice(at) + html.slice(stopAt);
+  const blk = block(lang, cardList);
+  if (blk.includes('""') || /="[^"]*"\w/.test(blk)) {
+    throw new Error(`rewritten banner markup has a broken attribute: ${blk.slice(0, 200)}`);
+  }
+  let next = html.slice(0, artStart) + body.slice(0, at) + blk + body.slice(at) + html.slice(stopAt);
 
   if (!next.includes("assets/css/article-banners.css")) {
     const link = next.match(/<link rel="stylesheet" href="[^"]*assets\/css\/articles\.css\?v=3">/);
