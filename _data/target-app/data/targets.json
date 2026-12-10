@@ -1,0 +1,181 @@
+{
+  "version": 2,
+  "year": 2027,
+  "updated": "2026-12-09",
+  "note": "الكميات من شيتات تارجت 2027. المناطق اللي مش في الشيت تارجتها فاضي لحد ما الإدارة تحطه.",
+  "products": [
+    {
+      "id": "orionil",
+      "name": "أوريونيل",
+      "unit": "كيلو",
+      "company": 4000
+    },
+    {
+      "id": "kinalectin",
+      "name": "كيناليكتين",
+      "unit": "نص لتر",
+      "company": 4000
+    },
+    {
+      "id": "livoro",
+      "name": "ليفورو",
+      "unit": "لتر",
+      "company": 4000
+    },
+    {
+      "id": "enzimax",
+      "name": "انزيماكس",
+      "unit": "نص لتر",
+      "company": 2000
+    },
+    {
+      "id": "multivit",
+      "name": "مالتي فيت",
+      "unit": "لتر",
+      "company": 2000
+    },
+    {
+      "id": "ocrient",
+      "name": "أوكرينت",
+      "unit": "لتر",
+      "company": 4000
+    },
+    {
+      "id": "ordiar",
+      "name": "أورديار",
+      "unit": "لتر",
+      "company": 4000,
+      "alt": {
+        "unit": "نص لتر",
+        "size": 0.5
+      }
+    },
+    {
+      "id": "origis",
+      "name": "اوريجيجس",
+      "unit": "لتر",
+      "company": 2000
+    },
+    {
+      "id": "toxano",
+      "name": "توكسانو",
+      "unit": "لتر",
+      "company": 2000
+    },
+    {
+      "id": "ceramion",
+      "name": "سيراميون",
+      "unit": "نص لتر",
+      "company": 2000
+    },
+    {
+      "id": "promotan",
+      "name": "بروموتان",
+      "unit": "كيلو",
+      "company": 1500
+    },
+    {
+      "id": "leporin",
+      "name": "لبيورين",
+      "unit": "لتر",
+      "company": 1000
+    }
+  ],
+  "regions": [
+    {
+      "id": "fayoum",
+      "name": "الفيوم وبني سويف",
+      "sheet": "الفيوم",
+      "codeHash": "634d7bfbc81efbff50967cd9ea4cc6e63a8ab250cf5759f88b34ca728f39ef3a"
+    },
+    {
+      "id": "cairo",
+      "name": "القاهرة والجيزة",
+      "sheet": null,
+      "codeHash": "e0fe9675b873fe1342d82034b7ad8dc238b9dea3bc03cd028cc7f67d0b7a687c"
+    },
+    {
+      "id": "assiut",
+      "name": "أسيوط وسوهاج",
+      "sheet": "أسيوط",
+      "codeHash": "925409d2e25b7cde37a96e9def296682e7eabbb220f5dc3c405d86a971a04958"
+    },
+    {
+      "id": "minya",
+      "name": "المنيا",
+      "sheet": null,
+      "codeHash": "a0998ffc6886ff1a88c83ab5b055b3b447d26706ed04c498bdd3b23186f28ba3"
+    },
+    {
+      "id": "bahira",
+      "name": "البحيرة والإسكندرية (الصحراوي)",
+      "sheet": null,
+      "codeHash": "831d937f8d3343fe870c874cd5eaf7d4475f21a28acf47cc2bf1569c1bc5e88e"
+    }
+  ],
+  "targets": {
+    "fayoum": {
+      "orionil": 2000,
+      "kinalectin": 2000,
+      "livoro": 2000,
+      "enzimax": 1000,
+      "multivit": 1000,
+      "ocrient": 2000,
+      "ordiar": 2000,
+      "origis": 1000,
+      "toxano": 1000,
+      "ceramion": 1000,
+      "promotan": 1000,
+      "leporin": 500
+    },
+    "assiut": {
+      "orionil": 1000,
+      "kinalectin": 1000,
+      "livoro": 1000,
+      "enzimax": 1000,
+      "multivit": 500,
+      "ocrient": 1000,
+      "ordiar": 1000,
+      "origis": 500,
+      "toxano": 600,
+      "ceramion": 1000,
+      "promotan": 500,
+      "leporin": 500
+    },
+    "cairo": {},
+    "minya": {},
+    "bahira": {}
+  },
+  "collection": {
+    "fayoum": {
+      "month": 1000000,
+      "year": 12000000
+    },
+    "assiut": {
+      "month": 500000,
+      "year": 6000000
+    },
+    "cairo": {},
+    "minya": {},
+    "bahira": {}
+  },
+  "pay": {
+    "assiut": {
+      "v": 1,
+      "iv": "CAGLponb3TEkvHlw",
+      "ct": "6mk2UjC7GNty3fazy/yCpv6E41o+enwWNfatULE2k5id1OutD9S/SbomBjE/jZA1H6hSZPD6hT7nehm2DlhvpV9eysqS0HkdSgcBuWTaDSkdhjfVgE32tWxOWqfL2UwDb7mLWRZe6tipO+t9Qlb+hf3yJhXlXmCHLrrsBAL6n2DBVDmIXR45/cBLODOU/CST8M8v72IaDPV6rZiftiKHIv3Qi3jLlulNn5OcDPrlMWpxpPC5sGag/QYhk+coLPWj53oqgY+ZaBjewll4Ow7IQhwwUaU2FqyvsJhRP/NNhyTP8xvUMQZtMRJWk2azUV58pQcOwLZQXfgLtkJDg7suQgzbtT5b5hrZawxLiOPak2ZOIdSLXSJ9YHoxLVnNMzW2u1aEpUgBAeL9sdMUcnVwu2L/NqEu5UgzOno8RWfPFgajDGVLHZ6U5uvHViRKob7JHAIoMAiSGtzssNfrhfntC4tocqY1N+xRBXOaTYxoR+PUBI3FKOmx3QdcWu961dC3DnPaHXgA3+WMgNKjlXlet6FwdHSF3+H4UF9k169tW0AdtVt4QuGutYgEAuDSqw7fovETFA0="
+    }
+  },
+  "collectionCompany": {
+    "month": 1500000,
+    "year": 18000000
+  },
+  "manager": {
+    "codeHash": "abad8bd76272d38e6b775eb3cf821442598ec959acbc55a99824ee584ee70779"
+  },
+  "period": {
+    "start": "2026-12-01",
+    "end": "2027-11-30",
+    "label": "ديسمبر 2026 – نوفمبر 2027"
+  }
+}
