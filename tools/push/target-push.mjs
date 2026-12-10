@@ -38,22 +38,24 @@ function cairoParts(d) {
   };
 }
 
-/* الرسائل بتتبعت في أول 10 دقايق من الساعة المستهدفة بس، عشان لو الـ cron
-   اتأخر أو اشتغل مرتين مايبعتش مرتين. */
+/* كل نوع رسالة ليه ميعاد، وبيقعد مستحق لحد الميعاد اللي بعده عشان الجوب
+   المتأخر مايضيّعش الرسالة. push-state هو اللي بيمنع إنها تتبعت مرتين. */
 function dueKinds(p, state) {
   const out = [];
   if (p.h >= 22 || p.h < 6) return out;             /* هدوء 22:00–06:00 */
-  if (p.min > 9) return out;
+  /* جدولة GitHub بتتأخر: الجوب اللي مكتوب له 9:00 بيشتغل 9:05 أو 11:00 أو
+     بعد كده. فالنافذة مش أول 10 دقايق: الرسالة مستحقة من ميعادها لحد الميعاد
+     اللي بعده، وpush-state هو اللي بيمنع التكرار. */
   const day = `${p.y}-${String(p.m).padStart(2, "0")}-${String(p.d).padStart(2, "0")}`;
   const month = `${p.y}-${String(p.m).padStart(2, "0")}`;
   /* تقرير الإدارة بيطلع آخر يوم في الشهر 9:00 بالليل، حتى لو اليوم ده جمعة:
      ده تقرير للإدارة مش رسالة تحفيزية للمندوبين. */
   if (p.h === 21 && p.d === daysInMonth(p.y, p.m) && state.mgrreport !== month) out.push("mgrreport");
   if (p.wd === 5) return out;                       /* الجمعة: مفيش رسائل مناديب */
-  if (p.h === 9 && state.daily !== day) out.push("daily");
-  if (p.h === 14 && state.daily2 !== day) out.push("daily2");
+  if (p.h >= 9 && p.h < 14 && state.daily !== day) out.push("daily");
+  if (p.h >= 14 && p.h < 21 && state.daily2 !== day) out.push("daily2");
   if (p.h === 21 && p.wd === 4 && state.weekly !== day) out.push("weekly");
-  if (p.h === 9 && p.d === 1 && state.monthly !== month) out.push("monthly");
+  if (p.h >= 9 && p.h < 14 && p.d === 1 && state.monthly !== month) out.push("monthly");
   return out;
 }
 function daysInMonth(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
@@ -606,33 +608,40 @@ if (kinds.includes("mgrreport")) {
 
 let sent = 0, dropped = 0;
 for (const kind of kinds) {
+  /* كام رسالة طلعت فعلًا للنوع ده. لو صفر، الحالة مش بتتقدم: الجوب اللي بعد
+     كده في نفس النافذة بيحاول تاني، واليوم مبيتحرقش على الفاضي. */
+  let sentKind = 0;
   if (kind === "mgrreport") {
     for (const s of subs.filter((x) => x.region === "manager")) {
       if (!mgrBody) break;
       const payload = JSON.stringify(Object.assign({}, mgrBody, { url: "./" }));
-      if (DRY) { console.log(`  [dry] mgrreport → manager: ${payload}`); sent++; continue; }
-      try { await webpush.sendNotification(s.sub, payload, { TTL: 3600 }); sent++; }
+      if (DRY) { console.log(`  [dry] mgrreport → manager: ${payload}`); sent++; sentKind++; continue; }
+      try { await webpush.sendNotification(s.sub, payload, { TTL: 3600 }); sent++; sentKind++; }
       catch (e) {
         if (e.statusCode === 404 || e.statusCode === 410) { await dropSub(token, s.id); dropped++; }
         else console.log(`  ! manager ${e.statusCode || e.message}`);
       }
     }
+    if (!sentKind) { console.log("target-push: mgrreport مستحق بس مفيش رسالة طلعت"); continue; }
     state.mgrreport = `${p.y}-${String(p.m).padStart(2, "0")}`;
     continue;
   }
   for (const s of subs) {
-    if (s.region === "manager") continue;      /* جهاز الإدارة مش بياخد رسائل المناديب */
+    /* جهاز الإدارة (اللي بيدخل بكود الإدارة) بياخد رسائل المناديب كمان:
+       ده جهاز صاحب الشركة، وكان بيتخطى هنا فمكانش بيوصله أي تنبيه خالص. */
     const payload = JSON.stringify(Object.assign(body(kind, p, cfg, lines, s.region), { url: "./" }));
-    if (DRY) { console.log(`  [dry] ${kind} → ${s.region || "?"}: ${payload}`); sent++; continue; }
+    if (DRY) { console.log(`  [dry] ${kind} → ${s.region || "?"}: ${payload}`); sent++; sentKind++; continue; }
     try {
       await webpush.sendNotification(s.sub, payload, { TTL: 3600 });
       sent++;
+      sentKind++;
     } catch (e) {
       if (e.statusCode === 404 || e.statusCode === 410) { await dropSub(token, s.id); dropped++; }
       else console.log(`  ! ${s.region || "?"} ${e.statusCode || e.message}`);
     }
   }
   const day = `${p.y}-${String(p.m).padStart(2, "0")}-${String(p.d).padStart(2, "0")}`;
+  if (!sentKind) { console.log(`target-push: ${kind} مستحق بس مفيش رسالة طلعت`); continue; }
   if (kind === "daily") state.daily = day;
   if (kind === "daily2") state.daily2 = day;
   if (kind === "weekly") state.weekly = day;
