@@ -218,6 +218,7 @@ async function listAll(token, coll) {
 /* أرقام كل منطقة من Firestore: كمية ومبلغ لكل شهر، وتارجت المنطقة من مستندها. */
 /* كميات ومحصّل كل أسبوع لكل منطقة، بتتجمّع مع regionStats. */
 let WEEKS = {};
+let ENTRY_STAT = { total: 0, matched: 0 };
 async function regionStats(token) {
   const reps = await listAll(token, "reps");
   const regionOf = {};
@@ -229,11 +230,13 @@ async function regionStats(token) {
   const entries = await listAll(token, "entries");
   const months = {};
   WEEKS = {};
+  ENTRY_STAT = { total: entries.length, matched: 0 };
   for (const d of entries) {
     const f = d.fields || {};
     const k = (f.k && f.k.stringValue) || "";
     const rid = regionOf[k];
     if (!rid) continue;
+    ENTRY_STAT.matched++;
     const w = Number((f.week && f.week.integerValue) || 0);
     if (!w || w < 1 || w > 52) continue;
     const m = monthOfWeek(w);
@@ -566,7 +569,7 @@ try {
     .sort()
     .map((rid) => `${rid}=${crypto.createHash("sha256").update(`${rid}:${computed[rid].pct}`).digest("hex").slice(0, 12)}`)
     .join(" · ");
-  console.log(`target-push: أرقام الشهر ${Object.keys(computed).length} منطقة · في الرسالة: ${FIGURES ? "شغالة" : "مقفولة"} · بصمة: ${fp || "مفيش"}`);
+  console.log(`target-push: أرقام الشهر ${Object.keys(computed).length} منطقة · مستندات ${ENTRY_STAT.matched}/${ENTRY_STAT.total} · في الرسالة: ${FIGURES ? "شغالة" : "مقفولة"} · بصمة: ${fp || "مفيش"}`);
   lines = FIGURES ? computed : {};
 } catch (e) {
   console.log(`target-push: أرقام الشهر مش متاحة (${e.message})`);
