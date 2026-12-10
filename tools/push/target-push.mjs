@@ -104,7 +104,7 @@ function regionLines(cfg) {
 }
 
 /* جهاز صفحة المدير، وجهاز لسه مسجلش منطقته: مفيش أرقام منطقة، ومفيش كلام
-   عن البانص ولا الراتب. تحفيز بس. */
+   عن البونص ولا الراتب. تحفيز بس. */
 function noRegionDevice(rid) { return !rid || rid === "manager" || rid === "any"; }
 
 function body(kind, p, cfg, lines, rid) {
@@ -118,22 +118,22 @@ function body(kind, p, cfg, lines, rid) {
   } else {
     bits.push(pickDay(p));
   }
-  /* تذكير البانص في الرسالتين. الشريحة بالأرقام في شريط البانص جوه التطبيق،
+  /* تذكير البونص في الرسالتين. الشريحة بالأرقام في شريط البونص جوه التطبيق،
      لأن الراتب والبونص مشفرين بكود كل منطقة ومحدش بيقراهم غير صاحبها. */
   if (!noRegionDevice(rid) && (kind === "daily" || kind === "daily2")) {
-    bits.push("افتكر البانص: كل ما التحصيل يزيد، الشريحة اللي بعدها بتبقى أقرب. افتح التطبيق وشوف فاضل كام على شريط البانص.");
+    bits.push("افتكر البونص: كل ما التحصيل يزيد، الشريحة اللي بعدها بتبقى أقرب. افتح التطبيق وشوف فاضل كام على شريط البونص.");
   }
   return { title: "تارجت أورينت كيور", body: bits.join(" "), tag: `target-${kind}` };
 }
 
 /* رسالة تحفيزية بتتبعت يدوي لما المدير يطلبها. نفس قاعدة الجلسة: جهاز
-   المندوب بياخد تذكير البانص، وجهاز صفحة المدير تحفيز بس. */
+   المندوب بياخد تذكير البونص، وجهاز صفحة المدير تحفيز بس. */
 function manualBody(p, cfg, lines, rid) {
   const st = noRegionDevice(rid) ? null : lines[rid];
   const bits = ["رسالة من أورينت كيور:", pickDay(p)];
   if (st) bits.push(`أسبوعك ${st.pct}% من تارجت الأسبوع. فاضل ${st.left} وحدة.`);
   if (!noRegionDevice(rid)) {
-    bits.push("افتكر البانص: كل ما التحصيل يزيد، الشريحة اللي بعدها بتبقى أقرب. افتح التطبيق وشوف فاضل كام على شريط البانص.");
+    bits.push("افتكر البونص: كل ما التحصيل يزيد، الشريحة اللي بعدها بتبقى أقرب. افتح التطبيق وشوف فاضل كام على شريط البونص.");
   }
   return { title: "تارجت أورينت كيور", body: bits.join(" "), tag: "target-manual" };
 }
@@ -678,7 +678,7 @@ for (const kind of kinds) {
   for (const s of subs) {
     /* الاشتراك مكتوب فيه المنطقة اللي اتفعّل منها: كود المندوب بيسجّل منطقة
        (زي الفيوم)، وصفحة المدير بتسجّل "manager"، والتفعيل قبل الدخول "any".
-       جهاز الإدارة بياخد التحفيز بس — مفيش تقارير منطقة ولا أرقام ولا بانص. */
+       جهاز الإدارة بياخد التحفيز بس — مفيش تقارير منطقة ولا أرقام ولا بونص. */
     if (noRegionDevice(s.region) && kind !== "daily" && kind !== "daily2") continue;
     const payload = JSON.stringify(Object.assign(body(kind, p, cfg, lines, s.region), { url: "./" }));
     if (DRY) { console.log(`  [dry] ${kind} → ${s.region || "?"}: ${payload}`); sent++; sentKind++; continue; }
