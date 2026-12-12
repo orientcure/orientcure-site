@@ -20,6 +20,11 @@
     }
   }
 
+  function publishOffer(available) {
+    window.OCNotificationOffer = !!available;
+    window.dispatchEvent(new Event("oc-notification-offer"));
+  }
+
   function run() {
     var CFG = window.OC_PUSH_CONFIG || {};
 
@@ -316,6 +321,7 @@
         Notification.requestPermission()
           .then(function (perm) {
             if (perm !== "granted") {
+              if (perm === "denied") publishOffer(false);
               toast(T("مفيش مشكلة، تقدر تفعّلها في أي وقت.", "No problem, you can turn them on any time."));
               return null;
             }
@@ -323,6 +329,7 @@
               .subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(CFG.vapid) })
               .then(function (sub) { return save(sub); })
               .then(function () {
+                publishOffer(false);
                 hideCard();
                 toast(
                   T(
@@ -369,27 +376,8 @@
             var offAt = 0;
             try { offAt = Number(localStorage.getItem("oc_push_off") || 0); } catch (e) {}
             if (offAt && Date.now() - offAt < 30 * 24 * 3600 * 1000) return;
-            if (isIOS && !standalone) {
-              setCard(
-                T("فعّل إشعارات أورينت كيور", "Turn on Orient Cure notifications"),
-                T(
-                  "على الآيفون: اضغط زر المشاركة تحت، اختار «إضافة إلى الشاشة الرئيسية»، وبعدها افتح الموقع من الأيقونة الجديدة واضغط تفعيل الإشعارات.",
-                  "On iPhone: tap Share, choose Add to Home Screen, then open the site from the new icon and turn notifications on."
-                ),
-                null,
-                null
-              );
-              return;
-            }
-            setCard(
-              T("فعّل إشعارات أورينت كيور", "Turn on Orient Cure notifications"),
-              T(
-                "يوصلك بورصة الدواجن أول ما تنزل، وأي خبر جديد، والعروض والخصومات، من غير ما تفتح الموقع.",
-                "Get the poultry market board the moment it publishes, every new article, and the offers and discounts, without opening the site."
-              ),
-              T("فعّل الإشعارات", "Turn on notifications"),
-              ask
-            );
+            if (isIOS && !standalone) return;
+            publishOffer(true);
           })
           .catch(function () {});
       }
