@@ -71,7 +71,7 @@ const SLOTS = [
   { id: "daily",  from: 9,  to: 13, fam: "morning", head: "صباح الخير." },
   { id: "daily2", from: 13, to: 17, fam: "midday",  head: "نهارك سعيد." },
   { id: "daily3", from: 17, to: 21, fam: "evening", head: "مساء الخير." },
-  { id: "daily4", from: 21, to: 22, fam: "night",   head: "قبل ما تنام." },
+  { id: "daily4", from: 21, to: 22, fam: "night",   head: "تصبح على خير." },
 ];
 const SLOT_IDS = SLOTS.map((s) => s.id);
 const slotOf = (kind) => SLOTS.find((s) => s.id === kind) || null;
