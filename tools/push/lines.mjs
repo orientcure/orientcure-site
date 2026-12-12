@@ -67,6 +67,61 @@ export const LINES = [
   { id: "e12", k: "push", t: "خليها يوم حلو، وابدأ بضحكة" },
 ];
 
+/* ---------- سطور المواعيد الأربعة ----------
+   كل موعد ليه نكهته: الصبح بداية، والضهر كمّل، والعصر اقفل يومك، وبالليل
+   ارتاح. السطور قصيرة، بلهجة المناديب، ومفيش فيها وعد بفلوس مش مكتسبة ولا
+   ضغط ولا زعيق. مفيش أرقام: دي بتشتغل حتى والتارجت مقفول. */
+export const SLOT_LINES = {
+  morning: [
+    { id: "m01", k: "slot", t: "صباح الخير. أول عميل النهاردة ممكن يبقى أحسن عميل عندك" },
+    { id: "m02", k: "slot", t: "رن على اللي مكلمتوش من فترة، يمكن مستنيك" },
+    { id: "m03", k: "slot", t: "كل زيارة بتبني اسمك عند الناس، وإنت اللي بتكتبه" },
+    { id: "m04", k: "slot", t: "الفارم اللي بطيء محتاج صبر، والصبر بيرجعلك في الآخر" },
+    { id: "m05", k: "slot", t: "الصبح بركة، اطلع بدري قبل ما الحر يزيد" },
+    { id: "m06", k: "slot", t: "هانت، يوم حلو مستنيك، اطلع واعمله" },
+    { id: "m07", k: "slot", t: "قربت خالص. النهاردة خطوة، وبكرة خطوة" },
+    { id: "m08", k: "slot", t: "صباح الخير يا بطل. روق الدنيا وابدأ، والباقي هيمشي" },
+    { id: "m09", k: "slot", t: "كل صباح بيبدأ من الأول، وإنت كمان" },
+    { id: "m10", k: "slot", t: "عندك فرصة النهاردة تعمل حاجة تفتكرها بكرة" },
+  ],
+  midday: [
+    { id: "n01", k: "slot", t: "نص اليوم، شوف عملت إيه وكمّل بنفس الحماس" },
+    { id: "n02", k: "slot", t: "خد نفس وخد شاي، وبعدها زيارة كمان" },
+    { id: "n03", k: "slot", t: "اللي عملته الصبح محسوب، كمّل على كده" },
+    { id: "n04", k: "slot", t: "وقت الغدا، ارتاح شوية وبعدها ارجع أقوى" },
+    { id: "n05", k: "slot", t: "النص التاني من اليوم لسه قدامك، وفيه خير كتير" },
+    { id: "n06", k: "slot", t: "لو اليوم لخبطك، ارجع لأقرب عميل وابدأ منه" },
+    { id: "n07", k: "slot", t: "مش مهم بدأت امتى، المهم إنك لسه مكمل" },
+    { id: "n08", k: "slot", t: "هانت، نص النهار عدى والباقي في إيدك" },
+    { id: "n09", k: "slot", t: "خد بريك صغير، وارجع للشغل بدم جديد" },
+    { id: "n10", k: "slot", t: "لسه فيه وقت تعمل حاجة تفرحك" },
+  ],
+  evening: [
+    { id: "e21", k: "slot", t: "آخر ساعات اليوم، زيارة كمان وتبقى راضي" },
+    { id: "e22", k: "slot", t: "الشمس بتميل، والشغل لسه فيه خير" },
+    { id: "e23", k: "slot", t: "قفل يومك بزيارة تفتكرها" },
+    { id: "e24", k: "slot", t: "فاضل شوية نهار، استغله صح" },
+    { id: "e25", k: "slot", t: "اللي جاي أحسن، كمّل لحد آخر زيارة" },
+    { id: "e26", k: "slot", t: "مساء الخير، راجع يومك وانت مبسوط" },
+    { id: "e27", k: "slot", t: "آخر لفة على العملاء، وبعدها ارتاح" },
+    { id: "e28", k: "slot", t: "يومك بيتقفل، خليه يتقفل على حاجة حلوة" },
+    { id: "e29", k: "slot", t: "لسه فيه وقت تعمل الفرق، متسيبها لغيرك" },
+    { id: "e30", k: "slot", t: "اطلع كمان شوية، وارجع وانت مطمن" },
+  ],
+  night: [
+    { id: "g01", k: "slot", t: "قبل ما تنام، اسأل نفسك: عملت النهاردة حاجة تستاهل؟" },
+    { id: "g02", k: "slot", t: "ارتاح، بكرة يوم جديد" },
+    { id: "g03", k: "slot", t: "لو تعبان، يبقى عملت اللي عليك" },
+    { id: "g04", k: "slot", t: "سيب الشغل في الشغل، ونام مرتاح" },
+    { id: "g05", k: "slot", t: "حاسب نفسك بالراحة، وابدأ بكرة بدري" },
+    { id: "g06", k: "slot", t: "الليل للراحة، وربنا يكملها على خير" },
+    { id: "g07", k: "slot", t: "كل يوم بتقرب خطوة، نام وانت مطمن" },
+    { id: "g08", k: "slot", t: "مفيش حاجة فاتت، بكرة فرصة تانية" },
+    { id: "g09", k: "slot", t: "ارتاح كويس، الصبح محتاجك" },
+    { id: "g10", k: "slot", t: "يومك خلص، شكرًا لتعبك النهاردة" },
+  ],
+};
+
 const DAYMS = 86400000;
 
 export function ymd(p) {
@@ -110,18 +165,19 @@ export function flavourFor({ dev, day, kind, word }) {
 
 /* بيختار سطر لجهاز معين. الاختيار ثابت لنفس (اليوم، الجهاز، النوع) عشان لو
    الجوب أعاد المحاولة بعد فشل جزئي يبعت نفس السطر مش سطر تاني. */
-export function pickLine({ dev, day, kind, word, state, flavour }) {
+export function pickLine({ dev, day, kind, word, state, flavour, slot }) {
   const hist = (state && state.lines && state.lines[dev]) || [];
   const week = hist.filter((h) => h && h.id && h.day && ageDays(h.day, day) < 7);
   const used = new Set(week.map((h) => h.id));
-  const other = week.find((h) => h.day === day && h.kind !== kind);
-  const pool = LINES.filter((l) => {
-    if (l.k === "target") return !!word && (flavour === "target" || !flavour);
-    if (flavour === "target") return false;
-    return true;
-  });
-  let free = pool.filter((l) => !used.has(l.id) && (!other || other.id !== l.id));
-  if (!free.length) free = pool.filter((l) => !other || other.id !== l.id);
+  /* كل سطور اليوم نفسه ممنوعة على أي موعد تاني في نفس اليوم: أربع رسائل
+     في اليوم ممنوع يكون فيهم سطر متكرر. */
+  const today = new Set(week.filter((h) => h.day === day).map((h) => h.id));
+  const slotPool = (slot && SLOT_LINES[slot]) || null;
+  const pool = flavour === "target" && word
+    ? LINES.filter((l) => l.k === "target")
+    : slotPool || LINES.filter((l) => l.k !== "target");
+  let free = pool.filter((l) => !used.has(l.id) && !today.has(l.id));
+  if (!free.length) free = pool.filter((l) => !today.has(l.id));
   if (!free.length) free = pool;
   return free[hashStr(`${day}|${dev}|${kind}`) % free.length];
 }

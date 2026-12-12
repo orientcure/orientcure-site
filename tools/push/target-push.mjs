@@ -54,13 +54,27 @@ function dueKinds(p, state) {
      ده تقرير للإدارة مش رسالة تحفيزية للمندوبين. */
   if (p.h === 21 && p.d === daysInMonth(p.y, p.m) && state.mgrreport !== month) out.push("mgrreport");
   if (p.wd === 5) return out;                       /* الجمعة: مفيش رسائل مناديب */
-  if (p.h >= 9 && p.h < 14 && state.daily !== day) out.push("daily");
-  if (p.h >= 14 && p.h < 21 && state.daily2 !== day) out.push("daily2");
+  /* التقارير الأول، عشان لو تقرير طلع في نفس ساعة موعد تحفيز، الموعد يعرف
+     ويسيب مكانه للتقرير بدل ما الجهاز ياخد رسالتين ورا بعض. */
   if (p.h === 21 && p.wd === 4 && state.weekly !== day) out.push("weekly");
-  if (p.h >= 9 && p.h < 14 && p.d === 1 && state.monthly !== month) out.push("monthly");
+  if (p.h >= 9 && p.h < 13 && p.d === 1 && state.monthly !== month) out.push("monthly");
+  for (const sl of SLOTS) if (p.h >= sl.from && p.h < sl.to && state[sl.id] !== day) out.push(sl.id);
   return out;
 }
 function daysInMonth(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+
+/* ---------- مواعيد الرسائل ----------
+   أربع رسائل في اليوم، وكل واحدة ليها علمها في push-state (daily/daily2/
+   daily3/daily4). نافذة كل موعد بتقعد لحد الموعد اللي بعده، فالجوب اللي
+   يتأخر بيبعت الرسالة متأخرة بدل ما تضيع، والعلم بيمنع التكرار. */
+const SLOTS = [
+  { id: "daily",  from: 9,  to: 13, fam: "morning", head: "صباح الخير." },
+  { id: "daily2", from: 13, to: 17, fam: "midday",  head: "نهارك سعيد." },
+  { id: "daily3", from: 17, to: 21, fam: "evening", head: "مساء الخير." },
+  { id: "daily4", from: 21, to: 22, fam: "night",   head: "قبل ما تنام." },
+];
+const SLOT_IDS = SLOTS.map((s) => s.id);
+const slotOf = (kind) => SLOTS.find((s) => s.id === kind) || null;
 
 /* ---------- محتوى الرسائل ---------- */
 /* سطور التحفيز في tools/push/lines.mjs: ٣٦ سطر على تلات نكهات، ومعاها
@@ -132,25 +146,27 @@ function noRegionDevice(rid) { return !rid || rid === "manager" || rid === "any"
 
 function body(kind, p, cfg, lines, rid, dev) {
   const st = noRegionDevice(rid) ? null : lines[rid];
-  const head = kind === "weekly" ? "تقرير الأسبوع" : kind === "monthly" ? "تقرير الشهر" : kind === "daily2" ? "مساء الخير" : "صباح الخير";
+  const slot = slotOf(kind);
+  const head = kind === "weekly" ? "تقرير الأسبوع" : kind === "monthly" ? "تقرير الشهر" : slot ? slot.head : "صباح الخير";
   const bits = [head];
   if (st) {
-    if (kind === "daily" || kind === "daily2") bits.push(`${mLabel(st.m)}: ${st.pct}% من التارجت، فاضل ${st.left} وحدة.`);
+    /* الرقم مرة واحدة في اليوم (رسالة الصبح) عشان مايتكررش أربع مرات. */
+    if (kind === "daily") bits.push(`${mLabel(st.m)}: ${st.pct}% من التارجت، فاضل ${st.left} وحدة.`);
     if (kind === "weekly") bits.push(`قفلت الأسبوع على ${st.pct}% من التارجت${st.pct < 100 ? ` · فاضل ${st.left} وحدة` : " · كده تمام"}.`);
     if (kind === "monthly") bits.push(`الشهر بدأ. أسبوعك ${st.pct}% من تارجت الأسبوع.`);
   }
   /* سطر التحفيز لكل الأجهزة. جهاز المندوب بياخد الرقم اللي فاضله هو، وجهاز
      صفحة المدير بياخد كلام من غير أي رقم. */
   let line = null;
-  if (kind === "daily" || kind === "daily2") {
+  if (slot) {
     const day = ymd(p);
     const word = st ? leftWord(st.pct) : null;
-    line = pickLine({ dev, day, kind, word, state, flavour: flavourFor({ dev, day, kind, word }) });
+    line = pickLine({ dev, day, kind, word, state, slot: slot.fam, flavour: kind === "daily" ? flavourFor({ dev, day, kind, word }) : null });
     bits.push(fillLine(line, word) + ".");
   }
-  /* تذكير البونص في الرسالتين. الشريحة بالأرقام في شريط البونص جوه التطبيق،
-     لأن الراتب والبونص مشفرين بكود كل منطقة ومحدش بيقراهم غير صاحبها. */
-  if (!noRegionDevice(rid) && (kind === "daily" || kind === "daily2")) {
+  /* تذكير البونص مرة واحدة في اليوم (رسالة الصبح). الشريحة بالأرقام في شريط
+     البونص جوه التطبيق، لأن الراتب والبونص مشفرين بكود كل منطقة. */
+  if (!noRegionDevice(rid) && kind === "daily") {
     bits.push("افتكر البونص: كل ما التحصيل يزيد، الشريحة اللي بعدها بتبقى أقرب. افتح التطبيق وشوف فاضل كام على شريط البونص.");
   }
   return { title: "تارجت أورينت كيور", body: bits.join(" "), tag: `target-${kind}`, line, figures: !!st };
@@ -453,7 +469,9 @@ async function dropSub(token, id) {
 /* ---------- التشغيل ---------- */
 const now = FAKE ? new Date(`${FAKE}:00+02:00`) : new Date();
 const p = cairoParts(now);
-let state = { daily: "", daily2: "", weekly: "", monthly: "", mgrreport: "", lines: {} };
+const dayKey = ymd(p);
+const monthStamp = `${p.y}-${String(p.m).padStart(2, "0")}`;
+let state = { daily: "", daily2: "", daily3: "", daily4: "", weekly: "", monthly: "", mgrreport: "", lines: {} };
 try { state = Object.assign(state, JSON.parse(fs.readFileSync(STATE, "utf8"))); } catch (e) {}
 const kinds = dueKinds(p, state);
 
@@ -469,7 +487,7 @@ if (argv.includes("--preview")) {
   demo[rid] = { m: 0, pct: 60, left: 12.5 };
   const pv = { y: 2026, m: 12, d: 12, h: 9, wd: 6 };
   for (const [dev, rg] of [["demo-rep", rid], ["demo-manager", "manager"]]) {
-    for (const k of ["daily", "daily2"]) {
+    for (const k of SLOT_IDS) {
       const b = body(k, pv, cfgP, demo, rg, dev);
       console.log(`\n[${k} · ${rg} · ${b.line ? b.line.id : "-"}]\n${b.body}`);
     }
@@ -768,11 +786,19 @@ for (const kind of kinds) {
     state.mgrreport = `${p.y}-${String(p.m).padStart(2, "0")}`;
     continue;
   }
+  /* تقرير الأسبوع (الخميس 21:00) أو تقرير الشهر (أول الشهر 09:00) اللي طلع
+     فعلًا في الساعة دي بياخد مكان رسالة التحفيز، عشان الجهاز ماياخدش
+     رسالتين ورا بعض. لو التقرير اتخطى (مفيش أرقام) الموعد بيشتغل عادي. */
+  if ((kind === "daily4" && state.weekly === dayKey) || (kind === "daily" && p.d === 1 && state.monthly === monthStamp)) {
+    state[kind] = dayKey;
+    console.log(`target-push: ${kind} اتخطى، التقرير طلع في نفس الساعة`);
+    continue;
+  }
   for (const s of subs) {
     /* الاشتراك مكتوب فيه المنطقة اللي اتفعّل منها: كود المندوب بيسجّل منطقة
        (زي الفيوم)، وصفحة المدير بتسجّل "manager"، والتفعيل قبل الدخول "any".
        جهاز الإدارة بياخد التحفيز بس — مفيش تقارير منطقة ولا أرقام ولا بونص. */
-    if (noRegionDevice(s.region) && kind !== "daily" && kind !== "daily2") continue;
+    if (noRegionDevice(s.region) && !slotOf(kind)) continue;
     const built = body(kind, p, cfg, lines, s.region, s.id);
     /* تقرير من غير أرقام = عنوان لوحده، وده مش تقرير. مبنبعتهوش خالص،
        وعلم اليوم مابيتقدمش، فلو الأرقام رجعت في نفس الساعة الرسالة تطلع. */
@@ -792,12 +818,10 @@ for (const kind of kinds) {
       else console.log(`  ! ${s.region || "?"} ${e.statusCode || e.message}`);
     }
   }
-  const day = `${p.y}-${String(p.m).padStart(2, "0")}-${String(p.d).padStart(2, "0")}`;
   if (!sentKind) { console.log(`target-push: ${kind} مستحق بس مفيش رسالة طلعت`); continue; }
-  if (kind === "daily") state.daily = day;
-  if (kind === "daily2") state.daily2 = day;
-  if (kind === "weekly") state.weekly = day;
-  if (kind === "monthly") state.monthly = `${p.y}-${String(p.m).padStart(2, "0")}`;
+  if (slotOf(kind)) state[kind] = dayKey;
+  if (kind === "weekly") state.weekly = dayKey;
+  if (kind === "monthly") state.monthly = monthStamp;
 }
 
 if (DRY) { console.log(`target-push: [dry] ${sent} رسالة، ${dropped} مشترك اتشال`); process.exit(0); }
