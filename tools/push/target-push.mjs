@@ -153,7 +153,7 @@ function body(kind, p, cfg, lines, rid, dev) {
   if (!noRegionDevice(rid) && (kind === "daily" || kind === "daily2")) {
     bits.push("افتكر البونص: كل ما التحصيل يزيد، الشريحة اللي بعدها بتبقى أقرب. افتح التطبيق وشوف فاضل كام على شريط البونص.");
   }
-  return { title: "تارجت أورينت كيور", body: bits.join(" "), tag: `target-${kind}`, line };
+  return { title: "تارجت أورينت كيور", body: bits.join(" "), tag: `target-${kind}`, line, figures: !!st };
 }
 
 /* رسالة تحفيزية بتتبعت يدوي لما المدير يطلبها. نفس قاعدة الجلسة: جهاز
@@ -774,6 +774,12 @@ for (const kind of kinds) {
        جهاز الإدارة بياخد التحفيز بس — مفيش تقارير منطقة ولا أرقام ولا بونص. */
     if (noRegionDevice(s.region) && kind !== "daily" && kind !== "daily2") continue;
     const built = body(kind, p, cfg, lines, s.region, s.id);
+    /* تقرير من غير أرقام = عنوان لوحده، وده مش تقرير. مبنبعتهوش خالص،
+       وعلم اليوم مابيتقدمش، فلو الأرقام رجعت في نفس الساعة الرسالة تطلع. */
+    if ((kind === "weekly" || kind === "monthly") && !built.figures) {
+      console.log(`target-push: ${kind} → ${s.region || "?"} من غير أرقام، مفيش إرسال`);
+      continue;
+    }
     const payload = JSON.stringify({ title: built.title, body: built.body, tag: built.tag, url: "./" });
     if (DRY) { console.log(`  [dry] ${kind} → ${s.region || "?"} · ${built.line ? built.line.id : "بدون سطر"}: ${payload}`); sent++; sentKind++; continue; }
     try {
