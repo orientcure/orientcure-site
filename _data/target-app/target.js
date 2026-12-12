@@ -825,9 +825,17 @@
     "الفرق بين اللي بيوصل واللي لأ هو المتابعة اليومية."
   ];
 
-  /* رسايل النهارده: نسختين في اليوم (9 الصبح و2 العصر). الاتنين فيهم تذكير
-     بالبونص على أرقام المندوب نفسه، والاتنين بيظهروا جوه التطبيق مش بس إشعار. */
-  function msgSlot() { return hourNow() >= 14 ? 1 : 0; }
+  /* رسايل النهارده: أربع مرات في اليوم (٩ الصبح، ١ الضهر، ٥ العصر، ٩ بالليل)،
+     والرسالة اللي بتوصل بتفضل ظاهرة جوه التطبيق مش بس إشعار. */
+  function msgSlot() { return hourNow() >= 13 ? 1 : 0; }
+  function msgSlotLabel() {
+    var h = hourNow();
+    if (h < 13) return "9 الصبح";
+    if (h < 17) return "1 الضهر";
+    if (h < 21) return "5 العصر";
+    return "9 بالليل";
+  }
+  var MSG_SCHEDULE = "الرسايل بتيجي 9 الصبح و1 الضهر و5 العصر و9 بالليل، السبت–الخميس.";
   function dailyText(regionId, months, cm, slot) {
     slot = slot ? 1 : 0;
     var total = regionTotal(regionId);
@@ -1082,13 +1090,13 @@
       if (!isFriday() && hourNow() >= 9) {
         var mslot = msgSlot();
         html += '<div class="tg-msg">' +
-          '<div class="tg-msg__k">' + ic("calendar", 13) + ' رسالة النهارده · ' + (mslot ? "2 العصر" : "9 الصبح") + '</div>' +
+          '<div class="tg-msg__k">' + ic("calendar", 13) + ' رسالة النهارده · ' + msgSlotLabel() + '</div>' +
           '<p class="tg-msg__t">' + esc(dailyText(regionId, months, cm, mslot)) + '</p>' +
-          (mslot ? "" : '<p class="tg-msg__n">الرسالة التانية الساعة 2 العصر.</p>') +
+          '<p class="tg-msg__n">' + MSG_SCHEDULE + '</p>' +
         '</div>';
       } else if (!isFriday()) {
         html += '<div class="tg-msg"><div class="tg-msg__k">رسالة النهارده</div>' +
-          '<p class="tg-msg__n">الرسايل بتيجي 9 الصبح و2 العصر أيام العمل.</p></div>';
+          '<p class="tg-msg__n">' + MSG_SCHEDULE + '</p></div>';
       }
     }
 
