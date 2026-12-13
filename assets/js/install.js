@@ -121,37 +121,98 @@
     });
     window.addEventListener("appinstalled", markInstalled);
     window.addEventListener("oc-notification-offer", updateOffer);
+    window.addEventListener("oc-push-state", updateOffer);
     if (standalone) buildInvite();
+
+    /* Entry prompt settings. The large prompt appears on the first page of a
+       visit, and a bar follows on every page until the visitor has both turned
+       notifications on and installed the app.
+       marketStripOnly:true keeps the price board readable the moment it opens:
+       on /market/ pages the bar appears instead of the large prompt, because
+       covering the numbers is the one thing Mostafa's own customers come for. */
+    var ENTRY = { marketStripOnly: false };
+    var stripClosedHere = false;
+
+    function pushState() {
+      var st = window.OCPushState || {};
+      var supported = st.supported !== false && !!window.OCPush;
+      var denied = st.denied === true || (typeof Notification !== "undefined" && Notification.permission === "denied");
+      return { subscribed: st.subscribed === true, supported: supported, denied: denied };
+    }
+
+    /* "This visit" is one session of browsing. The dismissal is remembered only
+       for the current tab and only while the person keeps moving inside the
+       site: coming back from another site, a new tab, or a return after a long
+       idle gap counts as a new visit, and the prompt appears again. */
+    var DISMISS_KEY = "oc-welcome-dismissed";
+    var VISIT_GAP_MS = 30 * 60 * 1000;
+
+    function dismissedThisVisit() {
+      if (consumed) return true;
+      var raw = null;
+      try { raw = sessionStorage.getItem(DISMISS_KEY); } catch (e) {}
+      if (!raw) return false;
+      var at = parseInt(raw, 10) || 0;
+      var ref = document.referrer || "";
+      var fromOutside = ref ? ref.indexOf(location.origin) !== 0 : true;
+      if (fromOutside || !at || Date.now() - at > VISIT_GAP_MS) {
+        try { sessionStorage.removeItem(DISMISS_KEY); } catch (e) {}
+        return false;
+      }
+      try { sessionStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (e) {}
+      return true;
+    }
 
     function updateOffer() {
       if (document.hidden || !document.body) return;
-      var dismissed = consumed;
-      try { dismissed = dismissed || sessionStorage.getItem("oc-welcome-dismissed") === "1"; } catch (e) {}
-      var push = window.OCNotificationOffer === true && window.OCPush && Notification.permission !== "denied";
-      var manual = isIOSBrowser && !installed;
-      var install = !installed && (deferred || manual);
-      updateStrip(dismissed, push, install);
-      if (dismissed || (!push && !install)) {
+      var dismissed = dismissedThisVisit();
+
+      var st = pushState();
+      /* On an iPhone browser notifications cannot be turned on at all until the
+         app is installed, so there the prompt asks for install only. */
+      var needNotify = !st.subscribed && st.supported && !st.denied && !(isIOSBrowser && !installed);
+      var canInstall = !installed && (!!deferred || isIOSBrowser);
+      var anythingLeft = !st.subscribed || !installed;
+      var stripOnly = ENTRY.marketStripOnly && /\/market\//.test(location.pathname);
+      var showModal = !dismissed && !stripOnly && anythingLeft && (needNotify || canInstall);
+
+      updateStrip(!showModal && anythingLeft && (dismissed || stripOnly), needNotify, canInstall, st.denied && !st.subscribed);
+
+      if (!showModal) {
         if (currentOffer && currentOffer.open) currentOffer.close();
         return;
       }
       if (!currentOffer) currentOffer = makeOffer();
       if (!currentOffer) return;
-      currentOffer.querySelector("[data-notify]").hidden = !push;
-      currentOffer.querySelector("[data-install]").hidden = !install;
+      var notifyBtn = currentOffer.querySelector("[data-notify]");
+      var installBtn = currentOffer.querySelector("[data-install]");
+      notifyBtn.hidden = !needNotify;
+      installBtn.hidden = !canInstall;
+      /* iPhone: install comes first, because notifications only exist for an
+         installed app there. Everywhere else notifications lead. */
+      var first = isIOSBrowser ? installBtn : notifyBtn;
+      var second = isIOSBrowser ? notifyBtn : installBtn;
+      if (isIOSBrowser) {
+        installBtn.className = "oc-entry-enable";
+        notifyBtn.className = "oc-entry-install";
+      }
+      currentOffer.querySelector(".oc-entry-actions").appendChild(first);
+      currentOffer.querySelector(".oc-entry-actions").appendChild(second);
       currentOffer.querySelector("[data-description]").textContent = AR ?
-        (push ? "فعّل الإشعارات عشان توصلك أسعار بورصة الدواجن والأخبار والعروض." :
-          (manual ? "ثبّت أورينت كيور من قائمة المشاركة. بعد التثبيت، افتح التطبيق من الشاشة الرئيسية لتفعيل الإشعارات إذا كان جهازك يدعمها." : "افتح بورصة الدواجن والأخبار والمنتجات من أيقونة أورينت كيور على جهازك.")) :
-        (push ? "Get poultry market updates, news and offers with notifications." :
-          (manual ? "Install Orient Cure from the Share menu. Then open it from your Home Screen to turn on notifications if supported." : "Open the poultry market, news and products from the Orient Cure icon on your device."));
+        (isIOSBrowser && !installed ? "ثبّت أورينت كيور من زر المشاركة، وبعدها فعّل الإشعارات من الأيقونة على الشاشة الرئيسية."
+          : (needNotify ? "فعّل الإشعارات عشان توصلك أسعار بورصة الدواجن والأخبار والعروض أول بأول."
+            : "ثبّت أورينت كيور عشان تفتح البورصة والأسعار من غير ما تدوّر على الموقع.")) :
+        (isIOSBrowser && !installed ? "Install Orient Cure from the Share menu, then turn notifications on from the icon on your Home Screen."
+          : (needNotify ? "Turn on notifications to get poultry prices, news and offers as they happen."
+            : "Install Orient Cure so the market and prices are one tap away."));
       if (!currentOffer.open) {
         currentOffer.showModal();
         document.documentElement.classList.add("oc-entry-lock");
       }
     }
 
-    function updateStrip(dismissed, push, install) {
-      if (!dismissed || (!push && !install)) {
+    function updateStrip(show, notify, install, blocked) {
+      if (!show) {
         if (strip) strip.hidden = true;
         return;
       }
@@ -162,8 +223,10 @@
         strip.className = "oc-entry-strip";
         strip.setAttribute("role", "group");
         strip.setAttribute("aria-label", AR ? "خيارات أورينت كيور" : "Orient Cure options");
-        strip.innerHTML = '<button type="button" data-strip-notify>' + (AR ? 'فعّل الإشعارات' : 'Turn on notifications') + '</button>' +
+        strip.innerHTML = '<span class="oc-entry-strip__text">' + (AR ? "خليك متابع:" : "Stay updated:") + '</span>' +
+          '<button type="button" data-strip-notify>' + (AR ? 'فعّل الإشعارات' : 'Turn on notifications') + '</button>' +
           '<button type="button" data-strip-install>' + (AR ? 'ثبّت التطبيق' : 'Install the app') + '</button>' +
+          '<button type="button" class="oc-entry-strip__x" data-strip-close aria-label="' + (AR ? 'إغلاق الشريط' : 'Close this bar') + '">×</button>' +
           '<p data-strip-help hidden role="status"></p>';
         strip.querySelector("[data-strip-notify]").onclick = function () { window.OCPush.enable(); };
         strip.querySelector("[data-strip-install]").onclick = function () {
@@ -172,15 +235,17 @@
           tip.hidden = !tip.hidden;
           tip.textContent = AR ? "من زر المشاركة، اختار «إضافة إلى الشاشة الرئيسية»." : "From the Share menu, choose Add to Home Screen.";
         };
+        strip.querySelector("[data-strip-close]").onclick = function () { stripClosedHere = true; strip.hidden = true; };
         var css = document.createElement("style");
-        css.textContent = ".oc-entry-strip{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 12px;background:#e9f3ed;color:#0c4939;border-bottom:1px solid #bfdbcd;flex-wrap:wrap}.oc-entry-strip[hidden],.oc-entry-strip [hidden]{display:none!important}.oc-entry-strip button{min-height:44px;padding:3px 12px;background:#fff;border:1px solid #a3c5b5;border-radius:9px;color:#0c4939;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.oc-entry-strip button[data-strip-notify]{background:#0c5744;color:#fff;border-color:#0c5744}.oc-entry-strip p{flex-basis:100%;text-align:center;margin:0 0 4px;font-size:13px}";
+        css.textContent = ".oc-entry-strip{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 10px;background:#e9f3ed;color:#0c4939;border-bottom:1px solid #bfdbcd;flex-wrap:wrap}.oc-entry-strip[hidden],.oc-entry-strip [hidden]{display:none!important}.oc-entry-strip__text{font-size:13px;font-weight:700}.oc-entry-strip button{min-height:44px;padding:3px 12px;background:#fff;border:1px solid #a3c5b5;border-radius:9px;color:#0c4939;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.oc-entry-strip button[data-strip-notify]{background:#0c5744;color:#fff;border-color:#0c5744}.oc-entry-strip__x{background:transparent!important;border:0!important;font-size:17px!important;line-height:1!important;min-height:36px!important;padding:0 6px!important}.oc-entry-strip p{flex-basis:100%;text-align:center;margin:0 0 4px;font-size:13px}";
         document.head.appendChild(css);
         head.insertAdjacentElement("afterend", strip);
       }
-      strip.hidden = false;
-      strip.querySelector("[data-strip-notify]").hidden = !push;
+      strip.hidden = stripClosedHere;
+      strip.querySelector("[data-strip-notify]").hidden = !notify;
       strip.querySelector("[data-strip-install]").hidden = !install;
       if (!install) strip.querySelector("[data-strip-help]").hidden = true;
+      if (blocked && !notify && !install) strip.hidden = true;
     }
 
     function makeOffer() {
@@ -216,7 +281,7 @@
         '</div>';
       function dismiss() {
         consumed = true;
-        try { sessionStorage.setItem("oc-welcome-dismissed", "1"); } catch (e) {}
+        try { sessionStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (e) {}
         d.close();
         updateOffer();
       }
