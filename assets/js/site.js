@@ -1413,7 +1413,7 @@
       if (window.__ocPushLoaded) return;
       window.__ocPushLoaded = true;
       var p = document.createElement("script");
-      p.src = ROOT + "assets/js/push.js?v=692f942d";
+      p.src = ROOT + "assets/js/push.js?v=39d84c3e";
       p.defer = true;
       p.onerror = function () {};
       (document.head || document.documentElement).appendChild(p);
