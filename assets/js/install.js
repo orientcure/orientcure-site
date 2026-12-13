@@ -171,7 +171,10 @@
       /* On an iPhone browser notifications cannot be turned on at all until the
          app is installed, so there the prompt asks for install only. */
       var needNotify = !st.subscribed && st.supported && !st.denied && !(isIOSBrowser && !installed);
-      var canInstall = !installed && (!!deferred || isIOSBrowser);
+      /* Always offered while the app is not installed, so the prompt looks the
+         same on every page. Where the browser has no native install dialog the
+         tap shows the manual steps instead of doing nothing. */
+      var canInstall = !installed;
       var anythingLeft = !st.subscribed || !installed;
       var stripOnly = ENTRY.marketStripOnly && /\/market\//.test(location.pathname);
       /* Two dead ends are never rendered: someone whose browser already blocks
@@ -287,9 +290,11 @@
       d.querySelector("[data-notify]").onclick = function () { window.OCPush.enable(); };
       d.querySelector("[data-install]").onclick = function () {
         if (deferred) { promptInstall(); return; }
-        d.querySelector("[data-description]").textContent = AR ?
+        d.querySelector("[data-description]").textContent = isIOSBrowser ? (AR ?
           "اضغط «مشاركة»، ثم «إضافة إلى الشاشة الرئيسية». بعد التثبيت، افتح التطبيق من الأيقونة لتفعيل الإشعارات إذا كانت مدعومة." :
-          "Tap Share, then Add to Home Screen. Open the app from its icon to turn on notifications if supported.";
+          "Tap Share, then Add to Home Screen. Open the app from its icon to turn on notifications if supported.") : (AR ?
+          "من قائمة المتصفح (⋮) اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»." :
+          "From the browser menu (⋮) choose Install app or Add to Home screen.");
       };
       document.body.appendChild(d);
       return d;
