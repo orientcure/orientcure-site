@@ -25,6 +25,18 @@
     window.dispatchEvent(new Event("oc-notification-offer"));
   }
 
+  /* The entry prompt needs to know whether this visitor is already covered,
+     not only whether we can ask again. Kept separate from publishOffer so the
+     older call sites keep working unchanged. */
+  function publishState(subscribed) {
+    window.OCPushState = {
+      subscribed: !!subscribed,
+      supported: "Notification" in window && "serviceWorker" in navigator && "PushManager" in window,
+      denied: "Notification" in window && Notification.permission === "denied"
+    };
+    window.dispatchEvent(new Event("oc-push-state"));
+  }
+
   function run() {
     var CFG = window.OC_PUSH_CONFIG || {};
 
@@ -321,7 +333,7 @@
         Notification.requestPermission()
           .then(function (perm) {
             if (perm !== "granted") {
-              if (perm === "denied") publishOffer(false);
+              if (perm === "denied") { publishOffer(false); publishState(false); }
               toast(T("مفيش مشكلة، تقدر تفعّلها في أي وقت.", "No problem, you can turn them on any time."));
               return null;
             }
@@ -330,6 +342,7 @@
               .then(function (sub) { return save(sub); })
               .then(function () {
                 publishOffer(false);
+                publishState(true);
                 hideCard();
                 toast(
                   T(
@@ -354,6 +367,7 @@
             return forget(ep).then(function () { return sub.unsubscribe(); });
           })
           .then(function () {
+            publishState(false);
             toast(T("الإشعارات متوقفة.", "Notifications are off."));
           })
           .catch(function () {});
@@ -369,6 +383,7 @@
           })
           .then(function (sub) {
             var on = sub && Notification.permission === "granted";
+            publishState(on);
             if (on) return;
             /* Already answered no in the browser: asking again is pointless and
                the prompt cannot even be shown. */
