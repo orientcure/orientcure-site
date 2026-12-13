@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T06:02:00+02:00",
+  "updated_at": "2026-12-13T18:02:00+02:00",
   "currency": "EGP",
   "note_ar": "الأسعار استرشادية. وكل رقم إما متوسط أسعار منشورة من أكثر من مصدر سوق، وإما نطاق سعري كما نشره المصدر. تُقرأ المصادر وتُحدَّث الأسعار مرتين يوميًا، والوقت أعلى الجدول هو وقت آخر قراءة. وتظهر عبارة «لم يتم التحديث» إذا لم يتوفر سعر من المصادر.",
   "note_en": "Prices are indicative. Each figure is either a market average of published prices from more than one source, or a price range as the source published it. The sources are read and the board is updated twice a day, and the time above the table is when they were last read. \"Not updated\" appears where no price is available from the sources.",
@@ -18,14 +18,14 @@
           "group_ar": null,
           "group_en": null,
           "farm": "108 - 110",
-          "consumer": "120 - 128",
-          "farm_source": "القاهرة مباشر 108-110، المصري اليوم 110",
-          "consumer_source": "المصري اليوم 120، القاهرة مباشر 122-128",
+          "consumer": "120 - 135",
+          "farm_source": "الوطن 108-110، اليوم السابع 108، تفصيلة 110، القاهرة مباشر 108-110",
+          "consumer_source": "تفصيلة 120، المصري اليوم 120، القاهرة مباشر 122-128، الوطن 120-135",
           "price": "108 - 110",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-13T06:02:00+02:00",
-          "consumer_note": "أُسقطت 144 من المصري اليوم: أعلى من كل قراءات اليوم ومن مصدر واحد، كما في الأيام السابقة"
+          "published_at": "2026-12-13T18:02:00+02:00",
+          "consumer_note": "أُسقطت 144 من المصري اليوم كما في الأيام السابقة: أعلى من كل قراءات اليوم ومن مصدر واحد"
         },
         {
           "id": "eggs-red",
@@ -33,15 +33,15 @@
           "en": "Red eggs",
           "group_ar": null,
           "group_en": null,
-          "farm": "118.5 - 120",
-          "consumer": "130",
-          "farm_source": "القاهرة مباشر 118.5-120، المصري اليوم 120",
-          "consumer_source": "المصري اليوم 130",
-          "price": "118.5 - 120",
+          "farm": "118 - 120",
+          "consumer": "125 - 135",
+          "farm_source": "الوطن 118-120، اليوم السابع 120، تفصيلة 120",
+          "consumer_source": "تفصيلة 130، المصري اليوم 130، الوطن 125-135",
+          "price": "118 - 120",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-13T06:02:00+02:00",
-          "consumer_note": "أُسقطت 150 من المصري اليوم للسبب نفسه؛ وقراءة تجزئة واحدة منشورة اليوم"
+          "published_at": "2026-12-13T18:02:00+02:00",
+          "consumer_note": "أُسقطت 150 من المصري اليوم للسبب نفسه"
         }
       ],
       "dual": true,
@@ -62,13 +62,13 @@
           "group_en": "Chicken",
           "farm": "65 - 66",
           "consumer": "75 - 76",
-          "farm_source": "القاهرة مباشر 65-66، المصري اليوم 65-66 و66 (مقالان)",
-          "consumer_source": "القاهرة مباشر 75-76، المصري اليوم 75-76 و76",
+          "farm_source": "القاهرة مباشر 65-66، اليوم السابع 65-66، جريدة المال 65-66، المصري اليوم 66",
+          "consumer_source": "القاهرة مباشر 75-76، المصري اليوم 76",
           "price": "65 - 66",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-13T06:02:00+02:00",
-          "consumer_note": ""
+          "published_at": "2026-12-13T18:02:00+02:00",
+          "consumer_note": "أُسقط 80-85 من جريدة المال: نطاق «باختلاف المنطقة» ونصه مكرر كل يوم، وليس متوسطًا وطنيًا"
         },
         {
           "id": "meat-baladi",
@@ -76,15 +76,15 @@
           "en": "Baladi chicken",
           "group_ar": "دجاج",
           "group_en": "Chicken",
-          "farm": "96",
+          "farm": "96 - 97",
           "consumer": "106",
-          "farm_source": "المصري اليوم 96",
+          "farm_source": "المصري اليوم 96، القاهرة مباشر 97",
           "consumer_source": "المصري اليوم 106",
-          "price": "96",
+          "price": "96 - 97",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-13T06:02:00+02:00",
-          "consumer_note": "قراءة واحدة منشورة اليوم (المصري اليوم)"
+          "published_at": "2026-12-13T18:02:00+02:00",
+          "consumer_note": "قراءة تجزئة واحدة منشورة اليوم؛ وأُسقط «110» من جريدة المال لأنه مكرر حرفيًا في الجملة نفسها"
         },
         {
           "id": "meat-sasso",
@@ -94,13 +94,13 @@
           "group_en": "Chicken",
           "farm": "86 - 91",
           "consumer": "96 - 101",
-          "farm_source": "القاهرة مباشر 90-91، المصري اليوم 90-91 في مقال و86 في آخر",
-          "consumer_source": "القاهرة مباشر 100-101، المصري اليوم 100-101 و96",
+          "farm_source": "اليوم السابع 90-91، القاهرة مباشر 90-91، المصري اليوم 86",
+          "consumer_source": "القاهرة مباشر 100-101، المصري اليوم 96",
           "price": "86 - 91",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-13T06:02:00+02:00",
-          "consumer_note": "المصري اليوم تنشر 86 في مقال و90-91 في آخر اليوم نفسه؛ نُشر النطاق بلا متوسط"
+          "published_at": "2026-12-13T18:02:00+02:00",
+          "consumer_note": "المصري اليوم تنشر 86 مقابل 90-91 عند اليوم السابع والقاهرة مباشر؛ نُشر النطاق بلا متوسط"
         },
         {
           "id": "meat-razi",
@@ -126,12 +126,12 @@
           "group_en": "Chicken",
           "farm": "52 - 63",
           "consumer": "65 - 73",
-          "farm_source": "القاهرة مباشر 52، المصري اليوم 63",
+          "farm_source": "اليوم السابع 52، القاهرة مباشر 52، المصري اليوم 63",
           "consumer_source": "القاهرة مباشر 65-68، المصري اليوم 73",
           "price": "52 - 63",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-13T06:02:00+02:00",
+          "published_at": "2026-12-13T18:02:00+02:00",
           "consumer_note": "قراءة واحدة منشورة اليوم (المصري اليوم)"
         },
         {
@@ -356,12 +356,12 @@
           "group_en": "Chicken",
           "farm": "15 - 24",
           "consumer": null,
-          "farm_source": "البوابة نيوز 15-24 معلن الشركات، القاهرة مباشر 17-22",
+          "farm_source": "اليوم السابع 15-24 معلن الشركات، البوابة نيوز 15-24",
           "consumer_source": "",
           "price": "15 - 24",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-12T17:53:00+02:00",
+          "published_at": "2026-12-13T18:02:00+02:00",
           "consumer_note": "قائمة الشركات 15-24 اليوم؛ القاهرة مباشر تنشر 17-22"
         },
         {
@@ -370,14 +370,15 @@
           "en": "Broiler chicks (flocks)",
           "group_ar": "دجاج",
           "group_en": "Chicken",
-          "farm": "8 - 8.5",
+          "farm": "9.5",
           "consumer": null,
-          "farm_source": "البوابة نيوز 8-8.5",
+          "farm_source": "اليوم السابع 9.5",
           "consumer_source": "",
-          "price": "8 - 8.5",
+          "price": "9.5",
           "avg": false,
           "card": false,
-          "published_at": "2026-12-12T17:53:00+02:00"
+          "published_at": "2026-12-13T18:02:00+02:00",
+          "consumer_note": "ارتفع من 8-8.5 أمس (البوابة نيوز) إلى 9.5 عند اليوم السابع اليوم"
         },
         {
           "id": "chick-ahali",
