@@ -268,25 +268,36 @@
         ".oc-entry-offer [hidden]{display:none!important}" +
         ".oc-entry-offer button{font:inherit;cursor:pointer;min-height:48px}" +
         ".oc-entry-offer button:focus-visible{outline:3px solid #a17536;outline-offset:3px}" +
+        ".oc-entry-close:focus-visible{outline:none!important;opacity:.55}" +
         ".oc-entry-mark{margin-inline:auto;width:50px;height:50px;display:grid;place-items:center;background:#e7f3eb;border-radius:15px;color:#145644;margin-block-end:14px}" +
         ".oc-entry-offer h2{font-size:24px;line-height:1.35;margin:0 0 8px;color:#092f26}" +
         ".oc-entry-offer p{font-size:15px;margin:0 0 18px;color:#38564e}" +
         ".oc-entry-actions{display:grid;gap:9px}" +
+        ".oc-entry-close{position:absolute;inset-block-start:4px;right:4px;width:44px;height:44px;min-height:44px;display:grid;place-items:center;padding:0;border:0;background:transparent;color:#0f3f34;opacity:.22;font-size:11px!important;line-height:1!important}" +
+        ".oc-entry-close:hover,.oc-entry-close:focus-visible{opacity:.55}" +
         ".oc-entry-actions button{border-radius:12px;padding:8px 14px;font-weight:700}" +
         ".oc-entry-enable{background:#0c5744;border:1px solid #0c5744;color:#fff}" +
         ".oc-entry-install{background:#f3f8f5;border:1px solid #97b8a8;color:#0e513f}";
       document.head.appendChild(style);
-      d.innerHTML =         '<span class="oc-entry-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span>' +
+      d.innerHTML = '<button type="button" class="oc-entry-close" data-close aria-label="' + (AR ? 'إغلاق' : 'Close') + '">×</button>' +
+        '<span class="oc-entry-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span>' +
         '<h2 id="oc-entry-title">' + (AR ? 'خليك متابع أورينت كيور' : 'Stay up to date with Orient Cure') + '</h2>' +
         '<p id="oc-entry-description" data-description></p><div class="oc-entry-actions">' +
         '<button type="button" class="oc-entry-enable" data-notify hidden>' + (AR ? 'فعّل الإشعارات' : 'Turn on notifications') + '</button>' +
         '<button type="button" class="oc-entry-install" data-install hidden>' + (AR ? 'ثبّت التطبيق' : 'Install the app') + '</button>' +
         '</div>';
-      /* No close control and no Escape: the prompt goes away only when the
-         visitor turns notifications on, or when the browser blocks them, in
-         which case the prompt is not shown at all. */
+      /* The close control is deliberately tiny and faint: the obvious way out of
+         the card is turning notifications on. Closing it leaves a bar on every
+         page instead, so the ask is still there without blocking the site. */
+      function dismiss() {
+        consumed = true;
+        try { sessionStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (e) {}
+        d.close();
+        updateOffer();
+      }
       d.addEventListener("close", function () { document.documentElement.classList.remove("oc-entry-lock"); });
-      d.addEventListener("cancel", function (e) { e.preventDefault(); });
+      d.querySelector("[data-close]").onclick = dismiss;
+      d.addEventListener("cancel", function (e) { e.preventDefault(); dismiss(); });
       d.querySelector("[data-notify]").onclick = function () { window.OCPush.enable(); };
       d.querySelector("[data-install]").onclick = function () {
         if (deferred) { promptInstall(); return; }
