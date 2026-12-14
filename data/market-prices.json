@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T06:02:00+02:00",
+  "updated_at": "2026-12-14T18:02:00+02:00",
   "currency": "EGP",
   "note_ar": "الأسعار استرشادية. وكل رقم إما متوسط أسعار منشورة من أكثر من مصدر سوق، وإما نطاق سعري كما نشره المصدر. تُقرأ المصادر وتُحدَّث الأسعار مرتين يوميًا، والوقت أعلى الجدول هو وقت آخر قراءة. وتظهر عبارة «لم يتم التحديث» إذا لم يتوفر سعر من المصادر.",
   "note_en": "Prices are indicative. Each figure is either a market average of published prices from more than one source, or a price range as the source published it. The sources are read and the board is updated twice a day, and the time above the table is when they were last read. \"Not updated\" appears where no price is available from the sources.",
@@ -18,14 +18,14 @@
           "group_ar": null,
           "group_en": null,
           "farm": "108 - 111",
-          "consumer": "120 - 121",
-          "farm_source": "الجمهورية 108-111، المصري اليوم 109.5-111 و111 (مقالان)",
-          "consumer_source": "الجمهورية 120-121، المصري اليوم 121",
+          "consumer": "120 - 136",
+          "farm_source": "الوطن 108-111، المصري اليوم 109.5-111 و111",
+          "consumer_source": "المصري اليوم 121، الوطن 120-136",
           "price": "108 - 111",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-14T06:02:00+02:00",
-          "consumer_note": "أُسقطت 145-150 من المصري اليوم والجمهورية: أعلى من كل قراءات اليوم ومن قالب واحد مكرر"
+          "published_at": "2026-12-14T18:02:00+02:00",
+          "consumer_note": "أُسقطت 145-150 من المصري اليوم والجمهورية كما في الأيام السابقة"
         },
         {
           "id": "eggs-red",
@@ -34,13 +34,13 @@
           "group_ar": null,
           "group_en": null,
           "farm": "118 - 121",
-          "consumer": "130 - 131",
-          "farm_source": "الجمهورية 118-121، المصري اليوم 119-120.5 و121",
-          "consumer_source": "الجمهورية 130-131، المصري اليوم 131",
+          "consumer": "125 - 136",
+          "farm_source": "الوطن 118-121، المصري اليوم 119-120.5 و121",
+          "consumer_source": "القاهرة مباشر 131، المصري اليوم 131، الوطن 125-136",
           "price": "118 - 121",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-14T06:02:00+02:00",
+          "published_at": "2026-12-14T18:02:00+02:00",
           "consumer_note": "أُسقطت 145-150 للسبب نفسه"
         }
       ],
@@ -62,13 +62,13 @@
           "group_en": "Chicken",
           "farm": "65 - 66",
           "consumer": "75 - 80",
-          "farm_source": "المصري اليوم 65-66 (مقالان)، عالم المال 66 معلن/65 تنفيذ، الجمهورية 65-66",
-          "consumer_source": "عالم المال 75، المصري اليوم 75-76، المصري اليوم والجمهورية 78-80",
+          "farm_source": "القاهرة مباشر 65-66، جريدة المال 65-66، المصري اليوم 65-66 (مقالان)",
+          "consumer_source": "القاهرة مباشر 75-76، المصري اليوم 75-76 و78-80",
           "price": "65 - 66",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-14T06:02:00+02:00",
-          "consumer_note": ""
+          "published_at": "2026-12-14T18:02:00+02:00",
+          "consumer_note": "المصري اليوم تنشر 78-80 في مقال و75-76 في آخر اليوم نفسه؛ نُشر النطاق بلا متوسط"
         },
         {
           "id": "meat-baladi",
@@ -354,15 +354,15 @@
           "en": "Broiler chicks (companies)",
           "group_ar": "دجاج",
           "group_en": "Chicken",
-          "farm": "15 - 24",
+          "farm": "13 - 24",
           "consumer": null,
-          "farm_source": "اليوم السابع 15-24 معلن الشركات، البوابة نيوز 15-24",
+          "farm_source": "الوطن قائمة الشركات: القاهرة 14، نيوهوب 20، الوطنية 18، الوادي 18، العناني 20، مكة 15، نيوجين 15، القصبي 19 (13-21)؛ أجرى نيوز 15-24",
           "consumer_source": "",
-          "price": "15 - 24",
+          "price": "13 - 24",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-13T18:02:00+02:00",
-          "consumer_note": "قائمة الشركات 15-24 اليوم؛ القاهرة مباشر تنشر 17-22"
+          "published_at": "2026-12-14T18:02:00+02:00",
+          "consumer_note": "قائمتان اليوم: 13-21 عند الوطن و15-24 عند أجرى نيوز، فنُشر النطاق كاملًا"
         },
         {
           "id": "chick-broiler-flock",
@@ -370,15 +370,15 @@
           "en": "Broiler chicks (flocks)",
           "group_ar": "دجاج",
           "group_en": "Chicken",
-          "farm": "9.5",
+          "farm": "8 - 10.5",
           "consumer": null,
-          "farm_source": "اليوم السابع 9.5",
+          "farm_source": "الوطن 8-8.5، أجرى نيوز 9-10.5",
           "consumer_source": "",
-          "price": "9.5",
+          "price": "8 - 10.5",
           "avg": false,
           "card": false,
-          "published_at": "2026-12-13T18:02:00+02:00",
-          "consumer_note": "ارتفع من 8-8.5 أمس (البوابة نيوز) إلى 9.5 عند اليوم السابع اليوم"
+          "published_at": "2026-12-14T18:02:00+02:00",
+          "consumer_note": "ارتفع الحد الأعلى إلى 10.5 عند أجرى نيوز مقابل 8-8.5 عند الوطن"
         },
         {
           "id": "chick-ahali",
@@ -401,14 +401,14 @@
           "en": "Sasso chicks",
           "group_ar": "دجاج",
           "group_en": "Chicken",
-          "farm": "17 - 18",
+          "farm": "17 - 19",
           "consumer": null,
-          "farm_source": "البوابة نيوز 17-18",
+          "farm_source": "الوطن 17-18، أجرى نيوز 17-19",
           "consumer_source": "",
-          "price": "17 - 18",
+          "price": "17 - 19",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-12T17:53:00+02:00"
+          "published_at": "2026-12-14T18:02:00+02:00"
         },
         {
           "id": "chick-sasso-pure",
@@ -418,12 +418,12 @@
           "group_en": "Chicken",
           "farm": "18 - 19",
           "consumer": null,
-          "farm_source": "البوابة نيوز 18-19",
+          "farm_source": "الوطن 18-19، أجرى نيوز 18-19",
           "consumer_source": "",
           "price": "18 - 19",
           "avg": false,
           "card": false,
-          "published_at": "2026-12-12T17:53:00+02:00"
+          "published_at": "2026-12-14T18:02:00+02:00"
         },
         {
           "id": "chick-baladi",
@@ -446,14 +446,15 @@
           "en": "Feathered baladi chicks",
           "group_ar": "دجاج",
           "group_en": "Chicken",
-          "farm": "8.5 - 9.5",
+          "farm": "7 - 8",
           "consumer": null,
-          "farm_source": "الوطن 8.5-9.5، كايرو24 8.5-9.5",
+          "farm_source": "أجرى نيوز 7-8",
           "consumer_source": "",
-          "price": "8.5 - 9.5",
+          "price": "7 - 8",
           "avg": false,
           "card": false,
-          "published_at": "2026-12-11T18:05:00+02:00"
+          "published_at": "2026-12-14T18:02:00+02:00",
+          "consumer_note": "تراجع من 8.5-9.5 (الوطن وكايرو24 يوم 11 ديسمبر) إلى 7-8 عند أجرى نيوز اليوم"
         },
         {
           "id": "chick-hybrid",
@@ -463,12 +464,12 @@
           "group_en": "Chicken",
           "farm": "12 - 13",
           "consumer": null,
-          "farm_source": "الوطن 12-13، كايرو24 12-13",
+          "farm_source": "الوطن 12-13، أجرى نيوز 12-13",
           "consumer_source": "",
           "price": "12 - 13",
           "avg": false,
           "card": false,
-          "published_at": "2026-12-11T18:05:00+02:00"
+          "published_at": "2026-12-14T18:02:00+02:00"
         },
         {
           "id": "chick-g2",
@@ -478,12 +479,12 @@
           "group_en": "Chicken",
           "farm": "15 - 16",
           "consumer": null,
-          "farm_source": "الوطن 15-16",
+          "farm_source": "الوطن 15-16، أجرى نيوز 15-16",
           "consumer_source": "",
           "price": "15 - 16",
           "avg": false,
           "card": false,
-          "published_at": "2026-12-11T18:05:00+02:00"
+          "published_at": "2026-12-14T18:02:00+02:00"
         },
         {
           "id": "chick-rozy",
@@ -493,12 +494,12 @@
           "group_en": "Chicken",
           "farm": "13 - 14",
           "consumer": null,
-          "farm_source": "الوطن 13-14، كايرو24 13-14",
+          "farm_source": "الوطن 13-14، أجرى نيوز 13-14",
           "consumer_source": "",
           "price": "13 - 14",
           "avg": false,
           "card": false,
-          "published_at": "2026-12-11T18:05:00+02:00"
+          "published_at": "2026-12-14T18:02:00+02:00"
         },
         {
           "id": "chick-gameza",
@@ -506,14 +507,15 @@
           "en": "Gameza chicks",
           "group_ar": "دجاج",
           "group_en": "Chicken",
-          "farm": "18 - 19",
+          "farm": "14 - 15",
           "consumer": null,
-          "farm_source": "آفاق، أردك",
+          "farm_source": "أجرى نيوز 14-15",
           "consumer_source": "",
-          "price": "18 - 19",
+          "price": "14 - 15",
           "avg": false,
           "card": false,
-          "published_at": "2026-12-08T09:33:00+02:00"
+          "published_at": "2026-12-14T18:02:00+02:00",
+          "consumer_note": "تراجع من 18-19 (آفاق وأردك يوم 8 ديسمبر) إلى 14-15 عند أجرى نيوز اليوم"
         },
         {
           "id": "chick-duck-muscovy",
