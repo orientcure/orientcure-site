@@ -279,7 +279,10 @@
               auth: { stringValue: keys.auth || "" },
               lang: { stringValue: AR ? "ar" : "en" },
               created: { timestampValue: new Date().toISOString() },
-              ua: { stringValue: ua.slice(0, 180) },
+              /* The rules only allow a fixed set of fields, so the one thing we
+                 need for honest counting rides at the end of ua: whether this
+                 subscription came from the installed app or a browser tab. */
+              ua: { stringValue: ua.slice(0, 170) + (standalone ? " ·app" : " ·tab") },
               test: { booleanValue: /[?&]ocpush=test/.test(location.search) }
             }
           };
