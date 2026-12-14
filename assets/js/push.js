@@ -301,6 +301,12 @@
       }
 
       /* ----------------------------------------------------------- flow */
+      /* One ask at a time. Two quick taps, or the same tap reaching two
+         handlers, used to race two subscribe() calls and leave two endpoints
+         for one browser, which inflated the subscriber list. */
+      var asking = false;
+      var lastAsk = 0;
+
       function ask() {
         if (isIOS && !standalone) {
           setCard(
@@ -330,6 +336,9 @@
           );
           return;
         }
+        if (asking || Date.now() - lastAsk < 3000) return;
+        asking = true;
+        lastAsk = Date.now();
         Notification.requestPermission()
           .then(function (perm) {
             if (perm !== "granted") {
@@ -337,8 +346,14 @@
               toast(T("مفيش مشكلة، تقدر تفعّلها في أي وقت.", "No problem, you can turn them on any time."));
               return null;
             }
+            /* Reuse the subscription this browser already has instead of
+               creating a second one with a new endpoint. */
             return reg.pushManager
-              .subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(CFG.vapid) })
+              .getSubscription()
+              .then(function (existing) {
+                if (existing) return existing;
+                return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(CFG.vapid) });
+              })
               .then(function (sub) { return save(sub); })
               .then(function () {
                 publishOffer(false);
@@ -354,7 +369,8 @@
           })
           .catch(function () {
             toast(T("مش عارفين نفعلها دلوقتي. جرّب تاني بعدين.", "Could not turn notifications on right now."));
-          });
+          })
+          .then(function () { asking = false; }, function () { asking = false; });
       }
 
       function off() {
