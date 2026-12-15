@@ -41,8 +41,30 @@ async function signIn() {
     headers: { "Content-Type": "application/json", Referer: REF },
     body: JSON.stringify({ email: cfg.senderEmail, password: cfg.senderPassword, returnSecureToken: true }),
   });
-  if (!r.ok) throw new Error(`sign-in failed ${r.status}: ${await r.text()}`);
+  if (!r.ok) {
+    const e = new Error(`sign-in failed ${r.status}: ${await r.text()}`);
+    e.status = r.status;
+    throw e;
+  }
   return (await r.json()).idToken;
+}
+
+/* نفس معالجة 503 في target-push و send: ٣ محاولات على أخطاء السيرفر والشبكة. */
+const RETRY_STATUS = new Set([429, 500, 502, 503, 504]);
+async function signInWithRetry(tries = 3) {
+  let last = null;
+  for (let i = 1; i <= tries; i++) {
+    try {
+      return await signIn();
+    } catch (e) {
+      last = e;
+      const transient = RETRY_STATUS.has(e && e.status) || (e && e.name === "TypeError");
+      if (!transient || i === tries) break;
+      console.log(`entries: تسجيل الدخول محاولة ${i} فشلت (${e.status || e.message}) — إعادة بعد ${i * 5} ثانية`);
+      await new Promise((r) => setTimeout(r, i * 5000));
+    }
+  }
+  throw last;
 }
 
 async function listDocs(coll, token) {
@@ -74,7 +96,15 @@ function strip(text) {
    الخطوة اللي بعدينا (تنبيهات المندوبين) بتشتغل من غير أرقام، والعدادات
    بتتحفظ عادي. */
 try {
-const token = await signIn();
+let token = "";
+try {
+  token = await signInWithRetry();
+} catch (e) {
+  /* الأرقام بتفضل زي ما هي، والموعد الجاي هيجيبها. مبنفشّلش الجوب عشان
+     مفيش إيميل فشل تقني يوصل لصاحب الحساب. */
+  console.log(`entries: تسجيل الدخول فشل بعد المحاولات (${e.message}) — الأرقام زي ما هي`);
+  process.exit(0);
+}
 
 /* المناديب: هاش الكود → المنطقة. أي مستند أرقام مش تابع لمندوب معروف
    بيتم تجاهله (دي مستندات النظام القديم بنظام المناطق). */
