@@ -136,8 +136,31 @@ async function signIn() {
       }),
     },
   );
-  if (!r.ok) throw new Error(`firebase sign-in failed ${r.status}: ${await r.text()}`);
+  if (!r.ok) {
+    const e = new Error(`firebase sign-in failed ${r.status}: ${await r.text()}`);
+    e.status = r.status;
+    throw e;
+  }
   return (await r.json()).idToken;
+}
+
+/* جوجل بيرد 503/502 لحظيًا (حصل ١٥ ديسمبر). بنعيد تسجيل الدخول ٣ مرات
+   بفاصل قصير بدل ما الجوب يفشل من أول مرة. */
+const RETRY_STATUS = new Set([429, 500, 502, 503, 504]);
+async function signInWithRetry(tries = 3) {
+  let last = null;
+  for (let i = 1; i <= tries; i++) {
+    try {
+      return await signIn();
+    } catch (e) {
+      last = e;
+      const transient = RETRY_STATUS.has(e && e.status) || (e && e.name === "TypeError");
+      if (!transient || i === tries) break;
+      console.log(`push: تسجيل الدخول محاولة ${i} فشلت (${e.status || e.message}) — إعادة بعد ${i * 5} ثانية`);
+      await new Promise((r) => setTimeout(r, i * 5000));
+    }
+  }
+  throw last;
 }
 
 async function listSubscribers(token) {
@@ -288,7 +311,7 @@ const today =
 
 /* ------------------------------------------------------------- main flow */
 
-const token = await signIn();
+const token = await signInWithRetry();
 
 if (MODE === "test") {
   const all = await listSubscribers(token);

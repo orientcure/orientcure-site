@@ -383,8 +383,33 @@ async function signIn() {
     method: "POST", headers: { "Content-Type": "application/json", Referer: SITE_ORIGIN + "/", Origin: SITE_ORIGIN },
     body: JSON.stringify({ email: cfgFS.senderEmail, password: cfgFS.senderPassword, returnSecureToken: true }),
   });
-  if (!r.ok) throw new Error(`sign-in failed ${r.status}: ${await r.text()}`);
+  if (!r.ok) {
+    const e = new Error(`sign-in failed ${r.status}: ${await r.text()}`);
+    e.status = r.status;
+    throw e;
+  }
   return (await r.json()).idToken;
+}
+
+/* جوجل بيرد 503/502/500 لحظيًا (حصل ١٥ ديسمبر ٥ العصر ووقف الإرسال).
+   بنعيد المحاولة على أخطاء السيرفر والشبكة بس، ٣ مرات بفاصل قصير.
+   أخطاء المصادقة الحقيقية (400/401/403) مابتتكررش. */
+const RETRY_STATUS = new Set([429, 500, 502, 503, 504]);
+async function withRetry(label, fn, tries = 3) {
+  let last = null;
+  for (let i = 1; i <= tries; i++) {
+    try {
+      return await fn();
+    } catch (e) {
+      last = e;
+      const code = e && e.status;
+      const transient = RETRY_STATUS.has(code) || (e && e.name === "TypeError");
+      if (!transient || i === tries) break;
+      console.log(`target-push: ${label} محاولة ${i} فشلت (${code || e.message}) — إعادة بعد ${i * 5} ثانية`);
+      await new Promise((r) => setTimeout(r, i * 5000));
+    }
+  }
+  throw last;
 }
 async function listSubs(token) {
   const out = [];
@@ -567,7 +592,16 @@ function companyFrom(doc) {
 
 const MGMT = argv.includes("--manager-report");
 
-const token = await signIn();
+/* فشل تسجيل الدخول بعد المحاولات = مفيش إرسال، والموعد بيفضل مفتوح للمحاولة
+   الجاية. بنخرج بكود ٠ عشان الجوب مايبعتش إيميل فشل تقني لصاحب الحساب؛
+   الحالة في push-state هي اللي بتقول إن الموعد مازال مستحق. */
+let token = "";
+try {
+  token = await withRetry("تسجيل الدخول", signIn);
+} catch (e) {
+  console.log(`target-push: تسجيل الدخول فشل بعد المحاولات (${e.message}) — مفيش إرسال النهاردة، والموعد لسه مستحق للمحاولة الجاية`);
+  process.exit(0);
+}
 try { await mergeRegionsFromFS(token); } catch (e) { console.log(`target-push: مناطق Firestore مش متاحة (${e.message})`); }
 
 /* أرقام الأسبوع من Firestore. لو فشلت القراءة، مفيش أرقام في الرسالة —
@@ -593,7 +627,13 @@ try {
   console.log(`target-push: أرقام الشهر مش متاحة (${e.message})`);
   lines = FIGURES ? regionLines(cfg) : {};
 }
-const subs = await listSubs(token);
+let subs = [];
+try {
+  subs = await withRetry("قراءة المشتركين", () => listSubs(token));
+} catch (e) {
+  console.log(`target-push: قراءة المشتركين فشلت بعد المحاولات (${e.message}) — مفيش إرسال، والموعد لسه مستحق`);
+  process.exit(0);
+}
 console.log(`target-push: ${subs.length} مشترك`);
 
 let sent = 0, dropped = 0;
