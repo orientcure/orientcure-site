@@ -9,7 +9,7 @@
   "dir": "rtl",
   "display": "standalone",
   "background_color": "#fbfaf7",
-  "theme_color": "#000000",
+  "theme_color": "#072b25",
   "icons": [
     {
       "src": "assets/img/icons/icon-192.png",
