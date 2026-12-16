@@ -1,9 +1,9 @@
 {
   "version": 1,
   "day": "2026-12-16",
-  "count": 4,
-  "adCount": 1,
-  "lastSentAt": "2026-12-16T17:59:07.800Z",
+  "count": 5,
+  "adCount": 2,
+  "lastSentAt": "2026-12-16T19:31:01.538Z",
   "slots": [
     "12:30"
   ],
@@ -48,5 +48,5 @@
     "eggshell-quality-calcium",
     "litter-ammonia"
   ],
-  "rotation": 16
+  "rotation": 17
 }
