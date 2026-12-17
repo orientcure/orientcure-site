@@ -1,17 +1,17 @@
 {
   "note": "Written by tools/market/card.mjs from data/market-prices.json. Do not edit by hand.",
-  "updated_at": "2026-12-16T18:03:00+02:00",
+  "updated_at": "2026-12-17T06:02:00+02:00",
   "source": "data/market-prices.json",
   "cards": {
     "ar": {
       "file": "assets/img/market/card-ar.png",
-      "bytes": 377360,
-      "sha256": "8b2d051940b40ad968e7d2196dfd779df9f91d82c8fad8d6ec1b06ff0b9dbd70"
+      "bytes": 378244,
+      "sha256": "837215e4e4754e6ee20fbe347832611c58c1e39b7ce96765d372ae06c60470ae"
     },
     "en": {
       "file": "assets/img/market/card-en.png",
-      "bytes": 384687,
-      "sha256": "4fdb1b8e617d04949e58eca2b49a3dc2f959a8e48542f2ab3ee4bd8131c450f1"
+      "bytes": 384890,
+      "sha256": "f916e5e12f71488d3e4aa204e1eb4b677d5aaf889fc1218eefaf9cb70592edcd"
     }
   }
 }
