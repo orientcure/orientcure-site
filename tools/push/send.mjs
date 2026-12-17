@@ -22,6 +22,7 @@ import {
   rotationList,
   planSends,
   buildMarket,
+  buildMarketNews,
   buildNews,
   buildAd,
   buildOfferVoucher,
@@ -208,6 +209,12 @@ async function sendJobs(jobs, subscribers, token) {
       if (!cache.has(lang)) cache.set(lang, job.factory(lang));
       return cache.get(lang);
     };
+    /* The run log used to carry only the title, so a questioned figure could
+       not be audited from the run itself. One line with the body fixes that. */
+    try {
+      const p0 = payload("ar");
+      note(`payload: ${p0.title} | ${String(p0.body).replace(/\s*\n\s*/g, " / ")}`);
+    } catch (e) {}
     let ok = 0;
     for (const sub of subscribers) {
       if (!sub.endpoint || !sub.p256dh || !sub.auth) {
@@ -377,24 +384,41 @@ if (MODE === "auto") {
 
 const candidates = [];
 
-if (wantMarket) {
-  const market = load("market-prices.json");
-  candidates.push({
-    type: "market",
-    hash: hashPrices(market),
-    factory: (lang) => buildMarket(market, lang),
-  });
-}
+/* The board and the news often arrive in one publish. Sent as two pushes, the
+   90 minute gap puts the second one 19:40-20:00 and leaves the 20:30 ad a
+   minute of window. Merged into one notification, the evening is a single push
+   and the ad slot gets its room back. Approved by Mostafa, Dec 17, 2026. */
+const market = wantMarket ? load("market-prices.json") : null;
+const marketHash = market ? hashPrices(market) : "";
+const freshNews = wantNews
+  ? (load("news.json").items || []).filter((it) => !new Set(today.news || []).has(newsKey(it)))
+  : [];
+const marketDue = !!market && marketHash !== (today.marketHash || "");
+const newsDue = freshNews.length > 0;
 
-if (wantNews) {
-  const seen = new Set(today.news || []);
-  const fresh = (load("news.json").items || []).filter((it) => !seen.has(newsKey(it)));
+if (marketDue && newsDue) {
   candidates.push({
-    type: "news",
-    items: fresh,
-    keys: fresh.map(newsKey),
-    factory: (lang) => buildNews(fresh, lang),
+    type: "marketnews",
+    hash: marketHash,
+    keys: freshNews.map(newsKey),
+    factory: (lang) => buildMarketNews(market, freshNews, lang),
   });
+} else {
+  if (wantMarket) {
+    candidates.push({
+      type: "market",
+      hash: marketHash,
+      factory: (lang) => buildMarket(market, lang),
+    });
+  }
+  if (wantNews) {
+    candidates.push({
+      type: "news",
+      items: freshNews,
+      keys: freshNews.map(newsKey),
+      factory: (lang) => buildNews(freshNews, lang),
+    });
+  }
 }
 
 if (wantOffers) {
@@ -493,6 +517,10 @@ note(`done: ${stats.sent} sent, ${stats.gone} dropped as gone, ${stats.failed} f
 
 for (const m of messages) {
   if (m.type === "market") nextState.marketHash = m.hash;
+  if (m.type === "marketnews") {
+    nextState.marketHash = m.hash;
+    nextState.news = [...(today.news || []), ...(m.keys || [])].slice(-50);
+  }
   if (m.type === "news") nextState.news = [...(today.news || []), ...(m.keys || [])].slice(-50);
   if (m.type === "offers") nextState.offers = [...(today.offers || []), ...(m.keys || [])].slice(-50);
   if (m.type === "article")
@@ -500,6 +528,10 @@ for (const m of messages) {
   if (m.type === "ad") {
     nextState.rotation = (Number(m.rotationIndex) || 0) + 1;
     if (m.slot && m.slot !== "manual") nextState.slots = [...(nextState.slots || []), m.slot];
+    else
+      note(
+        "ad: sent on a manual dispatch outside its slot window, so no slot marker was written; it still counted against the daily cap",
+      );
   }
 }
 nextState.count = (Number(today.count) || 0) + jobs.length;
