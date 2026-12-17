@@ -150,6 +150,44 @@ export function buildMarket(market, lang) {
   };
 }
 
+/* One notification for an evening where the board and a news item land in the
+   same publish: the board line, then the headline, then the link to the news
+   page. Mostafa approved the merge on Dec 17, 2026; the reason is the 90 minute
+   gap, which turned one evening into two pushes and squeezed the 20:30 ad. */
+export function buildMarketNews(market, items, lang) {
+  const ar = lang !== "en";
+  /* Two rows at most, so the headline still reads in full on a phone. */
+  const rows = headlineRows(market).slice(0, 2);
+  const bits = rows.map((r) => {
+    const unit = (UNIT_SHORT[r.tab] || { ar: "", en: "" })[ar ? "ar" : "en"];
+    return `${ar ? r.ar : r.en} ${fmtFigures(r.price)} ${unit}`;
+  });
+  let stamp = "";
+  if (market.updated_at) {
+    const d = new Date(market.updated_at);
+    if (!isNaN(d)) {
+      const t = new Intl.DateTimeFormat("en-GB", {
+        timeZone: TZ,
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      }).format(d);
+      stamp = ar ? ` — تحديث ${t}` : ` — updated ${t}`;
+    }
+  }
+  const headline = trunc(buildNews(items, lang).title, 60);
+  const link = (BASE + (ar ? "news/" : "en/news/")).replace(/^https?:\/\//, "");
+  const board = bits.length ? bits.join(" · ") : ar ? "الأسعار اتحدثت على الموقع" : "Prices were updated";
+  return {
+    title: ar ? `بورصة الدواجن + خبر${stamp}` : `Poultry board + news${stamp}`,
+    body: `${board}\n${ar ? "وخبر: " : "News: "}${headline}\n${link}`,
+    url: BASE + (ar ? "market/" : "en/market/"),
+    tag: "marketnews",
+    topic: "marketnews",
+    ttl: 6 * 3600,
+  };
+}
+
 export function newsKey(item) {
   return `${item.date || ""}|${item.title_ar || item.title_en || ""}`;
 }
@@ -372,7 +410,7 @@ export function planSends({ state, now, candidates }) {
   };
 
   for (const c of candidates) {
-    if (c.type === "market") {
+    if (c.type === "market" || c.type === "marketnews") {
       if (c.hash && c.hash === st.marketHash) {
         notes.push("market: prices unchanged since last push, skipped");
         continue;
