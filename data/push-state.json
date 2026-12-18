@@ -1,11 +1,12 @@
 {
   "version": 1,
   "day": "2026-12-18",
-  "count": 3,
-  "adCount": 1,
-  "lastSentAt": "2026-12-18T16:03:32.570Z",
+  "count": 4,
+  "adCount": 2,
+  "lastSentAt": "2026-12-18T18:42:25.159Z",
   "slots": [
-    "12:30"
+    "12:30",
+    "20:30"
   ],
   "marketHash": "2023562550-865",
   "news": [
@@ -49,5 +50,5 @@
     "eggshell-quality-calcium",
     "litter-ammonia"
   ],
-  "rotation": 1
+  "rotation": 2
 }
