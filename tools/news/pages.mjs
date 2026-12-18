@@ -112,7 +112,11 @@ function chrome(lang) {
   const head = src.slice(0, a);
   const links = [...head.matchAll(/<link rel="(?:icon|apple-touch-icon|manifest|preload|stylesheet)"[^>]*>/g)].map((m) => m[0]);
   const umami = (head.match(/<script defer src="https:\/\/cloud\.umami[^>]*><\/script>/) || [""])[0];
-  const links2 = deeper(links.join("\n")) + "\n" + deeper(articlesCss.replace(/href="\.\.\//, 'href="../'));
+  const artCss = articlesCss.replace(/href="\.\.\//, 'href="../');
+  /* articles/index.html sits one level below the root, so its articles.css link is
+     one ../ short for news/<slug>/ and two short for en/news/<slug>/. */
+  const artCssDeep = lang === "en" ? deeper(deeper(artCss)) : deeper(artCss);
+  const links2 = deeper(links.join("\n")) + "\n" + artCssDeep;
   return {
     links: links2,
     umami,
