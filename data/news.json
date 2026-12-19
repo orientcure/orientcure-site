@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-19T18:03:00+02:00",
+  "updated_at": "2026-12-19T18:33:00+02:00",
   "items": [
     {
       "title_ar": "منتجو الدواجن يبيعون بخسارة 20 جنيهًا في الكيلو.. وتحذيرات من تراجع الإنتاج",
       "title_en": "Poultry producers selling at a 20 pound loss per kilo as output warnings grow",
-      "body_ar": "قال منتجو دواجن إنهم يبيعون الفراخ حاليًا بخسارة تصل إلى 20 جنيهًا في الكيلو نتيجة زيادة تكاليف الإنتاج، بعدما كانت الخسارة تصل إلى نحو 35 جنيهًا في الكيلو، محذرين من أن استمرار الأسعار عند مستوياتها الحالية قد يدفع مزارع إلى خسائر تقدر بنحو 1.5 مليون جنيه للدورة الواحدة ويهدد تراجع الإنتاج. الأرقام تصريحات منتجين وليست أسعارًا منشورة في السوق.",
-      "body_en": "Poultry producers said they are currently selling chicken at a loss of up to 20 pounds a kilo because of higher production costs, down from losses of about 35 pounds a kilo, and warned that prices staying at current levels could leave a farm facing losses of about 1.5 million pounds per cycle and threaten lower output. The figures are producers' statements, not published market prices.",
+      "body_ar": "قال منتجو دواجن إنهم يبيعون الفراخ حاليًا بخسارة تصل إلى 20 جنيهًا في الكيلو نتيجة زيادة تكاليف الإنتاج، بعدما كانت الخسارة تصل إلى نحو 35 جنيهًا في الكيلو، محذرين من أن استمرار الأسعار عند مستوياتها الحالية قد يدفع مزارع إلى خسائر تقدر بنحو 1.5 مليون جنيه للدورة الواحدة ويهدد تراجع الإنتاج.",
+      "body_en": "Poultry producers said they are selling chicken at a loss of up to 20 pounds a kilo because of higher production costs, down from losses of about 35 pounds a kilo, and warned that prices staying at current levels could leave a farm facing losses of about 1.5 million pounds per cycle and threaten lower output.",
       "source": "القاهرة مباشر",
       "source_url": "https://www.cairomubasher.com/277476",
       "date": "2026-12-19"
@@ -22,8 +22,8 @@
     {
       "title_ar": "شعبة الدواجن: تكلفة إنتاج الكيلو 75-80 جنيهًا مقابل بيع بـ65.. خسارة 10-15 جنيهًا",
       "title_en": "Poultry division: production costs 75-80 pounds a kilo against a 65 pound sale price",
-      "body_ar": "قال عبد العزيز السيد، رئيس شعبة الدواجن، إن سعر بيع كيلو الدواجن في المزرعة يبلغ نحو 65 جنيهًا بينما تتراوح تكلفة إنتاجه بين 75 و80 جنيهًا، وهو ما يكبد المربين خسائر تتراوح بين 10 و15 جنيهًا في الكيلو الواحد. وأضاف أن ارتفاع أسعار الغاز والسولار يرفع تكاليف التشغيل خاصة التدفئة، وأن الصناعة تواجه في الوقت نفسه ضعف الطلب وتراجع القدرة الشرائية، محذرًا من أن استمرار الخسائر قد يدفع منتجين إلى الخروج من المنظومة بما ينعكس على حجم المعروض. هذه تصريحات مصدر وليست سعرًا منشورًا في السوق.",
-      "body_en": "Abdel Aziz El-Sayed, head of the poultry division, said a kilo of chicken sells for about 65 pounds at the farm while production costs run 75 to 80 pounds, leaving farmers a loss of 10 to 15 pounds a kilo. He said higher gas and diesel prices are pushing up running costs, heating above all, while demand and purchasing power are weak, and warned that continued losses could push producers out of the market and hit supply. These are a source's statements, not a published market price.",
+      "body_ar": "قال عبد العزيز السيد، رئيس شعبة الدواجن، إن سعر بيع كيلو الدواجن في المزرعة يبلغ نحو 65 جنيهًا بينما تتراوح تكلفة إنتاجه بين 75 و80 جنيهًا، وهو ما يكبد المربين خسائر تتراوح بين 10 و15 جنيهًا في الكيلو الواحد. وأضاف أن ارتفاع أسعار الغاز والسولار يرفع تكاليف التشغيل خاصة التدفئة، وأن الصناعة تواجه في الوقت نفسه ضعف الطلب وتراجع القدرة الشرائية، محذرًا من أن استمرار الخسائر قد يدفع منتجين إلى الخروج من المنظومة بما ينعكس على حجم المعروض.",
+      "body_en": "Abdel Aziz El-Sayed, head of the poultry division, said a kilo of chicken sells for about 65 pounds at the farm while production costs run 75 to 80 pounds, leaving farmers a loss of 10 to 15 pounds a kilo. He said higher gas and diesel prices are pushing up running costs, heating above all, while demand and purchasing power are weak, and warned that continued losses could push producers out of the market and hit supply.",
       "source": "عالم المال",
       "source_url": "https://alamalmal.net/article/945832",
       "date": "2026-12-16"
@@ -113,7 +113,7 @@
       "title_ar": "اتحاد منتجي الدواجن يقترب من قروض تشغيلية بفائدة ميسرة من البنك الزراعي",
       "title_en": "Poultry producers' union nears soft-interest operating loans from the Agricultural Bank",
       "body_ar": "كشف المهندس محمود العناني، رئيس مجلس إدارة الاتحاد العام لمنتجي الدواجن، عن تحركات مع وزارة الزراعة والبنك الزراعي المصري لتوفير قروض تشغيلية بفائدة ميسرة لمساندة أنشطة الإنتاج الداجني بدلًا من القروض التجارية، في ظل خسائر يتعرض لها المربون لأن أسعار البيع أقل من تكلفة الإنتاج، ونقص السيولة اللازمة لتمويل دورات التربية الجديدة. وقال إن الخسائر تصل إلى 14 جنيهًا للكيلو.",
-      "body_en": "Mahmoud El-Anani, chairman of the general union of poultry producers, said the union is working with the agriculture ministry and the Agricultural Bank of Egypt to arrange operating loans at soft interest to support poultry production instead of commercial loans. Farmers are losing money because selling prices sit below production cost, and they lack the cash to fund new rearing cycles; he put the loss at up to EGP 14 per kilo.",
+      "body_en": "Mahmoud El-Anani, chairman of the general union of poultry producers, said the union is working with the agriculture ministry and the Agricultural Bank of Egypt to arrange operating loans at soft interest to support poultry production instead of commercial loans. Farmers are losing money because selling prices sit below production cost, and they lack the cash to fund new rearing cycles. He put the loss at up to EGP 14 per kilo.",
       "source": "جريدة المال",
       "source_url": "https://almalnews.com/2152093/%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF-%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%AC%D9%86-%D9%8A%D9%82%D8%AA%D8%B1%D8%A8-%D9%85%D9%86-%D8%AA%D9%88%D9%81%D9%8A%D8%B1-%D9%82%D8%B1%D9%88%D8%B6-%D8%AA%D8%B4%D8%BA%D9%8A%D9%84%D9%8A%D8%A9/",
       "date": "2026-12-07"
