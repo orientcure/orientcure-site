@@ -161,12 +161,12 @@
       "sha256": "ac8c6c7dd00d2a67bd88fac9703a32290e09267e41cc24337f8160e73da5edcd"
     },
     "2026-12-16-717598-ar.png": {
-      "input": "ee223f7c1d2d51ebb31cfb6ca7574d60737d99e715cc85ac3f05d79612c18223",
-      "sha256": "91c10633bfc6a966f33a88fb583dd0e535a7dad0195899d44676e1c5a3134d0f"
+      "input": "823e5f48fadababdf841ebd231303b3723bf387a79b70c4ef7863d8a9ddfd127",
+      "sha256": "ef136441e54e6e694409d07d111510be9dd757939060ff50a963e1b3503ef95d"
     },
     "2026-12-16-717598-en.png": {
-      "input": "39f3c77f742fb36b7500cf4d7b8201fd8b3b8a97439f564393a54039983eb141",
-      "sha256": "d426a5ce393e811cc51b2ad1118afce58081d550d27ab7ed483ea974eca6090e"
+      "input": "8b3e87355b88f37c82f85b8bea57e6f95428a3bf3359a6669bf56233e70b9d9b",
+      "sha256": "f3e7a5d1788bcf0a9b5cac4f0a8f0b739f0e25a1ce364f2302459785ce81423d"
     },
     "2026-12-17-0f1398-ar.png": {
       "input": "8862e390a98c750eb9113229ac8c942b188538a09f6bbe625c79d96baea8a071",
@@ -177,12 +177,12 @@
       "sha256": "cbcfc7e9f0f2984ee8d2d5f370ed35b8592af5705e4ec83a363d95e5df3e4d27"
     },
     "2026-12-19-ca7e9d-ar.png": {
-      "input": "5eabc2a65f2374dc9daba8bccba8425bd4437f3b16aa622ded692befd0edb9c9",
-      "sha256": "2babbc6e8907c0b05908df5f21f1c495394f79b87a9686f7bc31fd712bf97777"
+      "input": "ef69f5cb482723acebd8450230c452888cc41402b03e03fd0d02be074524492a",
+      "sha256": "1b946e18caeb43d061e547efc9c29cff4d2c65f908e39e881a6179038a9ba90e"
     },
     "2026-12-19-ca7e9d-en.png": {
-      "input": "babcb9fc5f4a6eb5694436626d4cc495e8d91b750649f3db47d3c0e042d7b4ad",
-      "sha256": "fd2f8d8a165018ad1434bdf20610989a7b03ac2e6c4475d28d14e4f270cd4a74"
+      "input": "cf2e686844da03b2d3297793463e91df8cd6eac3cb899ed6c30f867df916eb0e",
+      "sha256": "b95b103cbba712831f3df07bcc49487ff68c44aa3c53f5604c977735cccb366a"
     }
   },
   "note": "Written by tools/news/pages.mjs. Do not edit by hand."
