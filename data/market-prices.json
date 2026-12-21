@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T06:06:00+02:00",
+  "updated_at": "2026-12-21T18:05:00+02:00",
   "currency": "EGP",
   "note_ar": "الأسعار استرشادية. وكل رقم إما متوسط أسعار منشورة من أكثر من مصدر سوق، وإما نطاق سعري كما نشره المصدر. تُقرأ المصادر وتُحدَّث الأسعار مرتين يوميًا، والوقت أعلى الجدول هو وقت آخر قراءة. وتظهر عبارة «لم يتم التحديث» إذا لم يتوفر سعر من المصادر.",
   "note_en": "Prices are indicative. Each figure is either a market average of published prices from more than one source, or a price range as the source published it. The sources are read and the board is updated twice a day, and the time above the table is when they were last read. \"Not updated\" appears where no price is available from the sources.",
@@ -18,14 +18,14 @@
           "group_ar": null,
           "group_en": null,
           "farm": "111 - 113",
-          "consumer": "121 - 125",
+          "consumer": "121",
           "farm_source": "الجمهورية 111، mltzm 111-112، المصري يوم 112-113",
-          "consumer_source": "الجمهورية 121، mltzm 121-125",
+          "consumer_source": "المصري اليوم 121",
           "price": "111 - 113",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-21T06:06:00+02:00",
-          "consumer_note": "أُسقطت 145-150 من المصري يوم كالمعتاد"
+          "published_at": "2026-12-21T18:05:00+02:00",
+          "consumer_note": "قراءة تجزئة واحدة اليوم"
         },
         {
           "id": "eggs-red",
@@ -36,11 +36,11 @@
           "farm": "118 - 121",
           "consumer": "131",
           "farm_source": "المصري يوم 118-120، الجمهورية وmltzm 121-122",
-          "consumer_source": "الجمهورية وmltzm 131",
+          "consumer_source": "المصري اليوم 131",
           "price": "118 - 121",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-21T06:06:00+02:00",
+          "published_at": "2026-12-21T18:05:00+02:00",
           "consumer_note": "أُسقط 150 كالمعتاد"
         }
       ],
@@ -60,15 +60,15 @@
           "en": "White chicken",
           "group_ar": "دجاج",
           "group_en": "Chicken",
-          "farm": "61 - 64",
-          "consumer": "72 - 80",
-          "farm_source": "المصري اليوم 61-62 في مقال و63-64 في آخر، mltzm 64 معلن/63 تنفيذ",
-          "consumer_source": "المصري اليوم 72-75 و73-74، mltzm 72-80",
-          "price": "61 - 64",
+          "farm": "62 - 64",
+          "consumer": "73 - 74",
+          "farm_source": "الوفد 62، عالم المال 64 معلن/63 تنفيذ، المصري اليوم 63-64",
+          "consumer_source": "المصري اليوم 73-74",
+          "price": "62 - 64",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-21T06:06:00+02:00",
-          "consumer_note": "مقالا المصري اليوم يختلفان 3 جنيهات في المزرعة؛ نُشر النطاق كاملًا"
+          "published_at": "2026-12-21T18:05:00+02:00",
+          "consumer_note": "سامح السيد يقول إن الكيلو تراجع من 65 إلى 62 في المزرعة واستقر"
         },
         {
           "id": "meat-baladi",
@@ -76,15 +76,15 @@
           "en": "Baladi chicken",
           "group_ar": "دجاج",
           "group_en": "Chicken",
-          "farm": "100 - 101",
-          "consumer": "120 - 130",
-          "farm_source": "mltzm 101 معلن/100 تنفيذ، المصري اليوم ~100",
-          "consumer_source": "mltzm 120-130",
-          "price": "100 - 101",
+          "farm": "90 - 101",
+          "consumer": "123",
+          "farm_source": "فيتوجيت 90-91، عالم المال 101 معلن/100 تنفيذ",
+          "consumer_source": "فيتوجيت 123",
+          "price": "90 - 101",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-21T06:06:00+02:00",
-          "consumer_note": "المصري يوم تذكر انخفاضًا 5 جنيهات دون رقم تجزئة واضح"
+          "published_at": "2026-12-21T18:05:00+02:00",
+          "consumer_note": "تشتت 11 جنيهًا في سعر البلدي بالمزرعة بين المصدرين"
         },
         {
           "id": "meat-sasso",
@@ -92,14 +92,14 @@
           "en": "Sasso",
           "group_ar": "دجاج",
           "group_en": "Chicken",
-          "farm": "83 - 91",
-          "consumer": "87 - 105",
-          "farm_source": "المصري اليوم 83-85 في مقال و90-91 في آخر، mltzm 86 معلن/85 تنفيذ",
-          "consumer_source": "المصري اليوم 87-90 و100-101، mltzm 100-105",
-          "price": "83 - 91",
+          "farm": "85 - 91",
+          "consumer": "100 - 101",
+          "farm_source": "عالم المال 86 معلن/85 تنفيذ، المصري اليوم 90-91",
+          "consumer_source": "المصري اليوم 100-101",
+          "price": "85 - 91",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-21T06:06:00+02:00",
+          "published_at": "2026-12-21T18:05:00+02:00",
           "consumer_note": "تشتت 8 جنيهات في المزرعة بين مقالي المصري اليوم"
         },
         {
@@ -115,7 +115,7 @@
           "price": "94 - 95",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-20T18:02:00+02:00",
+          "published_at": "2026-12-21T18:05:00+02:00",
           "consumer_note": "الحمراء/الرزي 94-95 في كل مصادر اليوم؛ الحد الأعلى 100 السابق لم يُنشر اليوم"
         },
         {
@@ -131,7 +131,7 @@
           "price": "58 - 59",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-20T18:02:00+02:00",
+          "published_at": "2026-12-21T18:05:00+02:00",
           "consumer_note": "تشتت كبير في الأمهات اليوم (47 إلى 62 في المزرعة)"
         },
         {
