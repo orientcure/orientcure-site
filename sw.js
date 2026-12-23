@@ -69,6 +69,66 @@ self.addEventListener("notificationclick", function (event) {
   );
 });
 
-/* The browser rotated the subscription. The page re-subscribes on its next
-   visit; nothing is stored here. */
-self.addEventListener("pushsubscriptionchange", function () {});
+/* The browser rotated the subscription. Re-subscribe here and write the new
+   record, so a rotation does not silently end someone's notifications. The
+   config file is the same one the page uses; it publishes onto self when it is
+   not running in a window. */
+self.addEventListener("pushsubscriptionchange", function (event) {
+  event.waitUntil(
+    (function () {
+      try {
+        if (!self.OC_PUSH_CONFIG) importScripts("assets/js/push-config.js");
+      } catch (e) {}
+      var CFG = self.OC_PUSH_CONFIG || {};
+      if (!CFG.projectId || !CFG.vapid) return Promise.resolve();
+      var FS = "https://firestore.googleapis.com/v1/projects/" + CFG.projectId +
+        "/databases/(default)/documents/" + (CFG.collection || "subs");
+      function b64ToBytes(b64) {
+        var pad = "=".repeat((4 - (b64.length % 4)) % 4);
+        var s = (b64 + pad).replace(/-/g, "+").replace(/_/g, "/");
+        var raw = atob(s);
+        var out = new Uint8Array(raw.length);
+        for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+        return out;
+      }
+      function docId(endpoint) {
+        var bytes = new TextEncoder().encode(endpoint);
+        return crypto.subtle.digest("SHA-256", bytes).then(function (buf) {
+          return Array.prototype.slice.call(new Uint8Array(buf))
+            .map(function (n) { return ("0" + n.toString(16)).slice(-2); })
+            .join("");
+        });
+      }
+      var sub = event.newSubscription;
+      var get = sub ? Promise.resolve(sub)
+        : self.registration.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: b64ToBytes(CFG.vapid)
+          });
+      return get.then(function (s) {
+        var json = s.toJSON ? s.toJSON() : { endpoint: s.endpoint, keys: {} };
+        var keys = json.keys || {};
+        return docId(json.endpoint).then(function (id) {
+          var lang = (self.navigator && /^en/i.test(self.navigator.language || "")) ? "en" : "ar";
+          return fetch(FS + "?documentId=" + id + "&key=" + CFG.apiKey, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              fields: {
+                endpoint: { stringValue: json.endpoint },
+                p256dh: { stringValue: keys.p256dh || "" },
+                auth: { stringValue: keys.auth || "" },
+                lang: { stringValue: lang },
+                created: { timestampValue: new Date().toISOString() },
+                /* A worker cannot see display-mode, so this record says it came
+                   from a worker re-subscribe instead of guessing app or tab. */
+                ua: { stringValue: String((self.navigator && self.navigator.userAgent) || "").slice(0, 170) + " \u00b7sw" },
+                test: { booleanValue: false }
+              }
+            })
+          });
+        });
+      }).catch(function () {});
+    })()
+  );
+});
