@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T06:03:00+02:00",
+  "updated_at": "2026-12-23T18:03:00+02:00",
   "currency": "EGP",
   "note_ar": "الأسعار استرشادية. وكل رقم إما متوسط أسعار منشورة من أكثر من مصدر سوق، وإما نطاق سعري كما نشره المصدر. تُقرأ المصادر وتُحدَّث الأسعار مرتين يوميًا، والوقت أعلى الجدول هو وقت آخر قراءة. وتظهر عبارة «لم يتم التحديث» إذا لم يتوفر سعر من المصادر.",
   "note_en": "Prices are indicative. Each figure is either a market average of published prices from more than one source, or a price range as the source published it. The sources are read and the board is updated twice a day, and the time above the table is when they were last read. \"Not updated\" appears where no price is available from the sources.",
@@ -19,12 +19,12 @@
           "group_en": null,
           "farm": "109.5 - 111.5",
           "consumer": "121",
-          "farm_source": "المصري يوم 109.5-111.5، القاهرة مباشر 109.5-111.5",
-          "consumer_source": "المصري يوم 121",
+          "farm_source": "صدى البلد 109 جملة، القاهرة مباشر 109.5-111.5، المصري يوم 109.5-111.5",
+          "consumer_source": "صدى البلد 121، المصري يوم 121",
           "price": "109.5 - 111.5",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-23T06:03:00+02:00",
+          "published_at": "2026-12-23T18:03:00+02:00",
           "consumer_note": "أُسقطت 145-150 كالمعتاد"
         },
         {
@@ -35,12 +35,12 @@
           "group_en": null,
           "farm": "118.5 - 121.5",
           "consumer": "131",
-          "farm_source": "القاهرة مباشر 118.5-121.5، المصري يوم 119.5-121.5",
-          "consumer_source": "المصري يوم 131",
+          "farm_source": "صدى البلد 119 جملة، القاهرة مباشر 118.5-121.5، المصري يوم 119.5-121.5",
+          "consumer_source": "صدى البلد 131، المصري يوم 131",
           "price": "118.5 - 121.5",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-23T06:03:00+02:00",
+          "published_at": "2026-12-23T18:03:00+02:00",
           "consumer_note": "أُسقط 150 كالمعتاد"
         }
       ],
@@ -62,13 +62,13 @@
           "group_en": "Chicken",
           "farm": "63 - 64",
           "consumer": "73 - 85",
-          "farm_source": "المصري اليوم 63-64 (مقالان)، القاهرة مباشر 63-64",
-          "consumer_source": "المصري اليوم 73-74 و75-76، القاهرة مباشر 75-85",
+          "farm_source": "جريدة المال 63-64، اليوم السابع 64، القاهرة مباشر 63-64، عالم المال 63 تنفيذ/64 معلن",
+          "consumer_source": "القاهرة مباشر 73-85 (اليوم 73-74)، واليوم السابع وصدى البلد: زيادة 5-10 جنيهات على سعر المزرعة",
           "price": "63 - 64",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-23T06:03:00+02:00",
-          "consumer_note": "المصري يوم تسجل زيادة 2-3 جنيهات في التجزئة"
+          "published_at": "2026-12-23T18:03:00+02:00",
+          "consumer_note": "استقرار في المزرعة؛ اليوم السابع تنشر زيادة 5-10 جنيهات للتجزئة"
         },
         {
           "id": "meat-baladi",
@@ -78,12 +78,12 @@
           "group_en": "Chicken",
           "farm": "100 - 103.5",
           "consumer": "120 - 125",
-          "farm_source": "القاهرة مباشر 100-103.5",
+          "farm_source": "القاهرة مباشر 100-103.5، عالم المال 100-101",
           "consumer_source": "المصري اليوم 120-125",
           "price": "100 - 103.5",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-23T06:03:00+02:00",
+          "published_at": "2026-12-23T18:03:00+02:00",
           "consumer_note": "فيتوجيت تسجل انخفاض جنيهين في تجزئة البلدي"
         },
         {
@@ -94,13 +94,13 @@
           "group_en": "Chicken",
           "farm": "95 - 96",
           "consumer": "105 - 120",
-          "farm_source": "المصري اليوم 95-96 (مقالان)، القاهرة مباشر 95-96",
-          "consumer_source": "المصري اليوم 105-106 و115-120",
+          "farm_source": "جريدة المال 95، اليوم السابع 96، القاهرة مباشر 95-96",
+          "consumer_source": "جريدة المال 110، المصري يوم 105-106 و115-120",
           "price": "95 - 96",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-23T06:03:00+02:00",
-          "consumer_note": "زيادة نحو 5 جنيهات في تجزئة الساسو"
+          "published_at": "2026-12-23T18:03:00+02:00",
+          "consumer_note": "عالم المال تنشر 85-86 «سعر تنفيذ» للساسو، ولم تُستخدم: أساس مختلف عن 95-96 في باقي المصادر"
         },
         {
           "id": "meat-razi",
@@ -110,13 +110,13 @@
           "group_en": "Chicken",
           "farm": "94 - 95",
           "consumer": "104",
-          "farm_source": "عالم المال 95 معلن/94 تنفيذ",
+          "farm_source": "عالم المال 95 معلن/94 تنفيذ (23 ديسمبر)",
           "consumer_source": "بنكر 104 (19 ديسمبر)",
           "price": "94 - 95",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-21T18:05:00+02:00",
-          "consumer_note": "الحمراء/الرزي 94-95 في كل مصادر اليوم؛ الحد الأعلى 100 السابق لم يُنشر اليوم"
+          "published_at": "2026-12-23T18:03:00+02:00",
+          "consumer_note": "الحمراء/الرزي 94-95 اليوم أيضًا"
         },
         {
           "id": "meat-mothers",
@@ -124,15 +124,15 @@
           "en": "Layer mothers",
           "group_ar": "دجاج",
           "group_en": "Chicken",
-          "farm": "47 - 59",
+          "farm": "48 - 59",
           "consumer": "68",
-          "farm_source": "جريدة المال 52، وقيم 21-22 ديسمبر 47-59",
+          "farm_source": "اليوم السابع 48، جريدة المال 52، عالم المال 58-59",
           "consumer_source": "بنكر 68 (19 ديسمبر)",
-          "price": "47 - 59",
+          "price": "48 - 59",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-22T18:05:00+02:00",
-          "consumer_note": "تشتت كبير في الأمهات بين 47 و59"
+          "published_at": "2026-12-23T18:03:00+02:00",
+          "consumer_note": "تشتت كبير في الأمهات بين 48 و59"
         },
         {
           "id": "meat-layer-white",
@@ -235,13 +235,13 @@
           "group_en": "Turkey",
           "farm": "120 - 140",
           "consumer": null,
-          "farm_source": "كايرو24 140",
+          "farm_source": "عالم المال 120 معلن/140 تنفيذ (23 ديسمبر)، كايرو24 140 (19 ديسمبر)",
           "consumer_source": "",
           "price": "120 - 140",
           "avg": false,
           "card": false,
-          "published_at": "2026-12-19T06:03:00+02:00",
-          "consumer_note": "كايرو24 تنشر 140 تنفيذ اليوم، والمعلن 120 من مصادر 17 ديسمبر"
+          "published_at": "2026-12-23T18:03:00+02:00",
+          "consumer_note": "لا سعر تجزئة منشور للرومي اليوم"
         },
         {
           "id": "meat-turkey-black",
@@ -251,13 +251,13 @@
           "group_en": "Turkey",
           "farm": "130 - 150",
           "consumer": null,
-          "farm_source": "كايرو24 150",
+          "farm_source": "عالم المال 150 تنفيذ (23 ديسمبر)، كايرو24 150 (19 ديسمبر)",
           "consumer_source": "",
           "price": "130 - 150",
           "avg": false,
           "card": false,
-          "published_at": "2026-12-19T06:03:00+02:00",
-          "consumer_note": "كايرو24 تنشر 150 تنفيذ اليوم، والمعلن 130 من مصادر 17 ديسمبر"
+          "published_at": "2026-12-23T18:03:00+02:00",
+          "consumer_note": "لا سعر تجزئة منشور للرومي اليوم"
         },
         {
           "id": "meat-turkey-baladi",
@@ -356,13 +356,13 @@
           "group_en": "Chicken",
           "farm": "15 - 20",
           "consumer": null,
-          "farm_source": "البوابة نيوز 15-20 معلن الشركات",
+          "farm_source": "اليوم السابع وصدى البلد 15-20، القاهرة مباشر 15-20",
           "consumer_source": "",
           "price": "15 - 20",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-16T18:03:00+02:00",
-          "consumer_note": "قراءة واحدة اليوم؛ نطاق أمس 13-24 كان من قائمتين مختلفتين (الوطن وأجرى نيوز)"
+          "published_at": "2026-12-23T18:03:00+02:00",
+          "consumer_note": "دواجن بلس تنشر 17-22 في قائمتها اليوم؛ المصادر الثلاثة الأخرى على 15-20"
         },
         {
           "id": "chick-broiler-flock",
@@ -370,15 +370,15 @@
           "en": "Broiler chicks (flocks)",
           "group_ar": "دجاج",
           "group_en": "Chicken",
-          "farm": "10 - 10.5",
+          "farm": "13.5",
           "consumer": null,
-          "farm_source": "البوابة نيوز 10-10.5",
+          "farm_source": "اليوم السابع وصدى البلد 13.5 (قطعان)",
           "consumer_source": "",
-          "price": "10 - 10.5",
+          "price": "13.5",
           "avg": false,
           "card": false,
-          "published_at": "2026-12-16T18:03:00+02:00",
-          "consumer_note": "ارتفع الحد الأعلى إلى 10.5 عند أجرى نيوز مقابل 8-8.5 عند الوطن"
+          "published_at": "2026-12-23T18:03:00+02:00",
+          "consumer_note": "قراءة واحدة اليوم مقابل 10-10.5 (16 ديسمبر)"
         },
         {
           "id": "chick-ahali",
@@ -388,12 +388,12 @@
           "group_en": "Chicken",
           "farm": "12 - 17",
           "consumer": null,
-          "farm_source": "القاهرة مباشر 12-17",
+          "farm_source": "القاهرة مباشر 12-17، دواجن بلس 12-17",
           "consumer_source": "",
           "price": "12 - 17",
           "avg": false,
           "card": false,
-          "published_at": "2026-12-11T18:05:00+02:00"
+          "published_at": "2026-12-23T18:03:00+02:00"
         },
         {
           "id": "chick-sasso",
@@ -401,14 +401,15 @@
           "en": "Sasso chicks",
           "group_ar": "دجاج",
           "group_en": "Chicken",
-          "farm": "17 - 18",
+          "farm": "11 - 12",
           "consumer": null,
-          "farm_source": "مرصد 17-18",
+          "farm_source": "القاهرة مباشر 11-12، دواجن بلس 11-12",
           "consumer_source": "",
-          "price": "17 - 18",
+          "price": "11 - 12",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-17T18:02:00+02:00"
+          "published_at": "2026-12-23T18:03:00+02:00",
+          "consumer_note": "هبوط حاد عن 17-18 (مرصد 17 ديسمبر)؛ مصدران مستقلان اليوم على 11-12"
         },
         {
           "id": "chick-sasso-pure",
@@ -446,15 +447,15 @@
           "en": "Feathered baladi chicks",
           "group_ar": "دجاج",
           "group_en": "Chicken",
-          "farm": "7 - 8",
+          "farm": "8.5 - 9.5",
           "consumer": null,
-          "farm_source": "أجرى نيوز 7-8",
+          "farm_source": "القاهرة مباشر 8.5-9.5",
           "consumer_source": "",
-          "price": "7 - 8",
+          "price": "8.5 - 9.5",
           "avg": false,
           "card": false,
-          "published_at": "2026-12-14T18:02:00+02:00",
-          "consumer_note": "تراجع من 8.5-9.5 (الوطن وكايرو24 يوم 11 ديسمبر) إلى 7-8 عند أجرى نيوز اليوم"
+          "published_at": "2026-12-23T18:03:00+02:00",
+          "consumer_note": "ارتفاع عن 7-8 (أجرى نيوز 14 ديسمبر)"
         },
         {
           "id": "chick-hybrid",
@@ -609,15 +610,15 @@
           "en": "Starter feed",
           "group_ar": null,
           "group_en": null,
-          "farm": "22500 - 26000",
+          "farm": "23050 - 26400",
           "consumer": null,
-          "farm_source": "جريدة المال 22500-26000 (متوسطات التداول)",
+          "farm_source": "تفصيلة 23050-26400 (بادي 23% بروتين)، ومرصد/عالم المال 26400",
           "consumer_source": "",
-          "price": "22500 - 26000",
+          "price": "23050 - 26400",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-18T18:02:00+02:00",
-          "consumer_note": "عالم المال نشرت أمس 19.5-20 ألف عند بعض الشركات و22-23 عند غيرها؛ نطاق التداول المنشور اليوم أضيق وأعلى"
+          "published_at": "2026-12-23T18:03:00+02:00",
+          "consumer_note": "ارتفاع الحد الأعلى من 26000 إلى 26400"
         },
         {
           "id": "feed-grower",
@@ -625,14 +626,14 @@
           "en": "Grower feed",
           "group_ar": null,
           "group_en": null,
-          "farm": "22950 - 25950",
+          "farm": "22950 - 26200",
           "consumer": null,
-          "farm_source": "تفصيلة 22950-25950",
+          "farm_source": "تفصيلة 22950-26200 (نامي 21% بروتين)",
           "consumer_source": "",
-          "price": "22950 - 25950",
+          "price": "22950 - 26200",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-17T06:02:00+02:00"
+          "published_at": "2026-12-23T18:03:00+02:00"
         },
         {
           "id": "feed-finisher",
@@ -640,14 +641,14 @@
           "en": "Finisher feed",
           "group_ar": null,
           "group_en": null,
-          "farm": "22800 - 25850",
+          "farm": "22800 - 26100",
           "consumer": null,
-          "farm_source": "تفصيلة 22800-25850",
+          "farm_source": "تفصيلة 22800-26100 (ناهي 19% بروتين)",
           "consumer_source": "",
-          "price": "22800 - 25850",
+          "price": "22800 - 26100",
           "avg": false,
           "card": false,
-          "published_at": "2026-12-17T06:02:00+02:00"
+          "published_at": "2026-12-23T18:03:00+02:00"
         }
       ],
       "dual": false,
