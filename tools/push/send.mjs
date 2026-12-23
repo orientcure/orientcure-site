@@ -248,6 +248,9 @@ async function sendJobs(jobs, subscribers, token) {
         const code = err && err.statusCode;
         if (code === 404 || code === 410) {
           stats.gone++;
+          /* Which endpoint died and with which code: without this the run only
+             said "1 dropped as gone" and the code could not be read back. */
+          console.log(`gone ${String(sub.endpoint).slice(0, 24)} (${code})`);
           await deleteDoc(token, sub.id);
         } else if (code === 429 || code >= 500) {
           await new Promise((r) => setTimeout(r, 1500));
