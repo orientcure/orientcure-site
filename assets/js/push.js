@@ -378,6 +378,9 @@
 
       function off() {
         if (!reg) return;
+        /* An explicit stop is remembered, so the quiet re-subscribe on a later
+           visit can never switch notifications back on for this person. */
+        try { localStorage.setItem("oc_push_off", String(Date.now())); } catch (e) {}
         reg.pushManager
           .getSubscription()
           .then(function (sub) {
@@ -409,6 +412,20 @@
             if (Notification.permission === "denied") return;
             var offAt = 0;
             try { offAt = Number(localStorage.getItem("oc_push_off") || 0); } catch (e) {}
+            /* Permission is still granted but the subscription is gone: the
+               browser dropped or rotated it. Re-subscribe quietly and write the
+               record again, so notifications do not end without the person
+               knowing. Someone who turned them off by hand (oc_push_off) is
+               never re-subscribed here, not even after the 30 days: after that
+               window they simply see the normal ask again. */
+            if (!sub && Notification.permission === "granted" && !offAt) {
+              reg.pushManager
+                .subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(CFG.vapid) })
+                .then(function (fresh) { return save(fresh); })
+                .then(function () { publishState(true); })
+                .catch(function () { publishOffer(true); });
+              return;
+            }
             if (offAt && Date.now() - offAt < 30 * 24 * 3600 * 1000) return;
             if (isIOS && !standalone) return;
             publishOffer(true);
