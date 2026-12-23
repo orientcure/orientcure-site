@@ -1,0 +1,11 @@
+{
+  "note": "Article pages deliberately left out of sitemap.xml. Each one is the older duplicate of a page that now carries its canonical (see rel=canonical on the page itself). Keep this list in step with those canonicals: a page listed here must not be in the sitemap, and a page that is not listed must be.",
+  "updated_at": "2026-12-23",
+  "pages": [
+    { "slug": "fatty-liver-haemorrhagic-syndrome", "canonical": "fatty-liver-in-layers" },
+    { "slug": "feed-storage-mould", "canonical": "feed-storage-and-mould" },
+    { "slug": "rodent-fly-control", "canonical": "rodent-and-fly-control" },
+    { "slug": "salmonella-control", "canonical": "salmonella-in-layers" },
+    { "slug": "lighting-programme-layers", "canonical": "lighting-as-a-tool" }
+  ]
+}
