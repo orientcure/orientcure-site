@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T06:05:00+02:00",
+  "updated_at": "2026-12-24T18:07:00+02:00",
   "currency": "EGP",
   "note_ar": "الأسعار استرشادية. وكل رقم إما متوسط أسعار منشورة من أكثر من مصدر سوق، وإما نطاق سعري كما نشره المصدر. تُقرأ المصادر وتُحدَّث الأسعار مرتين يوميًا، والوقت أعلى الجدول هو وقت آخر قراءة. وتظهر عبارة «لم يتم التحديث» إذا لم يتوفر سعر من المصادر.",
   "note_en": "Prices are indicative. Each figure is either a market average of published prices from more than one source, or a price range as the source published it. The sources are read and the board is updated twice a day, and the time above the table is when they were last read. \"Not updated\" appears where no price is available from the sources.",
@@ -17,15 +17,15 @@
           "en": "White eggs",
           "group_ar": null,
           "group_en": null,
-          "farm": "108 - 111.5",
+          "farm": "104 - 111.5",
           "consumer": "118 - 135",
-          "farm_source": "ملتزم نيوز 108 بالبورصة، المصري اليوم 109.5-111.5",
-          "consumer_source": "ملتزم 118 (ارتفاع جنيهين)، القاهرة مباشر 125-135",
-          "price": "108 - 111.5",
+          "farm_source": "عالم المال 104 (رئيس الشعبة)، ملتزم 108 بالبورصة، المصري اليوم 109.5-111.5",
+          "consumer_source": "ملتزم 118، القاهرة مباشر 125-135",
+          "price": "104 - 111.5",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-24T06:05:00+02:00",
-          "consumer_note": "أُسقطت 145-150 كالمعتاد"
+          "published_at": "2026-12-24T18:07:00+02:00",
+          "consumer_note": "عالم المال: تراجع 8-10 جنيهات في طبق البيض؛ أُسقطت 145-150 كالمعتاد"
         },
         {
           "id": "eggs-red",
@@ -33,14 +33,14 @@
           "en": "Red eggs",
           "group_ar": null,
           "group_en": null,
-          "farm": "115 - 121.5",
+          "farm": "113 - 121.5",
           "consumer": "125 - 138",
-          "farm_source": "ملتزم نيوز 115 بالبورصة، المصري اليوم 119.5-121.5",
+          "farm_source": "عالم المال 113-114، ملتزم 115 بالبورصة، المصري اليوم 119.5-121.5",
           "consumer_source": "ملتزم 125، القاهرة مباشر 128-138",
-          "price": "115 - 121.5",
+          "price": "113 - 121.5",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-24T06:05:00+02:00",
+          "published_at": "2026-12-24T18:07:00+02:00",
           "consumer_note": "أُسقط 150 كالمعتاد"
         }
       ],
@@ -62,13 +62,13 @@
           "group_en": "Chicken",
           "farm": "63 - 64",
           "consumer": "73 - 81.5",
-          "farm_source": "القاهرة مباشر 63-64، المصري اليوم 63-64، ملتزم 63-64، صدى البلد 63",
-          "consumer_source": "القاهرة مباشر 73-81.5، المصري 75-76، ملتزم 73-74، صدى البلد 80",
+          "farm_source": "كايرو24 63 تنفيذ/64 معلن، جريدة المال 63-64، عالم المال 63، بالبلدي 64، المصري 63-64",
+          "consumer_source": "كايرو24 وبالبلدي 73-79، القاهرة مباشر 73-81.5، المصري 75-76، صدى البلد 80",
           "price": "63 - 64",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-24T06:05:00+02:00",
-          "consumer_note": "استقرار في المزرعة وتباين في التجزئة بين 73 و81.5"
+          "published_at": "2026-12-24T18:07:00+02:00",
+          "consumer_note": "عالم المال: سعر التنفيذ الفعلي 62 والمستهلك لا يجب أن يتجاوز 77"
         },
         {
           "id": "meat-baladi",
@@ -77,13 +77,13 @@
           "group_ar": "دجاج",
           "group_en": "Chicken",
           "farm": "100 - 115",
-          "consumer": "110 - 130",
-          "farm_source": "ملتزم 100.5-101، صدى البلد 100، القاهرة مباشر 115",
-          "consumer_source": "ملتزم 110، صدى البلد 115، المصري 120-125، القاهرة مباشر 125-130",
+          "consumer": "110 - 135",
+          "farm_source": "كايرو24 100، ملتزم 100.5-101، صدى البلد 100، القاهرة مباشر 115",
+          "consumer_source": "ملتزم 110، صدى البلد 115، كايرو24 115-135، المصري 120-125، القاهرة مباشر 125-130",
           "price": "100 - 115",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-24T06:05:00+02:00",
+          "published_at": "2026-12-24T18:07:00+02:00",
           "consumer_note": "فجوة كبيرة بين المصادر في مزرعة البلدي (100 مقابل 115)"
         },
         {
@@ -95,12 +95,12 @@
           "farm": "93 - 98",
           "consumer": "103 - 120",
           "farm_source": "ملتزم 93-94، المصري 95-96، القاهرة مباشر 98، صدى البلد 93",
-          "consumer_source": "ملتزم 103-104، صدى البلد 107، القاهرة مباشر 110-115، المصري 115-120",
+          "consumer_source": "ملتزم 103-104، صدى البلد 107، القاهرة مباشر 110-115، كايرو24 95-120، المصري 115-120",
           "price": "93 - 98",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-24T06:05:00+02:00",
-          "consumer_note": "تشتت حقيقي في الساسو اليوم؛ صدى البلد تقول «انخفض من 85» وهو لا يطابق 93-98"
+          "published_at": "2026-12-24T18:07:00+02:00",
+          "consumer_note": "كايرو24 وبالبلدي وعالم المال تنشر 85-86 «سعر تنفيذ/بورصة» للساسو؛ لم تُخلط مع 93-98 مزرعة"
         },
         {
           "id": "meat-razi",
@@ -124,15 +124,15 @@
           "en": "Layer mothers",
           "group_ar": "دجاج",
           "group_en": "Chicken",
-          "farm": "50",
-          "consumer": "60",
-          "farm_source": "صدى البلد 50 (23-24 ديسمبر)",
-          "consumer_source": "صدى البلد 60",
-          "price": "50",
+          "farm": "50 - 59",
+          "consumer": "60 - 65",
+          "farm_source": "كايرو24 59، صدى البلد 50",
+          "consumer_source": "كايرو24 65، صدى البلد 60",
+          "price": "50 - 59",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-24T06:05:00+02:00",
-          "consumer_note": "قراءة واحدة اليوم؛ أمس 48-59"
+          "published_at": "2026-12-24T18:07:00+02:00",
+          "consumer_note": "كايرو24 تنشر 59 مزرعة مقابل 50 عند صدى البلد صباح اليوم"
         },
         {
           "id": "meat-layer-white",
@@ -354,15 +354,15 @@
           "en": "Broiler chicks (companies)",
           "group_ar": "دجاج",
           "group_en": "Chicken",
-          "farm": "15 - 20",
+          "farm": "12 - 22",
           "consumer": null,
-          "farm_source": "اليوم السابع وصدى البلد 15-20، القاهرة مباشر 15-20",
+          "farm_source": "عالم المال 12-18، دواجن بلس 17-22",
           "consumer_source": "",
-          "price": "15 - 20",
+          "price": "12 - 22",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-23T18:03:00+02:00",
-          "consumer_note": "دواجن بلس تنشر 17-22 في قائمتها اليوم؛ المصادر الثلاثة الأخرى على 15-20"
+          "published_at": "2026-12-24T18:07:00+02:00",
+          "consumer_note": "قائمتان مختلفتان اليوم؛ النطاق يغطيهما معًا"
         },
         {
           "id": "chick-broiler-flock",
@@ -386,14 +386,15 @@
           "en": "Backyard chicks",
           "group_ar": "دجاج",
           "group_en": "Chicken",
-          "farm": "12 - 17",
+          "farm": "8 - 17",
           "consumer": null,
-          "farm_source": "القاهرة مباشر 12-17، دواجن بلس 12-17",
+          "farm_source": "عالم المال 8-12، دواجن بلس 12-17",
           "consumer_source": "",
-          "price": "12 - 17",
+          "price": "8 - 17",
           "avg": false,
           "card": false,
-          "published_at": "2026-12-23T18:03:00+02:00"
+          "published_at": "2026-12-24T18:07:00+02:00",
+          "consumer_note": "قائمتان مختلفتان اليوم؛ النطاق يغطيهما معًا"
         },
         {
           "id": "chick-sasso",
@@ -403,12 +404,12 @@
           "group_en": "Chicken",
           "farm": "11 - 12",
           "consumer": null,
-          "farm_source": "القاهرة مباشر 11-12، دواجن بلس 11-12",
+          "farm_source": "دواجن بلس 11-12 (تحديث 2:00 م)",
           "consumer_source": "",
           "price": "11 - 12",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-23T18:03:00+02:00",
+          "published_at": "2026-12-24T18:07:00+02:00",
           "consumer_note": "هبوط حاد عن 17-18 (مرصد 17 ديسمبر)؛ مصدران مستقلان اليوم على 11-12"
         },
         {
