@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T06:05:00+02:00",
+  "updated_at": "2026-12-26T18:05:00+02:00",
   "currency": "EGP",
   "note_ar": "الأسعار استرشادية. وكل رقم إما متوسط أسعار منشورة من أكثر من مصدر سوق، وإما نطاق سعري كما نشره المصدر. تُقرأ المصادر وتُحدَّث الأسعار مرتين يوميًا، والوقت أعلى الجدول هو وقت آخر قراءة. وتظهر عبارة «لم يتم التحديث» إذا لم يتوفر سعر من المصادر.",
   "note_en": "Prices are indicative. Each figure is either a market average of published prices from more than one source, or a price range as the source published it. The sources are read and the board is updated twice a day, and the time above the table is when they were last read. \"Not updated\" appears where no price is available from the sources.",
@@ -60,15 +60,15 @@
           "en": "White chicken",
           "group_ar": "دجاج",
           "group_en": "Chicken",
-          "farm": "60 - 63",
-          "consumer": "71 - 75",
-          "farm_source": "صدى البلد 60، المصري اليوم 61-62، دواجن بلس 63 تنفيذ/64 معلن",
-          "consumer_source": "المصري اليوم 71 و72-75، صدى البلد 74",
-          "price": "60 - 63",
+          "farm": "60 - 66",
+          "consumer": "71 - 83",
+          "farm_source": "البوابة نيوز 60 تنفيذ/61 معلن، المصري اليوم 61، دواجن بلس 63 تنفيذ/64 معلن، الوطن 65-66",
+          "consumer_source": "المصري اليوم 71، الوطن 78-83 (متوسط 80)",
+          "price": "60 - 66",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-26T06:05:00+02:00",
-          "consumer_note": "انخفاض 3-5 جنيهات في التجزئة عن الأسبوع الماضي"
+          "published_at": "2026-12-26T18:05:00+02:00",
+          "consumer_note": "الوطن تنشر 65-66 في البورصة مقابل 61 عند المصري والبوابة"
         },
         {
           "id": "meat-baladi",
@@ -78,12 +78,12 @@
           "group_en": "Chicken",
           "farm": "90 - 100",
           "consumer": "100 - 125",
-          "farm_source": "المصري اليوم 90 و100، دواجن بلس 100 تنفيذ/101 معلن، صدى البلد 100",
-          "consumer_source": "المصري اليوم 100 و120-125، صدى البلد 115",
+          "farm_source": "المصري اليوم 90 و100، دواجن بلس 100-101، صدى البلد 100",
+          "consumer_source": "المصري اليوم 100 و120-125، الوطن 110، صدى البلد 115",
           "price": "90 - 100",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-26T06:05:00+02:00",
+          "published_at": "2026-12-26T18:05:00+02:00",
           "consumer_note": "90 عند المصري مقابل 100 عند مصدرين آخرين"
         },
         {
@@ -92,15 +92,15 @@
           "en": "Sasso",
           "group_ar": "دجاج",
           "group_en": "Chicken",
-          "farm": "81 - 93",
+          "farm": "81 - 94",
           "consumer": "91 - 120",
-          "farm_source": "المصري اليوم 81 و83-85، دواجن بلس 85 تنفيذ/86 معلن، صدى البلد 93",
-          "consumer_source": "المصري اليوم 91 و110-120، صدى البلد 107",
-          "price": "81 - 93",
+          "farm_source": "المصري اليوم 81 و83-85، دواجن بلس 85-86، الوطن 91، البوابة نيوز 93-94",
+          "consumer_source": "المصري اليوم 91 و110-120، صدى البلد 107، الوطن متوسط 91",
+          "price": "81 - 94",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-26T06:05:00+02:00",
-          "consumer_note": "تشتت واسع بين 81 و93 في المزرعة ونطاق مستهلك 91-120"
+          "published_at": "2026-12-26T18:05:00+02:00",
+          "consumer_note": "نطاق واسع: 81 عند المصري مقابل 93-94 عند البوابة"
         },
         {
           "id": "meat-razi",
@@ -356,12 +356,12 @@
           "group_en": "Chicken",
           "farm": "15 - 22",
           "consumer": null,
-          "farm_source": "المصري اليوم 15-20، مرصد 15-20، دواجن بلس 17-22",
+          "farm_source": "المصري اليوم 15-20، القاهرة مباشر 17-22",
           "consumer_source": "",
           "price": "15 - 22",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-25T18:04:00+02:00",
+          "published_at": "2026-12-26T18:05:00+02:00",
           "consumer_note": "قائمتان مختلفتان اليوم؛ النطاق يغطيهما معًا"
         },
         {
@@ -372,12 +372,12 @@
           "group_en": "Chicken",
           "farm": "13 - 13.5",
           "consumer": null,
-          "farm_source": "مرصد 13، دواجن بلس 13.5",
+          "farm_source": "المصري اليوم 13-13.5، القاهرة مباشر 13-13.5",
           "consumer_source": "",
           "price": "13 - 13.5",
           "avg": false,
           "card": false,
-          "published_at": "2026-12-25T18:04:00+02:00",
+          "published_at": "2026-12-26T18:05:00+02:00",
           "consumer_note": "قراءة واحدة اليوم مقابل 10-10.5 (16 ديسمبر)"
         },
         {
@@ -404,12 +404,12 @@
           "group_en": "Chicken",
           "farm": "11 - 12",
           "consumer": null,
-          "farm_source": "مرصد 11-12، دواجن بلس 11-12",
+          "farm_source": "المصري اليوم 11-12، القاهرة مباشر 11-12",
           "consumer_source": "",
           "price": "11 - 12",
           "avg": false,
           "card": true,
-          "published_at": "2026-12-25T18:04:00+02:00",
+          "published_at": "2026-12-26T18:05:00+02:00",
           "consumer_note": "هبوط حاد عن 17-18 (مرصد 17 ديسمبر)؛ مصدران مستقلان اليوم على 11-12"
         },
         {
@@ -420,12 +420,12 @@
           "group_en": "Chicken",
           "farm": "12 - 13",
           "consumer": null,
-          "farm_source": "مرصد 12-13 (25 ديسمبر)",
+          "farm_source": "المصري اليوم 12-13",
           "consumer_source": "",
           "price": "12 - 13",
           "avg": false,
           "card": false,
-          "published_at": "2026-12-25T18:04:00+02:00",
+          "published_at": "2026-12-26T18:05:00+02:00",
           "consumer_note": "هبوط عن 18-19 (14 ديسمبر)"
         },
         {
@@ -451,13 +451,13 @@
           "group_en": "Chicken",
           "farm": "4",
           "consumer": null,
-          "farm_source": "مرصد 4 (25 ديسمبر)",
+          "farm_source": "القاهرة مباشر 4، مرصد 4 (26 ديسمبر)",
           "consumer_source": "",
           "price": "4",
           "avg": false,
           "card": false,
-          "published_at": "2026-12-25T18:04:00+02:00",
-          "consumer_note": "قراءة واحدة منخفضة جدًا مقابل 8.5-9.5 أمس؛ نُشرت كما وردت"
+          "published_at": "2026-12-26T18:05:00+02:00",
+          "consumer_note": "قرأتان مستقلتان على 4 جنيه، مقابل 8.5-9.5 يوم 25 ديسمبر صباحًا"
         },
         {
           "id": "chick-hybrid",
