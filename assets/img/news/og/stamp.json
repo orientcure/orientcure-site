@@ -247,6 +247,22 @@
     "2026-12-24-4b1da8-en.png": {
       "input": "5cb46283d0bbacb175a44d29364722822c4bdb7620494c69781300d7a163e81b",
       "sha256": "49b092c291f51908e67372bd8ca23c8b2dbc1420908c2016058ac5bb6be20405"
+    },
+    "2026-12-26-9af55b-ar.png": {
+      "input": "dd0e056bc0009668d3c10ea92534aa0796842bbab029e80ec4c632c5490d5a14",
+      "sha256": "c23cce6b4c734e43daed5785cf249d26680dbb51e41849349d0919f2dd267177"
+    },
+    "2026-12-26-9af55b-en.png": {
+      "input": "4e5bd165ec63fe4da1c6535e515a504db7cc7dd233cef3beafc6181740340f2b",
+      "sha256": "a5f65e542fa95b810826301a77c8bd5a411d4980b2f083332d4d105d342cb605"
+    },
+    "2026-12-26-713114-ar.png": {
+      "input": "28fa786e3263241854a5695e298fc44e5d2ae3975878dbe11cbbdedd91a949a3",
+      "sha256": "d9f32f8418838b18e5dba2e5fc0458bded0d545575947c246d5a1e9b539a8d64"
+    },
+    "2026-12-26-713114-en.png": {
+      "input": "cf68413dc640394aa912382fccbfde1c1628bbdade8591d97254a178efdad694",
+      "sha256": "440748af666beb05d3b477b45943596242f8b9d088980e97049bb8fc5bcc407c"
     }
   },
   "note": "Written by tools/news/pages.mjs. Do not edit by hand."
