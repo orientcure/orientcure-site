@@ -53,11 +53,13 @@ function dueKinds(p, state) {
   /* تقرير الإدارة بيطلع آخر يوم في الشهر 9:00 بالليل، حتى لو اليوم ده جمعة:
      ده تقرير للإدارة مش رسالة تحفيزية للمندوبين. */
   if (p.h === 21 && p.d === daysInMonth(p.y, p.m) && state.mgrreport !== month) out.push("mgrreport");
+  /* تقرير الشهر بيطلع أول الشهر 9–13، حتى لو أول الشهر يوم جمعة: زي تقرير
+     الإدارة، ده تقرير مش رسالة تحفيزية للمندوبين. */
+  if (p.h >= 9 && p.h < 13 && p.d === 1 && state.monthly !== month) out.push("monthly");
   if (p.wd === 5) return out;                       /* الجمعة: مفيش رسائل مناديب */
   /* التقارير الأول، عشان لو تقرير طلع في نفس ساعة موعد تحفيز، الموعد يعرف
      ويسيب مكانه للتقرير بدل ما الجهاز ياخد رسالتين ورا بعض. */
   if (p.h === 21 && p.wd === 4 && state.weekly !== day) out.push("weekly");
-  if (p.h >= 9 && p.h < 13 && p.d === 1 && state.monthly !== month) out.push("monthly");
   for (const sl of SLOTS) if (p.h >= sl.from && p.h < sl.to && state[sl.id] !== day) out.push(sl.id);
   return out;
 }
