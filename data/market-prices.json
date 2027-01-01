@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T06:03:00+02:00",
+  "updated_at": "2027-01-01T18:03:00+02:00",
   "currency": "EGP",
   "note_ar": "الأسعار استرشادية. وكل رقم إما متوسط أسعار منشورة من أكثر من مصدر سوق، وإما نطاق سعري كما نشره المصدر. تُقرأ المصادر وتُحدَّث الأسعار مرتين يوميًا، والوقت أعلى الجدول هو وقت آخر قراءة. وتظهر عبارة «لم يتم التحديث» إذا لم يتوفر سعر من المصادر.",
   "note_en": "Prices are indicative. Each figure is either a market average of published prices from more than one source, or a price range as the source published it. The sources are read and the board is updated twice a day, and the time above the table is when they were last read. \"Not updated\" appears where no price is available from the sources.",
@@ -62,12 +62,12 @@
           "group_en": "Chicken",
           "farm": "71 - 74",
           "consumer": "80 - 86",
-          "farm_source": "المصري اليوم 71، كايرو24 71 تنفيذ/معلن، دواجن بلس 73 تنفيذ/74 معلن، ملتزم 73-74",
-          "consumer_source": "كايرو24 80-82، المصري اليوم 81، ملتزم 85-86",
+          "farm_source": "المصري اليوم 71، كايرو24 73 تنفيذ/74 معلن، دواجن بلس 73/74، ملتزم 73-74",
+          "consumer_source": "كايرو24 80-82، المصري اليوم 81، فيتوجيت متوسط 82 (نطاق 71-90)، ملتزم 85-86",
           "price": "71 - 74",
           "avg": false,
           "card": true,
-          "published_at": "2027-01-01T06:03:00+02:00",
+          "published_at": "2027-01-01T18:03:00+02:00",
           "consumer_note": "أجرى نيوز: المستهلك +5 جنيه إلى 85"
         },
         {
@@ -79,11 +79,11 @@
           "farm": "100 - 103",
           "consumer": "110 - 135",
           "farm_source": "دواجن بلس 100 تنفيذ/101 معلن، كايرو24 101، ملتزم 100-103",
-          "consumer_source": "المصري اليوم 110، كايرو24 125-135",
+          "consumer_source": "المصري اليوم 110، فيتوجيت متوسط 122، كايرو24 125-135",
           "price": "100 - 103",
           "avg": false,
           "card": true,
-          "published_at": "2027-01-01T06:03:00+02:00",
+          "published_at": "2027-01-01T18:03:00+02:00",
           "consumer_note": "90 عند المصري مقابل 100 عند مصدرين آخرين"
         },
         {
@@ -99,7 +99,7 @@
           "price": "100 - 106",
           "avg": false,
           "card": true,
-          "published_at": "2027-01-01T06:03:00+02:00",
+          "published_at": "2027-01-01T18:03:00+02:00",
           "consumer_note": "بلدنا اليوم: زيادة 3-5 جنيهات في الساسو"
         },
         {
