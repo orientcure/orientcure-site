@@ -271,6 +271,14 @@
     "2026-12-28-6adefc-en.png": {
       "input": "fe56125c8c59c02360f5c8c39ee4bf1ff93d286631b779de8561c31c2760ba3c",
       "sha256": "a104d857cfea64914ddc4886db21ce2bbe51e7df455bc1085f50a843cb014f81"
+    },
+    "2027-01-02-bf4805-ar.png": {
+      "input": "29fd0d1b976eabdc425d2ea0152c94f3d204c0ce7a7e6afd0a13928b2055aedf",
+      "sha256": "3af26455b86e5b9d9b41a1d40521c26e22e6da7eff3a0b36a489aaa8d824df12"
+    },
+    "2027-01-02-bf4805-en.png": {
+      "input": "8dee5834e5a7b9d9414ae06566e8882b25a150d9fac90503a699c465aa17b788",
+      "sha256": "901dd8a14318f8750ad5e0abd6e289d7f3669d9db484d76f729c7ef883cc810a"
     }
   },
   "note": "Written by tools/news/pages.mjs. Do not edit by hand."
