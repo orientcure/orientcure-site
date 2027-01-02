@@ -1,10 +1,12 @@
 {
   "version": 1,
   "day": "2027-01-02",
-  "count": 1,
-  "adCount": 0,
-  "lastSentAt": "2027-01-02T04:05:22.115Z",
-  "slots": [],
+  "count": 2,
+  "adCount": 1,
+  "lastSentAt": "2027-01-02T10:39:39.570Z",
+  "slots": [
+    "12:30"
+  ],
   "marketHash": "1535918417-863",
   "news": [
     "2026-12-06|طلب إحاطة بالبرلمان لتسريع إنتاج بدائل محلية للأعلاف ووضع استراتيجية وطنية",
@@ -60,5 +62,5 @@
     "eggshell-quality-calcium",
     "litter-ammonia"
   ],
-  "rotation": 11
+  "rotation": 12
 }
